@@ -78,7 +78,7 @@ jobs:
           if [[ "$EVENT_NAME" == "push" && "$REF_NAME" == v* ]]; then
             tag_version=${REF_NAME#v}
             if [[ "$tag_version" != "$version" ]]; then
-              echo "标签 $REF_NAME 与 Info.plist 的版本号 $version 不一致，拒绝发布" >&2
+              echo "标签 ${REF_NAME} 与 Info.plist 的版本号 ${version} 不一致，拒绝发布" >&2
               exit 1
             fi
           fi
@@ -108,7 +108,7 @@ jobs:
               echo "WQ_EOF"
             fi
           } >> "$GITHUB_OUTPUT"
-          echo "版本 $version（构建号 $build），发布：$publish"
+          echo "版本 ${version}（构建号 ${build}），发布：${publish}"
 
       - name: 回归预检
         if: ${{ !inputs.skip_tests }}
