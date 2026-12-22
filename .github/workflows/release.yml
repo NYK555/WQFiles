@@ -278,6 +278,8 @@ jobs:
               "${assets[@]}"
           fi
           # 手动触发的发布补打标签，方便之后按标签重跑；标签推送时它已存在。
+          # git 必须在仓库目录里执行，脚本前面 cd 到了 $RUNNER_TEMP。
+          cd "$GITHUB_WORKSPACE"
           if ! git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null 2>&1; then
             git tag "$TAG" "$GITHUB_SHA"
             git push origin "refs/tags/$TAG" || echo "::warning::标签 $TAG 推送失败，Release 已发布"
