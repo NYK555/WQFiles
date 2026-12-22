@@ -26,7 +26,7 @@ on:
         type: boolean
         default: true
       bundle_id:
-        description: 额外打一个 Bundle ID 为此值的包（给证书签名用；留空则不打）
+        description: 额外打一个 Bundle ID 为此值的包（给证书签名用）。本仓库默认 app.pomelo3606.lightning9465；换证书后取新描述文件的 application-identifier 去掉团队前缀。留空则不打
         type: string
         required: false
       release_notes:

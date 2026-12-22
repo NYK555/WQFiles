@@ -731,7 +731,8 @@ hotd0g 无需特殊授权（entitlement）。一个既无 `com.apple.developer.s
 如果日志显示 `hotdog: VoiceShortcuts XPC … 4097`，则授权（entitlement）不
 是原因：请按[故障排查](#故障排查)中的 **hotd0g 无法连接** 操作，这是当前唯
 一有效的流程（签名工具必须保持 `application-identifier` 中的 bundle ID 与
-安装 WQ Files 时使用的一致）。
+安装 WQ Files 时使用的一致）。用证书签名时，具体做法见
+[证书签名：对齐 Bundle ID](#signing-bundle-id)。
 
 载体：iOS 18 和 iOS 27 上需要；iOS 15/16/17 无需载体即可访问这些文件夹。开
 启 iCloud 云盘时，hotd0g 会自行找到书签。否则打开
@@ -743,6 +744,98 @@ hotd0g 无需特殊授权（entitlement）。一个既无 `com.apple.developer.s
 `WQ_ENTITLEMENTS=entitlements-hotd0g.plist ./build.sh` 还会添加 Siri 授权
 （entitlement）（侧载工具随后必须保留它并使用授权它的描述文件）；迄今没有
 测试需要它。
+
+<a id="signing-bundle-id"></a>
+### 证书签名：对齐 Bundle ID（爱思助手、Feather、ESign 等）
+
+用证书（`.p12`）加描述文件签名时，签名工具会把描述文件里的 App ID 写进
+`application-identifier`，却保留 IPA 自己的 `CFBundleIdentifier`。两者不一致
+时，hotd0g 连不上 Siri 快捷指令服务：日志出现
+`hotdog: VoiceShortcuts XPC … 4097`，健康检查中「其他 App 的文件夹」标红。
+
+siriactionsd 只看 `application-identifier` 里团队前缀之后那一段，并拿它去
+LaunchServices 查已安装的应用记录；查不到就断开连接。因此**安装时使用的
+Bundle ID 必须等于证书的 App ID**。
+
+#### 默认 Bundle ID
+
+本仓库打包时使用的默认 Bundle ID：
+
+```
+app.pomelo3606.lightning9465
+```
+
+对应的 `application-identifier` 为 `5BD98GGGTC.app.pomelo3606.lightning9465`。
+这是本项目验证用证书的具体 App ID（非通配符 `*`）。**换证书后必须替换为新
+证书的值**，否则会回到 4097。
+
+#### 判断是具体 ID 还是通配符
+
+- **具体 ID**（如 `app.pomelo3606.lightning9465`）：签名标识与安装标识必然不
+  一致，必须改 Bundle ID 或换签名工具。
+- **通配符 `*`**（App ID 形如 `5BD98GGGTC.*`）：签名会自动采用应用自己的
+  Bundle ID，天然一致，无需改动。
+
+#### 换证书后如何提取新的 Bundle ID
+
+**方法一：看应用日志（最直接）**
+
+装好应用后打开 **设置 → 日志**，找这一行：
+
+```
+hotdog: the Siri Shortcuts service identifies WQ Files as "<签名侧 Bundle ID>"
+        (from application-identifier <团队前缀>.<签名侧 Bundle ID>)
+```
+
+引号内即为签名侧 Bundle ID；`application-identifier` 去掉团队前缀与点号后的
+部分与之相同。两者不一致就是需要对齐的信号。
+
+**方法二：解出描述文件（推荐，装包前即可得到）**
+
+把 `.mobileprovision` 交给下列任一方式，读取其中的
+`Entitlements → application-identifier`，去掉团队前缀即为 Bundle ID。
+
+macOS / Linux：
+
+```bash
+security cms -D -i profile.mobileprovision \
+  | plutil -extract Entitlements.application-identifier raw -o - -
+```
+
+Windows（PowerShell，把路径换成你的描述文件；已实测）：
+
+```powershell
+$p = Get-Content .\profile.mobileprovision -Raw
+if ($p -match '<key>application-identifier</key>\s*<string>([^<]+)</string>') {
+  $matches[1]
+}
+```
+
+输出形如 `5BD98GGGTC.app.pomelo3606.lightning9465`，点号后那段
+（`app.pomelo3606.lightning9465`）就是 Bundle ID。
+
+**方法三：从签名后的应用读取**
+
+用签名工具查看已安装应用的签名信息，或查看应用详情中的「Bundle ID」；其值
+应与方法一、方法二一致。
+
+#### 使用 Actions 打包
+
+工作流提供 `bundle_id` 输入项，填写后额外产出一个把 `CFBundleIdentifier` 改
+为该值的 IPA：
+
+| 输入项 | 值 |
+|---|---|
+| `runner` | `macos-15-intel`（arm64 池容量紧张，容易排队超时） |
+| `bundle_id` | 你的证书 App ID，例如 `app.pomelo3606.lightning9465` |
+| `publish` | 是否需要发布到 Releases |
+
+产物中的 `WQFiles-<bundle_id>.ipa` 已清空授权（entitlement），因为证书的描
+述文件通常不含 `group.cz.kolbi.wqfiles`，带着它签名会报授权错误；iOS 15 至 18
+走 hotd0g，本就不需要 App Group。
+
+**注意：** Bundle ID 变了，iOS 会视为全新应用，旧应用的数据不会迁移，请先
+导出备份。签名对齐后，iOS 18 和 iOS 27 还需按上文设置一次 FileProvider 载体。
 
 ## 构建与签名
 
