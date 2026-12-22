@@ -1,5 +1,7 @@
 # Worse Query Files
 
+> 中文说明 · [English](README.en.md)
+
 **WQ Files** 是一款适用于 iOS 15 及更高版本的文件浏览器、应用数据管理器与
 缓存清理工具。在 iOS 26 和 27 上，它基于 worse_query 构建；在 iOS 15、16、
 17、18 上，以及 iOS 27.3 beta 2 及更高版本上，则改用 **hotd0g**。两者都是
