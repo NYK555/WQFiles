@@ -267,9 +267,23 @@ jobs:
             assets+=("WQFiles-${BUNDLE_ID}.ipa")
           fi
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            # 同一版本重跑：覆盖说明与安装包，不新建 Release。
+            # 同一版本重跑：只更新说明。附件不覆盖——仓库若开启了「不可变发布」，
+            # 删除附件会被拒绝（HTTP 422: Cannot delete asset from an immutable
+            # release），而 --clobber 的实现方式正是先删后传。
             gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --title "$title" --notes "$NOTES"
-            gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber "${assets[@]}"
+            missing=()
+            for f in "${assets[@]}"; do
+              if ! gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | grep -qx "$(basename "$f")"; then
+                missing+=("$f")
+              fi
+            done
+            if (( ${#missing[@]} )); then
+              echo "补传缺失的附件：${missing[*]}"
+              gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" "${missing[@]}" \
+                || echo "::warning::附件上传失败，可能因发布不可变；Release 已存在且说明已更新"
+            else
+              echo "附件齐全，跳过上传（发布不可变，不覆盖已有附件）"
+            fi
           else
             gh release create "$TAG" --repo "$GITHUB_REPOSITORY" \
               --target "$GITHUB_SHA" \
@@ -278,7 +292,7 @@ jobs:
               "${assets[@]}"
           fi
           # 手动触发的发布补打标签，方便之后按标签重跑；标签推送时它已存在。
-          # git 必须在仓库目录里执行，脚本前面 cd 到了 $RUNNER_TEMP。
+          # git 必须在仓库目录里执行，脚本前面已经 cd 到了临时目录。
           cd "$GITHUB_WORKSPACE"
           if ! git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null 2>&1; then
             git tag "$TAG" "$GITHUB_SHA"
