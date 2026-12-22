@@ -4,7 +4,6 @@
 #   - 手动（workflow_dispatch）：默认出两个安装包，发布名为
 #     「Worse Query Files <版本号>」的 Release，标签 v<版本号>。
 #   - 推送 v* 标签：同一套流程，版本号取自标签（v0.9.80 -> 0.9.80）。
-#   - 推送 main 分支：只构建并保留构建产物，不发布。
 #
 # 构建过程与仓库自带的 build.sh 完全一致：先跑 tests/run_all_tests.sh 回归
 # 预检，再用 clang + swiftc 手工编译（没有 Xcode 工程），最后用
@@ -15,10 +14,21 @@ name: 构建并发布 IPA
 on:
   workflow_dispatch:
     inputs:
+      runner:
+        description: 构建机。macos-15 为 arm64，容量紧张时可改用 macos-15-intel
+        type: choice
+        default: macos-15
+        options:
+          - macos-15
+          - macos-15-intel
       publish:
         description: 构建完成后发布到 Releases
         type: boolean
         default: true
+      bundle_id:
+        description: 额外打一个 Bundle ID 为此值的包（给证书签名用；留空则不打）
+        type: string
+        required: false
       release_notes:
         description: 自定义发布说明（留空则使用 RELEASE_NOTES_<版本号>.md）
         type: string
@@ -30,20 +40,18 @@ on:
   push:
     tags:
       - "v*"
-    branches:
-      - main
 
 permissions:
   contents: write
 
 concurrency:
-  group: wqfiles-release-${{ github.ref }}
+  group: wqfiles-release
   cancel-in-progress: false
 
 jobs:
   build:
     name: 构建
-    runs-on: macos-15
+    runs-on: ${{ inputs.runner || 'macos-15' }}
     outputs:
       version: ${{ steps.meta.outputs.version }}
       build: ${{ steps.meta.outputs.build }}
@@ -74,10 +82,8 @@ jobs:
               exit 1
             fi
           fi
-          # 推送 main 只出构建产物；手动触发与标签推送才发布。
-          if [[ "$EVENT_NAME" == "push" && "$REF_NAME" == "main" ]]; then
-            publish=false
-          elif [[ "$EVENT_NAME" == "workflow_dispatch" && "$INPUT_PUBLISH" == "false" ]]; then
+          # 手动触发时看 publish 开关；标签推送一律发布。
+          if [[ "$EVENT_NAME" == "workflow_dispatch" && "$INPUT_PUBLISH" == "false" ]]; then
             publish=false
           else
             publish=true
@@ -108,7 +114,7 @@ jobs:
         if: ${{ !inputs.skip_tests }}
         run: bash tests/run_all_tests.sh
 
-      - name: 构建 WQFiles.ipa（含回归预检）
+      - name: 构建 WQFiles.ipa
         if: ${{ !inputs.skip_tests }}
         run: WQFILES_FINAL_IPA="$RUNNER_TEMP/WQFiles.ipa" bash build.sh
 
@@ -124,8 +130,44 @@ jobs:
           WQ_ENTITLEMENTS: ${{ github.workspace }}/entitlements-trollstore.plist
         run: WQFILES_FINAL_IPA="$RUNNER_TEMP/WQFiles-trollstore.tipa" bash build.sh
 
+      # 证书签名（爱思助手、Feather、ESign 等）会把描述文件里的 App ID 写进
+      # application-identifier，却保留 IPA 自己的 Bundle ID。hotd0g 要经
+      # siriactionsd 连进来，而它只认「签名标识 == 安装标识」的应用，不一致就
+      # 直接 4097。这一步把 Bundle ID 改成证书的 App ID，签名与安装就对齐了。
+      - name: 按指定 Bundle ID 重新打包
+        if: ${{ inputs.bundle_id }}
+        shell: bash
+        env:
+          BUNDLE_ID: ${{ inputs.bundle_id }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          rm -rf repack
+          mkdir repack
+          unzip -q WQFiles.ipa -d repack
+          app=repack/Payload/WQFiles.app
+          /usr/libexec/PlistBuddy -c "Set :CFBundleIdentifier $BUNDLE_ID" "$app/Info.plist"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Info.plist"
+          # 证书的描述文件里一般没有 group.cz.kolbi.wqfiles，带上它会被签名
+          # 工具判为授权错误。iOS 15 至 18 走 hotd0g，不需要 App Group，
+          # 因此这里只留一个空的授权字典。
+          printf '%s\n' \
+            '<?xml version="1.0" encoding="UTF-8"?>' \
+            '<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">' \
+            '<plist version="1.0">' \
+            '<dict/>' \
+            '</plist>' > "$RUNNER_TEMP/repack-entitlements.plist"
+          plutil -lint "$RUNNER_TEMP/repack-entitlements.plist"
+          codesign -f -s - --entitlements "$RUNNER_TEMP/repack-entitlements.plist" "$app"
+          codesign --verify --deep --strict "$app"
+          (cd repack && zip -qry "../WQFiles-${BUNDLE_ID}.ipa" Payload)
+          shasum -a 256 "WQFiles-${BUNDLE_ID}.ipa"
+
       - name: 核对安装包内容
         shell: bash
+        env:
+          VERSION: ${{ steps.meta.outputs.version }}
+          BUILD: ${{ steps.meta.outputs.build }}
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP"
@@ -140,14 +182,15 @@ jobs:
             grep -q 'Payload/WQFiles.app/ReleaseNotes/RELEASE_NOTES_' <<<"$entries" || { echo "$ipa 缺少发布说明" >&2; exit 1; }
             lproj_count=$(grep -c 'Payload/WQFiles.app/[^/]*\.lproj/Localizable.strings$' <<<"$entries")
             [[ "$lproj_count" -ge 40 ]] || { echo "$ipa 只有 $lproj_count 种语言，少于 40" >&2; exit 1; }
+            rm -rf "check-$ipa"
             mkdir -p "check-$ipa"
             unzip -q "$ipa" -d "check-$ipa"
-            /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "check-$ipa/Payload/WQFiles.app/Info.plist" | grep -qx "${{ needs.build.outputs.version }}" \
-              || { echo "$ipa 的版本号与源码不一致" >&2; exit 1; }
-            /usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "check-$ipa/Payload/WQFiles.app/Info.plist" | grep -qx "${{ needs.build.outputs.build }}" \
-              || { echo "$ipa 的构建号与源码不一致" >&2; exit 1; }
+            got_version=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "check-$ipa/Payload/WQFiles.app/Info.plist")
+            got_build=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "check-$ipa/Payload/WQFiles.app/Info.plist")
+            [[ "$got_version" == "$VERSION" ]] || { echo "$ipa 版本号 $got_version 与源码 $VERSION 不一致" >&2; exit 1; }
+            [[ "$got_build" == "$BUILD" ]] || { echo "$ipa 构建号 $got_build 与源码 $BUILD 不一致" >&2; exit 1; }
             codesign --verify --deep --strict "check-$ipa/Payload/WQFiles.app"
-            echo "$ipa 校验通过：$lproj_count 种语言"
+            echo "$ipa 校验通过：$lproj_count 种语言，版本 $got_version ($got_build)"
           done
 
       - name: 生成 SHA256SUMS.txt
@@ -158,55 +201,45 @@ jobs:
           shasum -a 256 WQFiles.ipa WQFiles-trollstore.tipa > SHA256SUMS.txt
           cat SHA256SUMS.txt
 
-      - name: 更新 AltStore / SideStore 源
-        if: ${{ needs.build.outputs.publish == 'true' }}
-        shell: bash
-        env:
-          VERSION: ${{ needs.build.outputs.version }}
-          BUILD: ${{ needs.build.outputs.build }}
-          NOTES: ${{ needs.build.outputs.notes }}
-        run: |
-          set -euo pipefail
-          # scripts/update_source.py 校验 IPA 元数据后写入 source.json，
-          # 下载地址固定为 kolbicz/WQFiles 的 Release（上游源，保持可用）。
-          python3 scripts/update_source.py "$VERSION" "$BUILD" "$RUNNER_TEMP/WQFiles.ipa" "$NOTES" \
-            || echo "::warning::source.json 未更新，Release 照常发布"
-
       - name: 上传构建产物
         uses: actions/upload-artifact@v4
         with:
-          name: WQFiles-${{ needs.build.outputs.version }}-${{ needs.build.outputs.build }}
+          name: WQFiles-${{ steps.meta.outputs.version }}-${{ steps.meta.outputs.build }}
           path: |
             ${{ runner.temp }}/WQFiles.ipa
             ${{ runner.temp }}/WQFiles-trollstore.tipa
+            ${{ runner.temp }}/WQFiles-*.ipa
             ${{ runner.temp }}/SHA256SUMS.txt
           if-no-files-found: error
           retention-days: 30
 
       - name: 发布到 Releases
-        if: ${{ needs.build.outputs.publish == 'true' }}
+        if: ${{ steps.meta.outputs.publish == 'true' }}
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: v${{ needs.build.outputs.version }}
-          VERSION: ${{ needs.build.outputs.version }}
-          BUILD: ${{ needs.build.outputs.build }}
-          NOTES: ${{ needs.build.outputs.notes }}
+          TAG: v${{ steps.meta.outputs.version }}
+          VERSION: ${{ steps.meta.outputs.version }}
+          NOTES: ${{ steps.meta.outputs.notes }}
+          BUNDLE_ID: ${{ inputs.bundle_id }}
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP"
           title="Worse Query Files ${VERSION}"
+          assets=(WQFiles.ipa WQFiles-trollstore.tipa SHA256SUMS.txt)
+          if [[ -n "${BUNDLE_ID:-}" && -f "WQFiles-${BUNDLE_ID}.ipa" ]]; then
+            assets+=("WQFiles-${BUNDLE_ID}.ipa")
+          fi
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             # 同一版本重跑：覆盖说明与安装包，不新建 Release。
             gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --title "$title" --notes "$NOTES"
-            gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber \
-              WQFiles.ipa WQFiles-trollstore.tipa SHA256SUMS.txt
+            gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber "${assets[@]}"
           else
             gh release create "$TAG" --repo "$GITHUB_REPOSITORY" \
               --target "$GITHUB_SHA" \
               --title "$title" \
               --notes "$NOTES" \
-              WQFiles.ipa WQFiles-trollstore.tipa SHA256SUMS.txt
+              "${assets[@]}"
           fi
           # 手动触发的发布补打标签，方便之后按标签重跑；标签推送时它已存在。
           if ! git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null 2>&1; then
