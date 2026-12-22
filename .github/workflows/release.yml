@@ -21,6 +21,15 @@ on:
         options:
           - macos-15
           - macos-15-intel
+      xcode:
+        description: Xcode 版本。源码用到 iOS 26 的 API（UIBarButtonItemStyleProminent 等），必须 26.x；16.4 是镜像默认值，会编译失败
+        type: choice
+        default: "26.3"
+        options:
+          - "26.3"
+          - "26.2"
+          - "26.1.1"
+          - "26.0.1"
       publish:
         description: 构建完成后发布到 Releases
         type: boolean
@@ -62,6 +71,33 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+
+      # 镜像默认的 Xcode 16.4 只带 iOS 18.5 SDK，而源码用到 iOS 26 的符号
+      # （WQUI.h 的 UIBarButtonItemStyleProminent、main.m 的
+      # interactiveContentPopGestureRecognizer）。@available 只是运行时判断，
+      # 编译期仍要求头文件里存在该符号，因此必须切到 Xcode 26.x。
+      - name: 切换 Xcode
+        shell: bash
+        env:
+          XCODE_VERSION: ${{ inputs.xcode || '26.3' }}
+        run: |
+          set -euo pipefail
+          app="/Applications/Xcode_${XCODE_VERSION}.app"
+          if [[ ! -d "$app" ]]; then
+            echo "镜像里没有 ${app}，可用版本：" >&2
+            ls -d /Applications/Xcode*.app >&2 || true
+            exit 1
+          fi
+          sudo xcode-select --switch "$app"
+          xcode-select -p
+          xcodebuild -version
+          sdk_version=$(xcrun --sdk iphoneos --show-sdk-version)
+          echo "iPhoneOS SDK: $sdk_version"
+          major=${sdk_version%%.*}
+          if [[ "$major" -lt 26 ]]; then
+            echo "SDK ${sdk_version} 低于 26，源码无法编译" >&2
+            exit 1
+          fi
 
       - name: 读取版本号
         id: meta
