@@ -1,0 +1,216 @@
+# 构建并发布 Worse Query Files。
+#
+# 触发方式：
+#   - 手动（workflow_dispatch）：默认出两个安装包，发布名为
+#     「Worse Query Files <版本号>」的 Release，标签 v<版本号>。
+#   - 推送 v* 标签：同一套流程，版本号取自标签（v0.9.80 -> 0.9.80）。
+#   - 推送 main 分支：只构建并保留构建产物，不发布。
+#
+# 构建过程与仓库自带的 build.sh 完全一致：先跑 tests/run_all_tests.sh 回归
+# 预检，再用 clang + swiftc 手工编译（没有 Xcode 工程），最后用
+# appintentsmetadataprocessor 生成快捷指令元数据、actool 编译图标。
+# 这里额外补一步上游手工发布时才做的：TrollStore 版（entitlements-trollstore.plist）。
+name: 构建并发布 IPA
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 构建完成后发布到 Releases
+        type: boolean
+        default: true
+      release_notes:
+        description: 自定义发布说明（留空则使用 RELEASE_NOTES_<版本号>.md）
+        type: string
+        required: false
+      skip_tests:
+        description: 跳过回归预检（仅用于排查构建问题，产物不可信）
+        type: boolean
+        default: false
+  push:
+    tags:
+      - "v*"
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wqfiles-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: 构建
+    runs-on: macos-15
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
+      build: ${{ steps.meta.outputs.build }}
+      notes: ${{ steps.meta.outputs.notes }}
+      publish: ${{ steps.meta.outputs.publish }}
+    steps:
+      - name: 检出源码
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 读取版本号
+        id: meta
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref_name }}
+          INPUT_PUBLISH: ${{ inputs.publish }}
+          INPUT_NOTES: ${{ inputs.release_notes }}
+        run: |
+          set -euo pipefail
+          version=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' Info.plist)
+          build=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' Info.plist)
+          if [[ "$EVENT_NAME" == "push" && "$REF_NAME" == v* ]]; then
+            tag_version=${REF_NAME#v}
+            if [[ "$tag_version" != "$version" ]]; then
+              echo "标签 $REF_NAME 与 Info.plist 的版本号 $version 不一致，拒绝发布" >&2
+              exit 1
+            fi
+          fi
+          # 推送 main 只出构建产物；手动触发与标签推送才发布。
+          if [[ "$EVENT_NAME" == "push" && "$REF_NAME" == "main" ]]; then
+            publish=false
+          elif [[ "$EVENT_NAME" == "workflow_dispatch" && "$INPUT_PUBLISH" == "false" ]]; then
+            publish=false
+          else
+            publish=true
+          fi
+          # 发布说明：优先用手动输入的，其次用仓库里的 RELEASE_NOTES_<版本号>.md。
+          notes_file="RELEASE_NOTES_${version}.md"
+          {
+            echo "version=$version"
+            echo "build=$build"
+            echo "publish=$publish"
+            if [[ -n "${INPUT_NOTES:-}" ]]; then
+              echo "notes<<WQ_EOF"
+              printf '%s\n' "$INPUT_NOTES"
+              echo "WQ_EOF"
+            elif [[ -f "$notes_file" ]]; then
+              echo "notes<<WQ_EOF"
+              cat "$notes_file"
+              echo "WQ_EOF"
+            else
+              echo "notes<<WQ_EOF"
+              printf 'Worse Query Files %s (%s)\n' "$version" "$build"
+              echo "WQ_EOF"
+            fi
+          } >> "$GITHUB_OUTPUT"
+          echo "版本 $version（构建号 $build），发布：$publish"
+
+      - name: 回归预检
+        if: ${{ !inputs.skip_tests }}
+        run: bash tests/run_all_tests.sh
+
+      - name: 构建 WQFiles.ipa（含回归预检）
+        if: ${{ !inputs.skip_tests }}
+        run: WQFILES_FINAL_IPA="$RUNNER_TEMP/WQFiles.ipa" bash build.sh
+
+      - name: 构建 WQFiles.ipa（跳过回归预检）
+        if: ${{ inputs.skip_tests }}
+        env:
+          WQ_SKIP_PREFLIGHT: "1"
+        run: WQFILES_FINAL_IPA="$RUNNER_TEMP/WQFiles.ipa" bash build.sh
+
+      - name: 构建 WQFiles-trollstore.tipa
+        env:
+          WQ_SKIP_PREFLIGHT: "1"
+          WQ_ENTITLEMENTS: ${{ github.workspace }}/entitlements-trollstore.plist
+        run: WQFILES_FINAL_IPA="$RUNNER_TEMP/WQFiles-trollstore.tipa" bash build.sh
+
+      - name: 核对安装包内容
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          for ipa in WQFiles.ipa WQFiles-trollstore.tipa; do
+            [[ -f "$ipa" ]] || { echo "缺少 $ipa" >&2; exit 1; }
+            entries=$(unzip -Z1 "$ipa")
+            grep -qx 'Payload/WQFiles.app/WQFiles' <<<"$entries" || { echo "$ipa 缺少可执行文件" >&2; exit 1; }
+            grep -qx 'Payload/WQFiles.app/Info.plist' <<<"$entries" || { echo "$ipa 缺少 Info.plist" >&2; exit 1; }
+            grep -qx 'Payload/WQFiles.app/Metadata.appintents/extract.actionsdata' <<<"$entries" || { echo "$ipa 缺少快捷指令元数据" >&2; exit 1; }
+            grep -qx 'Payload/WQFiles.app/Assets.car' <<<"$entries" || { echo "$ipa 缺少 Assets.car" >&2; exit 1; }
+            # 应用内「发布说明」页读的是 ReleaseNotes 目录，缺了会是一片空白。
+            grep -q 'Payload/WQFiles.app/ReleaseNotes/RELEASE_NOTES_' <<<"$entries" || { echo "$ipa 缺少发布说明" >&2; exit 1; }
+            lproj_count=$(grep -c 'Payload/WQFiles.app/[^/]*\.lproj/Localizable.strings$' <<<"$entries")
+            [[ "$lproj_count" -ge 40 ]] || { echo "$ipa 只有 $lproj_count 种语言，少于 40" >&2; exit 1; }
+            mkdir -p "check-$ipa"
+            unzip -q "$ipa" -d "check-$ipa"
+            /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "check-$ipa/Payload/WQFiles.app/Info.plist" | grep -qx "${{ needs.build.outputs.version }}" \
+              || { echo "$ipa 的版本号与源码不一致" >&2; exit 1; }
+            /usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "check-$ipa/Payload/WQFiles.app/Info.plist" | grep -qx "${{ needs.build.outputs.build }}" \
+              || { echo "$ipa 的构建号与源码不一致" >&2; exit 1; }
+            codesign --verify --deep --strict "check-$ipa/Payload/WQFiles.app"
+            echo "$ipa 校验通过：$lproj_count 种语言"
+          done
+
+      - name: 生成 SHA256SUMS.txt
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          shasum -a 256 WQFiles.ipa WQFiles-trollstore.tipa > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: 更新 AltStore / SideStore 源
+        if: ${{ needs.build.outputs.publish == 'true' }}
+        shell: bash
+        env:
+          VERSION: ${{ needs.build.outputs.version }}
+          BUILD: ${{ needs.build.outputs.build }}
+          NOTES: ${{ needs.build.outputs.notes }}
+        run: |
+          set -euo pipefail
+          # scripts/update_source.py 校验 IPA 元数据后写入 source.json，
+          # 下载地址固定为 kolbicz/WQFiles 的 Release（上游源，保持可用）。
+          python3 scripts/update_source.py "$VERSION" "$BUILD" "$RUNNER_TEMP/WQFiles.ipa" "$NOTES" \
+            || echo "::warning::source.json 未更新，Release 照常发布"
+
+      - name: 上传构建产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: WQFiles-${{ needs.build.outputs.version }}-${{ needs.build.outputs.build }}
+          path: |
+            ${{ runner.temp }}/WQFiles.ipa
+            ${{ runner.temp }}/WQFiles-trollstore.tipa
+            ${{ runner.temp }}/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: 发布到 Releases
+        if: ${{ needs.build.outputs.publish == 'true' }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v${{ needs.build.outputs.version }}
+          VERSION: ${{ needs.build.outputs.version }}
+          BUILD: ${{ needs.build.outputs.build }}
+          NOTES: ${{ needs.build.outputs.notes }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          title="Worse Query Files ${VERSION}"
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            # 同一版本重跑：覆盖说明与安装包，不新建 Release。
+            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --title "$title" --notes "$NOTES"
+            gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber \
+              WQFiles.ipa WQFiles-trollstore.tipa SHA256SUMS.txt
+          else
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" \
+              --target "$GITHUB_SHA" \
+              --title "$title" \
+              --notes "$NOTES" \
+              WQFiles.ipa WQFiles-trollstore.tipa SHA256SUMS.txt
+          fi
+          # 手动触发的发布补打标签，方便之后按标签重跑；标签推送时它已存在。
+          if ! git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null 2>&1; then
+            git tag "$TAG" "$GITHUB_SHA"
+            git push origin "refs/tags/$TAG" || echo "::warning::标签 $TAG 推送失败，Release 已发布"
+          fi
+          echo "已发布：$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json url --jq .url)"

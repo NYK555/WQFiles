@@ -1,92 +1,91 @@
-> **Requires:** iOS 15.0 or later (Shortcuts actions: iOS 16). iOS 26 and iOS 27 up to 27.3 beta 1 use worse_query when the signature has an App Group, and hotd0g otherwise; iOS 15 to 18 and iOS 27.3 beta 2+ use hotd0g.
-> **hotd0g needs:** no special entitlement, but the signature must have an application-identifier (needed at least on iOS 16 and 17): with TrollStore or TrollStore Lite, install **WQFiles-trollstore.tipa**, not WQFiles.ipa. On iOS 18 and iOS 27 it needs a FileProvider carrier. See [Signing: hotd0g](https://github.com/kolbicz/WQFiles#signing-hotd0g-ios-161718).
-
+> **要求：** iOS 15.0 及以上（快捷指令操作需 iOS 16）。iOS 26、以及 27.3 beta 1 及以前的 iOS 27，在签名带有 App Group 时使用 worse_query，否则使用 hotd0g；iOS 15 至 18 以及 27.3 beta 2 及以后使用 hotd0g。
+> **hotd0g 需要：** 不需要特殊授权（entitlement），但签名必须带 application-identifier（至少在 iOS 16 和 17 上需要）：用 TrollStore 或 TrollStore Lite 安装时，请装 **WQFiles-trollstore.tipa**，不要装 WQFiles.ipa。在 iOS 18 和 iOS 27 上还需要一个 FileProvider 载体。
 
 # Worse Query Files 0.9.80
 
-Windows let you keep several folders open and switch between them. Thumbnails load more reliably. SQLite databases now keep their -wal when you copy, delete, import or restore them, so rows don't go missing. Counts read correctly in every language. This version also has many smaller fixes from a full code review.
+多窗口让你同时打开多个文件夹并随时切换。缩略图加载更可靠。复制、删除、导入和还原 SQLite 数据库时现在会连同它的 -wal 文件一起处理，行不会再丢失。各种语言下的计数显示都正确了。本版还包含一轮完整代码审查带来的大量小修复。
 
-## New
+## 新增
 
-- **Windows (#121):** keep several places open at once, like windows in Filza or tabs in Safari.
-  - **Opening:** touch and hold a folder, a container on Home, a Favorite or an app's container in Apps, and choose **Open in New Window**. Or tap **+** in the switcher to copy the window you're in, with all its tabs.
-  - **Switching:** the **Windows** button, always at the top left, shows how many windows are open. Tap it on any tab to see a card for each window, with a preview of where you left it, then tap one to switch.
-  - **Each window has its own tabs:** Home, Apps, Clean and Backups. A window remembers the tab you were on and what you opened in each one, so one window can be in Cache Cleaner while another is in an app's folder.
-  - **Closing:** use **×** on a card, or **Close Other Windows** in the ••• menu. Closing the last window takes you back to Home.
-  - **Limit:** up to 12 windows.
-  - **Restore Windows:** turn it on in Settings to get every window back after a relaunch. If a folder is gone, its window opens at the nearest folder that's still there. When it's off, only the window in front comes back, if **Reopen Last Folder** is on. After the update, the folder **Reopen Last Folder** remembered opens in the first window.
-  - **Language and text size:** places like App Data and App Backups are named in the language you use now, even in windows saved before you changed it. The window cards follow your text size.
-  - **Unsaved changes:** a window with unsaved changes asks before it closes.
-  - **Availability:** windows are in the new design only.
-- **Favorites order (#123):** tap **Edit** in the Favorites list, or **Edit Order…** in the Favorites ••• menu on Home, and drag a Favorite to its place.
-- **Plural forms:** item counts, selections, Delete, Move and Copy questions and app counts use the correct plural in 32 languages, following the language picked in WQ Files. English no longer says "1 keys".
+- **多窗口（#121）：** 同时打开多个位置，类似 Filza 的窗口或 Safari 的标签页。
+  - **打开：** 长按文件夹、主页上的容器、收藏项或「应用」里某个应用的容器，选择 **在新窗口中打开**。或者点切换器里的 **+**，复制当前窗口及其全部标签页。
+  - **切换：** 左上角常驻的 **窗口** 按钮会显示已打开的窗口数量。在任意标签页上点它，即可看到每个窗口的卡片，卡片上有你上次离开时的位置预览，点一下就能切换。
+  - **每个窗口有自己的标签页：** 主页、应用、清理和备份。窗口会记住你停在哪个标签页、每个标签页里打开了什么，所以一个窗口可以停在缓存清理，另一个停在某个应用的文件夹里。
+  - **关闭：** 用卡片上的 **×**，或用 ••• 菜单里的 **关闭其他窗口**。关掉最后一个窗口会回到主页。
+  - **上限：** 最多 12 个窗口。
+  - **恢复窗口：** 在设置里打开后，重启应用会恢复所有窗口。若某个文件夹已不存在，它的窗口会在最近一个仍然存在的文件夹打开。关闭该选项时，只有前台窗口会恢复（前提是打开了 **重新打开上次的文件夹**）。升级后，**重新打开上次的文件夹** 记住的文件夹会在第一个窗口打开。
+  - **语言与字号：** 应用数据、应用备份等位置的名称使用你当前选择的语言，即使是切换语言之前保存的窗口也一样。窗口卡片跟随你的文字大小。
+  - **未保存的更改：** 有未保存更改的窗口在关闭前会先询问。
+  - **可用性：** 多窗口只在新设计中提供。
+- **收藏排序（#123）：** 在收藏列表里点 **编辑**，或在主页收藏区的 ••• 菜单里点 **编辑顺序…**，然后拖动收藏项到目标位置。
+- **复数形式：** 条目数量、选中项、删除/移动/复制的提问以及应用数量，在 32 种语言中使用正确的复数形式，并跟随 WQ Files 中选择的语言。英文不会再出现「1 keys」这种写法。
 
-## Improved
+## 改进
 
-- **Thumbnails (#118):**
-  - Pictures just below the first screen often stayed blank although their thumbnail was ready; they now appear as they scroll in.
-  - A file that couldn't be read once is tried again instead of staying without a thumbnail.
-  - A video whose frame can't be made gives up after 8 seconds.
-- **Search:** Stop and the Search Limit take effect inside very large folders. A new search cancels the one under way, and results are sorted without freezing the screen.
-- **SQLite viewer:**
-  - Large tables and long text values open faster and use less memory. **Show Whole Value** reads a long value in full.
-  - **Stop** and leaving the screen end a slow query, and a stopped page keeps the rows already shown.
-- **Faster in large folders:** sorting, filters, thumbnails and App Store icon caches all do less work.
-- **App Store requests:** they no longer wait forever and are cancelled when you change your search in the icon picker.
+- **缩略图（#118）：**
+  - 位于首屏下方不远的图片，缩略图早已生成却一直是空白；现在它们会随着滚动出现。
+  - 曾经读取失败的文件会被重新尝试，不再一直保持无缩略图状态。
+  - 视频无法截取画面时，8 秒后放弃。
+- **搜索：** 在超大文件夹中，停止和搜索上限会真正生效。新的搜索会取消正在进行的搜索，结果排序时不会卡住界面。
+- **SQLite 查看器：**
+  - 大表和长文本值打开更快、占用内存更少。**显示完整值** 会完整读取长值。
+  - **停止** 以及离开该界面都会结束慢查询，被停止的页面会保留已经显示的行。
+- **大文件夹中更快：** 排序、筛选、缩略图和 App Store 图标缓存的工作量都减少了。
+- **App Store 请求：** 不再无限等待，切换图标选择器中的搜索时会取消。
 
-## Fixed
+## 修复
 
-- **Minimal theme:** Favorites are rows like Containers and Tools, not orange pills.
-- **SQLite databases and their -wal:** a database's newest rows can still be in its -wal file. These actions now keep them together:
-  - **Copy and Duplicate** copy the rows still in the -wal, or refuse with a reason.
-  - **Delete** puts the database and its -wal, -journal and -shm into Recently Deleted together, and restores them together. If any of them can't be saved there, nothing is deleted.
-  - **Import** won't place a database beside a -wal left from another one. Importing a single file picks a free name instead; other ways of importing refuse with the reason.
-  - **Replace** and **File Backups restore** keep a database and its -wal in one backup, so undoing brings back the rows that were only in the -wal.
-  - **Restore** checks the whole set first and puts everything back if a step fails.
-- **Crash in hotd0g Local Setup (#122):** some signing tools force folder pickers to make a copy. iOS then refused the folder picker and WQ Files crashed. It now explains what to change instead.
-- **Unsaved edits:** these used to throw away unsaved changes. Now they ask first, as Back and Home do:
-  - swiping the Settings sheet down
-  - the full-screen back swipe on iOS 26
-  - switching design
-- **Cache Cleaner:**
-  - A custom folder inside Library/Caches, tmp or another custom folder is refused, with the reason. Overlapping folders added before are counted once.
-  - A removed target is no longer cleaned.
-  - Apps in **Excluded Apps** are skipped by the **Clean All App Caches** shortcut.
-  - Turning **Select Automatically** off also unselects the target, in every Cache Cleaner window.
-- **Backups and restores:**
-  - Saved to disk in a way that survives a sudden restart.
-  - A backup that fails its check no longer marks the app as backed up.
-  - A backup path too long to be opened again is refused.
-  - An empty backup is shown as not valid, with the reason, and doesn't mark the app as backed up.
-  - **Compare** stops right away when you tap Stop, even on large files.
-  - **App restore:** a restore that finished is no longer undone when saving its recovery note to disk could not be confirmed. The data from before stays in Backups until the next launch.
-- **Access Route:** where hotd0g is the only route (iOS 15 to 18, iOS 27.3+, or no App Group), Troubleshooting just says "hotd0g" instead of offering a choice that does nothing.
-- **iOS 15 to 17:** Settings and the startup check no longer ask for a hotd0g carrier folder, which those versions don't need.
-- **hotd0g:**
-  - Checks, listings and access requests share one connection attempt instead of each starting their own.
-  - Requests no longer stall behind a slow one.
-  - Settings shows "Not checked yet" until the carrier search has run.
-- **Themes:** importing a theme whose name matches another theme's file no longer overwrites it.
-- **File viewer:** text that only looks like a plist stays editable text.
-- **Wi-Fi sharing:** the password lockout counts each address separately.
-- **Shortcuts:**
-  - **Get File** and **List Folder** stay out of WQ Files' own Library.
-  - **Back Up App Data** and **Back Up App Group** also need the Read switch.
-- **SQLite viewer:** leaving the viewer just as a slow query started could crash WQ Files.
-- **Preparing stuck on screen:** opening media from a folder with an active search no longer leaves "Preparing" up for good.
-- **Delete during a search:** deleting a folder from search results asks its question instead of doing nothing.
-- **Smaller fixes:** many other small fixes to the file core, ZIP export, the Inspector, the update check, App names and the icon picker.
+- **极简主题：** 收藏是像容器和工具那样的行，不再是橙色胶囊。
+- **SQLite 数据库及其 -wal：** 数据库最新的行可能还留在它的 -wal 文件里。以下操作现在会把它们一起处理：
+  - **复制** 和 **创建副本** 会复制仍在 -wal 中的行，或者带着原因拒绝执行。
+  - **删除** 会把数据库连同它的 -wal、-journal 和 -shm 一起放进「最近删除」，并一起还原。其中任何一个无法存进「最近删除」，就什么都不删。
+  - **导入** 不会把数据库放在另一个数据库遗留的 -wal 旁边。导入单个文件时会另取一个可用名称；其他导入方式会带原因拒绝。
+  - **替换** 和 **文件备份还原** 会把数据库与其 -wal 放在同一个备份里，撤销时能恢复只存在于 -wal 中的行。
+  - **还原** 会先检查整组文件，某一步失败时把全部内容放回去。
+- **hotd0g 本地设置崩溃（#122）：** 有些签名工具会强制文件夹选择器做一份拷贝，iOS 随即拒绝文件夹选择器，WQ Files 崩溃。现在会说明需要改什么。
+- **未保存的编辑：** 以下操作以前会丢弃未保存的更改，现在会像「返回」和「主页」那样先询问：
+  - 向下滑动关闭设置面板
+  - iOS 26 上的全屏返回手势
+  - 切换设计
+- **缓存清理：**
+  - 自定义文件夹如果位于 Library/Caches、tmp 或另一个自定义文件夹内部，会被拒绝并给出原因。此前添加的重叠文件夹只计算一次。
+  - 已移除的目标不再被清理。
+  - **排除的应用** 中的应用会被 **清除所有应用缓存** 快捷指令跳过。
+  - 关闭 **自动选择** 时，每个缓存清理窗口里该目标也会被取消选中。
+- **备份与还原：**
+  - 以能承受突然重启的方式写入磁盘。
+  - 校验失败的备份不再把该应用标记为已备份。
+  - 备份路径过长、无法再次打开时会被拒绝。
+  - 空备份显示为无效并给出原因，也不会把该应用标记为已备份。
+  - **比较** 在大文件上也能在你点停止后立即停止。
+  - **应用还原：** 已完成还原后，即使无法确认恢复记录已写入磁盘，也不会再撤销这次还原。还原前的数据会保留在备份里，直到下次启动。
+- **访问方式：** 只有 hotd0g 可用时（iOS 15 至 18、iOS 27.3 及以上，或没有 App Group），故障排查只显示「hotd0g」，不再提供一个点了也没用的选项。
+- **iOS 15 至 17：** 设置和启动检查不再要求 hotd0g 载体文件夹，这些版本不需要。
+- **hotd0g：**
+  - 检查、列表和访问请求共用同一次连接尝试，不再各自发起。
+  - 请求不会再排在慢请求后面卡住。
+  - 在载体搜索完成之前，设置显示「尚未检查」。
+- **主题：** 导入主题时，如果名称与另一个主题的文件相同，不会再覆盖它。
+- **文件查看器：** 只是看起来像 plist 的文本，仍然保持为可编辑文本。
+- **Wi-Fi 共享：** 密码锁定按地址分别计数。
+- **快捷指令：**
+  - **获取文件** 和 **列出文件夹** 不会进入 WQ Files 自己的 Library。
+  - **备份应用数据** 和 **备份应用组** 同样需要打开读取开关。
+- **SQLite 查看器：** 在慢查询刚开始时离开查看器，可能导致 WQ Files 崩溃。
+- **「正在准备」卡在屏幕上：** 在有活动搜索的文件夹里打开媒体文件，不会再让「正在准备」一直挂着。
+- **搜索时删除：** 从搜索结果中删除文件夹会弹出确认，不再点了没反应。
+- **更多小修复：** 文件核心、ZIP 导出、检查器、更新检查、应用名称和图标选择器还有大量其他小修复。
 
-## Translations
+## 翻译
 
-- Everything new is translated in every language.
-- Serbian is in Latin script throughout.
-- Croatian and Serbian list iOS 15 again.
-- German grammar and terms are corrected.
-- Some messages that were still in English are now translated: Restore, Cache Cleaner and file viewer.
+- 所有新增内容都已翻译到每种语言。
+- 塞尔维亚语全文使用拉丁字母。
+- 克罗地亚语和塞尔维亚语重新列出 iOS 15。
+- 修正了德语语法与术语。
+- 一些仍是英文的提示现在已翻译：还原、缓存清理和文件查看器。
 
-## Credit
+## 致谢
 
-001-001haha asked to reorder Favorites ([#123](https://github.com/kolbicz/WQFiles/issues/123)). Bionicblood asked for windows ([#121](https://github.com/kolbicz/WQFiles/issues/121)) and reported the thumbnail problems ([#118](https://github.com/kolbicz/WQFiles/issues/118)). godlyshart reported the hotd0g Local Setup crash ([#122](https://github.com/kolbicz/WQFiles/issues/122)).
+001-001haha 提出收藏排序需求（#123）。Bionicblood 提出多窗口需求（#121）并报告了缩略图问题（#118）。godlyshart 报告了 hotd0g 本地设置崩溃（#122）。
 
-Sandbox escapes: worse_query by forcequit ([@forcequitOS](https://x.com/forcequitOS)) and hotd0g by lost ([@lost_fnm](https://x.com/lost_fnm)), both GPL-3.0-or-later.
+沙箱逃逸：worse_query 由 forcequit（[@forcequitOS](https://x.com/forcequitOS)）开发，hotd0g 由 lost（[@lost_fnm](https://x.com/lost_fnm)）开发，均为 GPL-3.0-or-later。
