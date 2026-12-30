@@ -20,19 +20,19 @@ on:
           - "26.1.1"
           - "26.0.1"
       publish:
-        description: Xcode version. The source uses iOS 26 APIs, so use Xcode 26.x.
+        description: Publish the build to Releases after it completes.
         type: boolean
         default: true
       bundle_id:
-        description: Publish the build to Releases after it completes.
-        type: string
-        required: false
-      release_notes:
         description: Also build an IPA with this Bundle ID for certificate signing. Use the application-identifier from your provisioning profile without the team prefix.
         type: string
         required: false
-      skip_tests:
+      release_notes:
         description: Custom release notes. Leave empty to use RELEASE_NOTES_<version>.md.
+        type: string
+        required: false
+      skip_tests:
+        description: Skip the regression preflight. Use only for troubleshooting.
         type: boolean
         default: false
   push:
@@ -61,10 +61,11 @@ jobs:
         with:
           fetch-depth: 0
 
-      # ????? Xcode 16.4 ?? iOS 18.5 SDK,????? iOS 26 ???
-      # (WQUI.h ? UIBarButtonItemStyleProminent?main.m ?
-      # interactiveContentPopGestureRecognizer)?@available ???????,
-      # ???????????????,?????? Xcode 26.x?
+      # The runner's default Xcode 16.4 only ships the iOS 18.5 SDK, while the
+      # source uses iOS 26 symbols (UIBarButtonItemStyleProminent in WQUI.h,
+      # interactiveContentPopGestureRecognizer in main.m). @available is only
+      # a runtime check, the headers must exist at compile time, so Xcode 26.x
+      # is required.
       - name: Select Xcode
         shell: bash
         env:
@@ -73,7 +74,7 @@ jobs:
           set -euo pipefail
           app="/Applications/Xcode_${XCODE_VERSION}.app"
           if [[ ! -d "$app" ]]; then
-            echo "????? ${app},????:" >&2
+            echo "Xcode ${app} is not installed; available versions:" >&2
             ls -d /Applications/Xcode*.app >&2 || true
             exit 1
           fi
@@ -84,7 +85,7 @@ jobs:
           echo "iPhoneOS SDK: $sdk_version"
           major=${sdk_version%%.*}
           if [[ "$major" -lt 26 ]]; then
-            echo "SDK ${sdk_version} ?? 26,??????" >&2
+            echo "SDK ${sdk_version} is below 26, the source cannot be compiled" >&2
             exit 1
           fi
 
@@ -103,17 +104,17 @@ jobs:
           if [[ "$EVENT_NAME" == "push" && "$REF_NAME" == v* ]]; then
             tag_version=${REF_NAME#v}
             if [[ "$tag_version" != "$version" ]]; then
-              echo "?? ${REF_NAME} ? Info.plist ???? ${version} ???,????" >&2
+              echo "Tag ${REF_NAME} does not match the Info.plist version ${version}, refusing to publish" >&2
               exit 1
             fi
           fi
-          # ?????? publish ??;?????????
+          # Manual runs follow the publish switch; tag pushes always publish.
           if [[ "$EVENT_NAME" == "workflow_dispatch" && "$INPUT_PUBLISH" == "false" ]]; then
             publish=false
           else
             publish=true
           fi
-          # ????:????????,??????? RELEASE_NOTES_<???>.md?
+          # Release notes: use the manual input first, then RELEASE_NOTES_<version>.md.
           notes_file="RELEASE_NOTES_${version}.md"
           {
             echo "version=$version"
@@ -133,7 +134,7 @@ jobs:
               echo "WQ_EOF"
             fi
           } >> "$GITHUB_OUTPUT"
-          echo "?? ${version}(??? ${build}),??:${publish}"
+          echo "Version ${version} (build ${build}), publish: ${publish}"
 
       - name: Run regression preflight
         if: ${{ !inputs.skip_tests }}
@@ -155,10 +156,12 @@ jobs:
           WQ_ENTITLEMENTS: ${{ github.workspace }}/entitlements-trollstore.plist
         run: WQFILES_FINAL_IPA="$RUNNER_TEMP/WQFiles-trollstore.tipa" bash build.sh
 
-      # ????(?????Feather?ESign ?)???????? App ID ??
-      # application-identifier,??? IPA ??? Bundle ID?hotd0g ??
-      # siriactionsd ???,????????? == ????????,????
-      # ?? 4097????? Bundle ID ????? App ID,??????????
+      # Certificate signers (i4, Feather, ESign and similar) write the App ID
+      # from the provisioning profile into application-identifier but keep the
+      # IPA's own Bundle ID. hotd0g goes through siriactionsd, which only
+      # accepts an app whose signing identifier == installed identifier, and
+      # returns 4097 when they differ. This step changes the Bundle ID to the
+      # certificate's App ID so both sides match.
       - name: Repack with Bundle ID
         if: ${{ inputs.bundle_id }}
         shell: bash
@@ -173,9 +176,10 @@ jobs:
           app=repack/Payload/WQFiles.app
           /usr/libexec/PlistBuddy -c "Set :CFBundleIdentifier $BUNDLE_ID" "$app/Info.plist"
           /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Info.plist"
-          # ???????????? group.cz.kolbi.wqfiles,???????
-          # ?????????iOS 15 ? 18 ? hotd0g,??? App Group,
-          # ???????????????
+          # Certificate profiles usually don't include group.cz.kolbi.wqfiles,
+          # and carrying it would make the signer reject it as an entitlement
+          # error. iOS 15 to 18 use hotd0g, which needs no App Group, so leave
+          # an empty entitlements dictionary here.
           printf '%s\n' \
             '<?xml version="1.0" encoding="UTF-8"?>' \
             '<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">' \
@@ -197,25 +201,25 @@ jobs:
           set -euo pipefail
           cd "$RUNNER_TEMP"
           for ipa in WQFiles.ipa WQFiles-trollstore.tipa; do
-            [[ -f "$ipa" ]] || { echo "?? $ipa" >&2; exit 1; }
+            [[ -f "$ipa" ]] || { echo "Missing $ipa" >&2; exit 1; }
             entries=$(unzip -Z1 "$ipa")
-            grep -qx 'Payload/WQFiles.app/WQFiles' <<<"$entries" || { echo "$ipa ???????" >&2; exit 1; }
-            grep -qx 'Payload/WQFiles.app/Info.plist' <<<"$entries" || { echo "$ipa ?? Info.plist" >&2; exit 1; }
-            grep -qx 'Payload/WQFiles.app/Metadata.appintents/extract.actionsdata' <<<"$entries" || { echo "$ipa ?????????" >&2; exit 1; }
-            grep -qx 'Payload/WQFiles.app/Assets.car' <<<"$entries" || { echo "$ipa ?? Assets.car" >&2; exit 1; }
-            # ????????????? ReleaseNotes ??,?????????
-            grep -q 'Payload/WQFiles.app/ReleaseNotes/RELEASE_NOTES_' <<<"$entries" || { echo "$ipa ??????" >&2; exit 1; }
+            grep -qx 'Payload/WQFiles.app/WQFiles' <<<"$entries" || { echo "$ipa has no executable" >&2; exit 1; }
+            grep -qx 'Payload/WQFiles.app/Info.plist' <<<"$entries" || { echo "$ipa has no Info.plist" >&2; exit 1; }
+            grep -qx 'Payload/WQFiles.app/Metadata.appintents/extract.actionsdata' <<<"$entries" || { echo "$ipa has no Shortcuts metadata" >&2; exit 1; }
+            grep -qx 'Payload/WQFiles.app/Assets.car' <<<"$entries" || { echo "$ipa has no Assets.car" >&2; exit 1; }
+            # The in-app release notes page reads the ReleaseNotes folder; missing it shows a blank page.
+            grep -q 'Payload/WQFiles.app/ReleaseNotes/RELEASE_NOTES_' <<<"$entries" || { echo "$ipa has no release notes" >&2; exit 1; }
             lproj_count=$(grep -c 'Payload/WQFiles.app/[^/]*\.lproj/Localizable.strings$' <<<"$entries")
-            [[ "$lproj_count" -ge 40 ]] || { echo "$ipa ?? $lproj_count ???,?? 40" >&2; exit 1; }
+            [[ "$lproj_count" -ge 40 ]] || { echo "$ipa has only $lproj_count languages, fewer than 40" >&2; exit 1; }
             rm -rf "check-$ipa"
             mkdir -p "check-$ipa"
             unzip -q "$ipa" -d "check-$ipa"
             got_version=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "check-$ipa/Payload/WQFiles.app/Info.plist")
             got_build=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "check-$ipa/Payload/WQFiles.app/Info.plist")
-            [[ "$got_version" == "$VERSION" ]] || { echo "$ipa ??? $got_version ??? $VERSION ???" >&2; exit 1; }
-            [[ "$got_build" == "$BUILD" ]] || { echo "$ipa ??? $got_build ??? $BUILD ???" >&2; exit 1; }
+            [[ "$got_version" == "$VERSION" ]] || { echo "$ipa version $got_version does not match source $VERSION" >&2; exit 1; }
+            [[ "$got_build" == "$BUILD" ]] || { echo "$ipa build $got_build does not match source $BUILD" >&2; exit 1; }
             codesign --verify --deep --strict "check-$ipa/Payload/WQFiles.app"
-            echo "$ipa ????:$lproj_count ???,?? $got_version ($got_build)"
+            echo "$ipa verified: $lproj_count languages, version $got_version ($got_build)"
           done
 
       - name: Generate SHA256SUMS.txt
@@ -256,9 +260,10 @@ jobs:
             assets+=("WQFiles-${BUNDLE_ID}.ipa")
           fi
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            # ??????:???????????--?????????????,
-            # ????????(HTTP 422: Cannot delete asset from an immutable
-            # release),? --clobber ????????????
+            # Re-running the same version only updates the notes. Assets are not
+            # overwritten: if the repo enabled immutable releases, deleting an
+            # asset is refused (HTTP 422: Cannot delete asset from an immutable
+            # release), and --clobber works by deleting first.
             gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --title "$title" --notes "$NOTES"
             missing=()
             for f in "${assets[@]}"; do
@@ -267,11 +272,11 @@ jobs:
               fi
             done
             if (( ${#missing[@]} )); then
-              echo "???????:${missing[*]}"
+              echo "Uploading missing assets: ${missing[*]}"
               gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" "${missing[@]}" \
-                || echo "::warning::??????,????????;Release ?????????"
+                || echo "::warning::asset upload failed; the Release exists and its notes were updated"
             else
-              echo "????,????(?????,???????)"
+              echo "All assets present, skipping upload (releases are immutable, existing assets are not overwritten)"
             fi
           else
             gh release create "$TAG" --repo "$GITHUB_REPOSITORY" \
@@ -280,11 +285,12 @@ jobs:
               --notes "$NOTES" \
               "${assets[@]}"
           fi
-          # ???????????,?????????;??????????
-          # git ??????????,?????? cd ???????
+          # Tag the manual run so it can be re-run from the tag later; tag
+          # pushes already created it.
+          # git must run inside the repository; the script cd'd to a temp dir earlier.
           cd "$GITHUB_WORKSPACE"
           if ! git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null 2>&1; then
             git tag "$TAG" "$GITHUB_SHA"
-            git push origin "refs/tags/$TAG" || echo "::warning::?? $TAG ????,Release ???"
+            git push origin "refs/tags/$TAG" || echo "::warning::tag $TAG push failed, the Release was published anyway"
           fi
-          echo "???:$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json url --jq .url)"
+          echo "Published: $(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json url --jq .url)"
