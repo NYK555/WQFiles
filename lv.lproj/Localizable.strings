@@ -36,6 +36,7 @@
 "Copy Identifier" = "Kopēt identifikatoru";
 "Copy Path" = "Kopēt ceļu";
 "New Folder" = "Jauna mape";
+"New File" = "Jauns fails";
 "Import File" = "Importēt failu";
 "Select" = "Atlasīt";
 "Select All" = "Atlasīt visu";
@@ -136,6 +137,7 @@
 "Open System Group" = "Atvērt sistēmas grupu";
 "A folder or file path" = "Mapes vai faila ceļš";
 "Cannot create folder" = "Nevar izveidot mapi";
+"Cannot create file" = "Nevar izveidot failu";
 "Cannot rename" = "Nevar pārdēvēt";
 "Cannot delete" = "Nevar izdzēst";
 "Cannot delete backup" = "Nevar izdzēst dublējumu";
@@ -349,6 +351,9 @@
 "Select app caches or Crash Logs to see the deletion scope. No backup is kept." = "Atlasiet lietotņu kešatmiņas vai avāriju žurnālus, lai redzētu dzēšanas apjomu. Dublējums netiek saglabāts.";
 "Select None" = "Neatlasīt neko";
 "Select Large Caches (50 MB+)" = "Atlasīt lielas kešatmiņas (50 MB+)";
+"Minimum Size" = "Minimālais lielums";
+"No Minimum" = "Bez minimuma";
+"Apps with less than %@ to clean are hidden and not cleaned (%@ → %@)." = "Lietotnes, kurās tīrāms mazāk nekā %@, ir paslēptas un netiek tīrītas (%@ → %@).";
 "Scan incomplete: %@. See Log." = "Skenēšana nav pabeigta: %@. Skatiet žurnālu.";
 "limited rows are excluded; the remaining rows can still be cleaned" = "rindas ar ierobežotu piekļuvi ir izslēgtas; pārējās rindas joprojām var tīrīt";
 "Crash Logs" = "Avāriju žurnāli";
@@ -681,8 +686,7 @@
 "read" = "lasīt";
 "open" = "atvērt";
 "This file belongs to %@ (mode %o) and only its owner may %@ it. WQ Files reaches the folder, but runs as mobile (uid %d), so no app can %@ this file." = "Šis fails pieder lietotājam %@ (režīms %o), un tikai tā īpašnieks drīkst veikt darbību %@. WQ Files var piekļūt mapei, bet darbojas kā mobile (uid %d), tāpēc neviena lietotne nevar veikt darbību %@ ar šo failu.";
-"The archive would be larger than 4 GB, which isn't supported yet." = "Arhīvs būtu lielāks par 4 GB, kas vēl netiek atbalstīts.";
-"Too many items for one ZIP (more than 65535)." = "Vienā ZIP failā ir pārāk daudz vienumu (vairāk nekā 65535).";
+"Too many items for one ZIP (more than 100000)." = "Vienā ZIP failā ir pārāk daudz vienumu (vairāk nekā 100000).";
 "Can't read %@ (%s)" = "Nevar nolasīt %@ (%s)";
 "Can't start compression" = "Nevar sākt saspiešanu";
 "Compression failed" = "Saspiešana neizdevās";
@@ -940,6 +944,14 @@
 "Modified" = "Modificēts";
 "Owner" = "Īpašnieks";
 "Permissions" = "Atļaujas";
+"Locked" = "Bloķēts";
+"Lock" = "Bloķēt";
+"Unlock" = "Atbloķēt";
+"Yes" = "Jā";
+"No" = "Nē";
+"A locked file can't be changed, replaced, renamed or deleted until you unlock it. The app or iOS service that uses it may stop working correctly, and iOS may remove the lock." = "Bloķētu failu nevar mainīt, aizstāt, pārdēvēt vai dzēst, līdz to atbloķējat. Lietotne vai iOS pakalpojums, kas to izmanto, var pārstāt pareizi darboties, un iOS var noņemt bloķēšanu.";
+"Apps and iOS can change, replace and delete this file again." = "Lietotnes un iOS atkal var mainīt, aizstāt un dzēst šo failu.";
+"“%@” is locked. Unlock it in Get Info first." = "“%@” ir bloķēts. Vispirms atbloķējiet to sadaļā “Iegūt informāciju”.";
 "Inode" = "Inode";
 "Points to" = "Norāda uz";
 "at least %@ (some items couldn't be read)" = "vismaz %@ (dažus vienumus neizdevās nolasīt)";
@@ -1322,11 +1334,11 @@
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Nav izslēgtu lietotņu. Lai lietotni neiekļautu sadaļā Lietotnes un Kešatmiņas tīrītājā, turiet uz tās pirkstu un izvēlieties Izslēgt.";
 
 /* hotd0g */
-"Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "Lietotnes netiek rādītas: šajā iOS versijā hotd0g ir vienīgais piekļuves ceļš, un tas nevarēja tās uzskaitīt (%@). Izmantojiet Iestatījumi → Problēmu novēršana → hotd0g lokālā iestatīšana un skatiet žurnālu.";
+"Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → Check hotd0g, and see Log." = "Lietotnes netiek rādītas: šajā iOS versijā hotd0g ir vienīgais piekļuves ceļš, un tas nevarēja tās uzskaitīt (%@). Izmantojiet Iestatījumi → Problēmu novēršana → Pārbaudīt hotd0g un skatiet žurnālu.";
 "Missing, so worse_query can't run: WQ Files uses hotd0g instead, which doesn't use the App Group." = "Trūkst, tāpēc worse_query nevar darboties: WQ Files tā vietā izmanto hotd0g, kas neizmanto App Group.";
 "Not needed: on this iOS version WQ Files uses hotd0g, which doesn't use the App Group." = "Nav nepieciešams: šajā iOS versijā WQ Files izmanto hotd0g, kas neizmanto App Group.";
 "The Siri Shortcuts service, which hotd0g goes through, isn't answering: it isn't running or got stuck (for example after many folders were opened). Restart the device, then open WQ Files again. On a jailbroken device, killing siriactionsd (for example with CocoaTop) does the same: it starts again on the next connection." = "Siri Shortcuts pakalpojums, caur kuru darbojas hotd0g, neatbild: tas nedarbojas vai ir iestrēdzis (piemēram, pēc daudzu mapju atvēršanas). Restartējiet ierīci un pēc tam vēlreiz atveriet WQ Files. Ierīcē ar jailbreak to pašu panāk siriactionsd apturēšana (piemēram, ar CocoaTop): tas atkal startē pie nākamā savienojuma.";
-"hotd0g is the only access route on this iOS version and couldn't list them: %@. Open Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "hotd0g šajā iOS versijā ir vienīgais piekļuves ceļš, un tas nevarēja tās uzskaitīt: %@. Atveriet Iestatījumi → Problēmu novēršana → hotd0g lokālā iestatīšana un skatiet žurnālu.";
+"hotd0g is the only access route on this iOS version and couldn't list them: %@. Open Settings → Troubleshooting → Check hotd0g, and see Log." = "hotd0g šajā iOS versijā ir vienīgais piekļuves ceļš, un tas nevarēja tās uzskaitīt: %@. Atveriet Iestatījumi → Problēmu novēršana → Pārbaudīt hotd0g un skatiet žurnālu.";
 "None of %lu sampled app folders could be opened. Apple patched worse_query in iOS 27.3 beta 2, so this build (%@) uses hotd0g, which couldn't open them either. Restart the device and try again; if it stays like this, send the Log." = "Nevarēja atvērt nevienu no %lu pārbaudītajām lietotņu mapēm. Apple salaboja worse_query versijā iOS 27.3 beta 2, tāpēc šis būvējums (%@) izmanto hotd0g, kas arī nevarēja tās atvērt. Restartējiet ierīci un mēģiniet vēlreiz; ja tā turpinās, nosūtiet žurnālu.";
 "iOS %@ through hotd0g (experimental)." = "iOS %@ caur hotd0g (eksperimentāli).";
 "iOS %@ (%@): Apple patched worse_query in iOS 27.3 beta 2, so WQ Files uses hotd0g here." = "iOS %@ (%@): Apple salaboja worse_query versijā iOS 27.3 beta 2, tāpēc WQ Files šeit izmanto hotd0g.";
@@ -1341,10 +1353,10 @@
 "Prefer hotd0g" = "Dot priekšroku hotd0g";
 "worse_query only" = "Tikai worse_query";
 "Automatic" = "Automātiski";
-"hotd0g Local Setup" = "hotd0g lokālā iestatīšana";
+"Check hotd0g" = "Pārbaudīt hotd0g";
 "Ready" = "Gatavs";
 "Not checked yet" = "Vēl nav pārbaudīts";
-"Choose On My iPhone folder" = "Izvēlēties mapi vietā “Manā iPhone”";
+"Not working" = "Nedarbojas";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g neatbildēja laikā. Siri Shortcuts pakalpojums var būt lēns vai iestrēdzis: restartējiet ierīci (vai, ja ierīcei ir jailbreak, apturiet siriactionsd) un mēģiniet vēlreiz; skatiet žurnālu.";
 "Access Route" = "Piekļuves ceļš";
 
@@ -1353,17 +1365,15 @@
 "hotd0g Can't Connect" = "hotd0g nevar izveidot savienojumu";
 "%@\n\nSee Log for details." = "%@\n\nSkatiet Log.";
 "Using worse_query" = "Tiek izmantots worse_query";
-"hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here. For the faster direct listing, set up a folder in hotd0g Local Setup." = "hotd0g nevarēja uzskaitīt mapes bez nesēja, tāpēc WQ Files turpina izmantot worse_query, kas šeit jau darbojas. Ātrākam tiešajam sarakstam iestatiet mapi hotd0g vietējā iestatījumā.";
+"hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here." = "hotd0g nevarēja uzskaitīt mapes bez nesēja, tāpēc WQ Files turpina izmantot worse_query, kas šeit jau darbojas.";
 "Testing hotd0g" = "Notiek hotd0g pārbaude";
 "Connecting to Siri Shortcuts and listing the app folders…" = "Notiek savienošanās ar Siri Shortcuts un lietotņu mapju uzskaitīšana…";
-"Set Up hotd0g Without iCloud" = "Iestatīt hotd0g bez iCloud";
 "Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Izvēlieties jebkuru mapi sadaļā “Manā iPhone”. WQ Files saglabā hotd0g FileProvider grāmatzīmi; pati mape netiek lasīta, kopēta vai mainīta. Tas jādara atkārtoti tikai tad, ja saglabātā grāmatzīme pārstās darboties.";
 "Choose Folder" = "Izvēlēties mapi";
-"Local Setup Failed" = "Vietējais iestatījums neizdevās";
 "The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "Atlasītais vienums nesniedza FileProvider grāmatzīmi. Izvēlieties mapi sadaļā “Manā iPhone” vai pie cita failu nodrošinātāja. Skatiet Log.";
 "hotd0g Still Can't Connect" = "hotd0g joprojām nevar izveidot savienojumu";
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "Nesējs ir saglabāts, bet hotd0g nevarēja uzskaitīt mapi: %@\n\nSkatiet Log.";
-"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 15/16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "hotd0g vietējais iestatījums: iOS 18 un iOS 27 hotd0g nepieciešama FileProvider grāmatzīme; iOS 15/16/17 tā nav vajadzīga. Ja iCloud Drive ir izslēgts, vienreiz izvēlieties mapi sadaļā “Manā iPhone”; atlasītā mape netiek lasīta. Vietās, kur worse_query jau darbojas, tas nav obligāti — tikai hotd0g ātrākam tiešajam sarakstam. iOS 18 un labotajā iOS 27.3 WQ Files uzskaita lietotņu mapes caur hotd0g, nevis skenē visus failus.";
+"Check hotd0g: tests whether hotd0g can open the app folders. WQ Files sets hotd0g up by itself; only if that fails does it ask for a folder." = "Pārbaudīt hotd0g: pārbauda, vai hotd0g var atvērt lietotņu mapes. WQ Files pats iestata hotd0g un mapi prasa tikai tad, ja tas neizdodas.";
 "%@. The previous data was put back.%@" = "%@. Iepriekšējie dati tika atjaunoti.%@";
 "%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, un arī iepriekšējo datu atjaunošana neizdevās (%@). Tie ir dublējumā %@; skatiet Žurnālu.%@";
 "%@ Some selected backups may still exist." = "%@ Daži atlasītie dublējumi joprojām var pastāvēt.";
@@ -1379,8 +1389,8 @@
 "Flow" = "Plūsma";
 "Minimal" = "Minimāls";
 "WQ Files requires iOS 15 or later." = "WQ Files nepieciešama iOS 15 vai jaunāka.";
-"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "nav FileProvider nesēja; izvēlieties mapi sadaļā “Manā iPhone” hotd0g vietējā iestatījumā";
-"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "nav FileProvider nesēja, un vienkāršais grāmatzīmes maršruts šajā iOS versijā tiek noraidīts; izvēlieties mapi sadaļā “Manā iPhone” hotd0g vietējā iestatījumā";
+"no FileProvider carrier" = "nav FileProvider nesēja";
+"no FileProvider carrier, and the plain bookmark route is refused on this iOS version" = "nav FileProvider nesēja, un vienkāršais grāmatzīmes maršruts šajā iOS versijā tiek noraidīts";
 "failed" = "neizdevās";
 
 /* media errors */
@@ -1425,7 +1435,6 @@
 "%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu saites vai īpaši faili nav ZIP failā; ZIP tos nevar saturēt.";
 "%@ (%lu items left out)" = "%@ (izlaisti %lu vienumi)";
 "The property list was too large to pass to the script whole; it saw part of it." = "Rekvizītu saraksts bija pārāk liels, lai to nodotu skriptam pilnībā; tas redzēja tikai daļu.";
-"No folder needed" = "Mape nav nepieciešama";
 
 /* Folder pickers refused by a forced-copy import fix (#122) */
 "Can't Choose a Folder" = "Nevar izvēlēties mapi";
@@ -1458,3 +1467,38 @@
 "Upload failed: the connection was lost. Keep WQ Files open and on screen until the upload finishes." = "Augšupielāde neizdevās: savienojums pārtrūka. Turiet WQ Files atvērtu un ekrānā, līdz augšupielāde beidzas.";
 "Sharing stopped because WQ Files went to the background. An upload that was still running did not finish." = "Kopīgošana tika apturēta, jo WQ Files pārgāja fonā. Augšupielāde, kas vēl notika, netika pabeigta.";
 "Compact List" = "Kompakts saraksts";
+"Folder already exists" = "Mape jau pastāv";
+"%@ already exists here. Merging replaces files with the same name (each is backed up first) and keeps all other files. Close the app that uses them first." = "%@ šeit jau pastāv. Apvienošana aizstāj failus ar tādu pašu nosaukumu (katram vispirms tiek izveidots dublējums) un saglabā visus pārējos failus. Vispirms aizveriet lietotni, kas tos izmanto.";
+"Merge and Replace" = "Apvienot un aizstāt";
+"Files replaced: %lu. The previous versions are in Backups." = "Aizstātie faili: %lu. Iepriekšējās versijas atrodas dublējumos.";
+"Not imported: %@ is not the same kind of item here as in the import (file, folder or link)." = "Nav importēts: %@ šeit nav tāda paša veida vienums kā importā (fails, mape vai saite).";
+"The import stopped, and everything was put back as it was." = "Importēšana tika pārtraukta, un viss tika atjaunots, kā bija.";
+"The import stopped, and some items could not be put back. The previous versions are in Backups." = "Importēšana tika pārtraukta, un dažus vienumus neizdevās atjaunot. Iepriekšējās versijas atrodas dublējumos.";
+"Not moved: %@ is not the same kind of item in both folders (file, folder or link)." = "Nav pārvietots: %@ abās mapēs nav viena veida vienums (fails, mape vai saite).";
+"The move stopped, and everything was put back as it was." = "Pārvietošana tika pārtraukta, un viss tika atjaunots, kā bija.";
+"The move stopped, and some items could not be put back. The previous versions are in Backups." = "Pārvietošana tika pārtraukta, un dažus vienumus neizdevās atjaunot. Iepriekšējās versijas atrodas dublējumos.";
+"Some items stayed in the original folder: %@" = "Daži vienumi palika sākotnējā mapē: %@";
+"Nothing was changed." = "Nekas netika mainīts.";
+"Disk Usage" = "Vietas lietojums";
+"No copy is made in Backups, so this can't be undone. Backups made earlier stay." = "Dublējumos kopija netiek veidota, tāpēc to nevar atsaukt. Iepriekšējie dublējumi paliek.";
+"Not loaded yet. Pull down to load." = "Vēl nav ielādēts. Velciet uz leju, lai ielādētu.";
+"Load Apps Automatically" = "Automātiski ielādēt lietotnes";
+"Load Apps Automatically: when off, Apps and App Data don't read every app when you open them. They show the last list, or stay empty, until you pull down." = "Automātiski ielādēt lietotnes: ja izslēgts, “Lietotnes” un “Lietotņu dati” atverot nenolasa visas lietotnes. Tiek rādīts pēdējais saraksts vai nekas, līdz pavelkat uz leju.";
+"Parent Folder" = "Augstākā mape";
+"Search keys and values" = "Meklēt atslēgas un vērtības";
+"%lu files were deleted, then:\n%@" = "Tika izdzēsti %lu faili, pēc tam:\n%@";
+"Stopped after %lu files were deleted." = "Apturēts pēc %lu failu dzēšanas.";
+"Rename Backup…" = "Pārdēvēt dublējumu…";
+"Rename which backup?" = "Kuru dublējumu vēlaties pārdēvēt?";
+"Only the name shown in WQ Files changes. Leave it empty to show the original name again." = "Mainās tikai WQ Files redzamais nosaukums. Atstājiet to tukšu, lai atkal rādītu sākotnējo nosaukumu.";
+"Save to Files…" = "Saglabāt lietotnē Faili…";
+"Left out: %lu. These items couldn't be read, or are links or special files." = "Izlaisti: %lu. Šos vienumus nevarēja nolasīt, vai arī tie ir saites vai īpaši faili.";
+"This is part of your photo, music or ringtone library. Deleting it here can damage the library. If possible, delete it in the Photos or Music app instead." = "Šī ir daļa no jūsu fotoattēlu, mūzikas vai zvana signālu bibliotēkas. Dzēšot šeit, bibliotēku var sabojāt. Ja iespējams, izdzēsiet to lietotnē Photos vai Music.";
+"This item's permissions (mode %03o) don't allow this, but you can change them: touch and hold the item, then %@ → %@ → %03o." = "Šī vienuma atļaujas (režīms %03o) to neļauj, taču varat tās mainīt: pieskarieties vienumam un turiet, pēc tam %@ → %@ → %03o.";
+"This item's permissions (mode %03o) don't let WQ Files open it. WQ Files can change them to %03o and open it. The app it belongs to may have set them on purpose." = "Šī vienuma atļaujas (režīms %03o) neļauj WQ Files to atvērt. WQ Files var tās mainīt uz %03o un vienumu atvērt. Lietotne, kurai tas pieder, iespējams, tās iestatīja apzināti.";
+"Change and Open" = "Mainīt un atvērt";
+"Delete from Photos" = "Dzēst no Photos";
+"Deleting only the file leaves its entry in Photos. “Delete from Photos” moves the item to Recently Deleted in the Photos app instead, and iOS removes the file about 30 days later. With iCloud Photos, it's deleted on all your devices." = "Ja izdzēš tikai failu, tā ieraksts paliek lietotnē Photos. “Dzēst no Photos” tā vietā pārvieto vienumu uz nesen dzēstajiem lietotnē Photos, un iOS noņem failu pēc apmēram 30 dienām. Ja izmantojat iCloud Photos, tas tiek izdzēsts visās jūsu ierīcēs.";
+"WQ Files couldn't find this in your photo library. It may be hidden, already in Recently Deleted in the Photos app, or part of another photo, such as a Live Photo." = "WQ Files neatrada šo vienumu jūsu fotoattēlu bibliotēkā. Tas var būt paslēpts, jau atrasties pie nesen dzēstajiem lietotnē Photos vai būt cita fotoattēla, piemēram, Live Photo, daļa.";
+"To delete from Photos, WQ Files needs full access to your photo library. You can allow it in the Settings app, under WQ Files → Photos." = "Lai dzēstu no Photos, WQ Files ir vajadzīga pilna piekļuve jūsu fotoattēlu bibliotēkai. To var atļaut lietotnē Settings, sadaļā WQ Files → Photos.";
+"hotd0g works on this device." = "hotd0g šajā ierīcē darbojas.";

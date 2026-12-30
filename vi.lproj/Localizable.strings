@@ -36,6 +36,7 @@
 "Copy Identifier" = "Sao chép Định danh";
 "Copy Path" = "Sao chép Đường dẫn";
 "New Folder" = "Thư mục mới";
+"New File" = "Tệp mới";
 "Import File" = "Nhập Tệp";
 "Select" = "Chọn";
 "Select All" = "Chọn tất cả";
@@ -136,6 +137,7 @@
 "Open System Group" = "Mở Nhóm hệ thống";
 "A folder or file path" = "Một đường dẫn thư mục hoặc tệp";
 "Cannot create folder" = "Không thể tạo thư mục";
+"Cannot create file" = "Không thể tạo tệp";
 "Cannot rename" = "Không thể đổi tên";
 "Cannot delete" = "Không thể xóa";
 "Cannot delete backup" = "Không thể xóa bản sao lưu";
@@ -349,6 +351,9 @@
 "Select app caches or Crash Logs to see the deletion scope. No backup is kept." = "Chọn bộ đệm ứng dụng hoặc Nhật ký Crash để xem phạm vi xóa. Không có bản sao lưu nào được giữ lại.";
 "Select None" = "Bỏ chọn tất cả";
 "Select Large Caches (50 MB+)" = "Chọn các Bộ đệm lớn (50 MB+)";
+"Minimum Size" = "Kích thước tối thiểu";
+"No Minimum" = "Không giới hạn";
+"Apps with less than %@ to clean are hidden and not cleaned (%@ → %@)." = "Các ứng dụng có ít hơn %@ để dọn sẽ bị ẩn và không được dọn (%@ → %@).";
 "Scan incomplete: %@. See Log." = "Quét không hoàn tất: %@. Xem Nhật ký.";
 "limited rows are excluded; the remaining rows can still be cleaned" = "các hàng bị giới hạn được loại trừ; các hàng còn lại vẫn có thể được dọn dẹp";
 "Crash Logs" = "Nhật ký Crash";
@@ -681,8 +686,7 @@
 "read" = "đọc";
 "open" = "mở";
 "This file belongs to %@ (mode %o) and only its owner may %@ it. WQ Files reaches the folder, but runs as mobile (uid %d), so no app can %@ this file." = "Tệp này thuộc về %@ (chế độ %o) và chỉ chủ sở hữu của nó mới có thể %@ nó. WQ Files tiếp cận thư mục này, nhưng chạy dưới quyền mobile (uid %d), nên không ứng dụng nào có thể %@ tệp này.";
-"The archive would be larger than 4 GB, which isn't supported yet." = "Tệp nén sẽ lớn hơn 4 GB, điều này hiện chưa được hỗ trợ.";
-"Too many items for one ZIP (more than 65535)." = "Quá nhiều mục cho một ZIP (nhiều hơn 65535).";
+"Too many items for one ZIP (more than 100000)." = "Quá nhiều mục cho một ZIP (nhiều hơn 100000).";
 "Can't read %@ (%s)" = "Không thể đọc %@ (%s)";
 "Can't start compression" = "Không thể bắt đầu nén";
 "Compression failed" = "Nén thất bại";
@@ -940,6 +944,14 @@
 "Modified" = "Ngày sửa đổi";
 "Owner" = "Chủ sở hữu";
 "Permissions" = "Quyền hạn";
+"Locked" = "Đã khóa";
+"Lock" = "Khóa";
+"Unlock" = "Mở khóa";
+"Yes" = "Có";
+"No" = "Không";
+"A locked file can't be changed, replaced, renamed or deleted until you unlock it. The app or iOS service that uses it may stop working correctly, and iOS may remove the lock." = "Không thể thay đổi, thay thế, đổi tên hoặc xóa tệp đã khóa cho đến khi bạn mở khóa. Ứng dụng hoặc dịch vụ iOS dùng tệp này có thể không còn hoạt động đúng, và iOS có thể gỡ khóa.";
+"Apps and iOS can change, replace and delete this file again." = "Ứng dụng và iOS lại có thể thay đổi, thay thế và xóa tệp này.";
+"“%@” is locked. Unlock it in Get Info first." = "“%@” đã bị khóa. Trước tiên hãy mở khóa trong “Lấy Thông tin”.";
 "Inode" = "Inode";
 "Points to" = "Trỏ tới";
 "at least %@ (some items couldn't be read)" = "ít nhất %@ (một số mục không thể đọc được)";
@@ -1322,11 +1334,11 @@
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Không có ứng dụng bị loại trừ. Để loại một ứng dụng khỏi Ứng dụng và Dọn dẹp Bộ đệm, hãy chạm và giữ ứng dụng đó rồi chọn Loại trừ.";
 
 /* hotd0g */
-"Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "Không liệt kê được ứng dụng: trên phiên bản iOS này, hotd0g là cách truy cập duy nhất và nó không thể liệt kê chúng (%@). Hãy dùng Cài đặt → Khắc phục Sự cố → Thiết lập cục bộ hotd0g và xem Nhật ký.";
+"Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → Check hotd0g, and see Log." = "Không liệt kê được ứng dụng: trên phiên bản iOS này, hotd0g là cách truy cập duy nhất và nó không thể liệt kê chúng (%@). Hãy dùng Cài đặt → Khắc phục Sự cố → Kiểm tra hotd0g và xem Nhật ký.";
 "Missing, so worse_query can't run: WQ Files uses hotd0g instead, which doesn't use the App Group." = "Bị thiếu nên worse_query không thể chạy: WQ Files dùng hotd0g thay thế, vốn không dùng Nhóm ứng dụng.";
 "Not needed: on this iOS version WQ Files uses hotd0g, which doesn't use the App Group." = "Không cần: trên phiên bản iOS này, WQ Files dùng hotd0g, vốn không dùng Nhóm ứng dụng.";
 "The Siri Shortcuts service, which hotd0g goes through, isn't answering: it isn't running or got stuck (for example after many folders were opened). Restart the device, then open WQ Files again. On a jailbroken device, killing siriactionsd (for example with CocoaTop) does the same: it starts again on the next connection." = "Dịch vụ Phím tắt Siri mà hotd0g đi qua không phản hồi: dịch vụ không chạy hoặc bị treo (ví dụ sau khi mở nhiều thư mục). Hãy khởi động lại thiết bị, rồi mở lại WQ Files. Trên thiết bị đã jailbreak, dừng siriactionsd (ví dụ bằng CocoaTop) cũng có tác dụng tương tự: dịch vụ sẽ khởi động lại ở lần kết nối tiếp theo.";
-"hotd0g is the only access route on this iOS version and couldn't list them: %@. Open Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "Trên phiên bản iOS này, hotd0g là cách truy cập duy nhất và nó không thể liệt kê chúng: %@. Hãy mở Cài đặt → Khắc phục Sự cố → Thiết lập cục bộ hotd0g và xem Nhật ký.";
+"hotd0g is the only access route on this iOS version and couldn't list them: %@. Open Settings → Troubleshooting → Check hotd0g, and see Log." = "Trên phiên bản iOS này, hotd0g là cách truy cập duy nhất và nó không thể liệt kê chúng: %@. Hãy mở Cài đặt → Khắc phục Sự cố → Kiểm tra hotd0g và xem Nhật ký.";
 "None of %lu sampled app folders could be opened. Apple patched worse_query in iOS 27.3 beta 2, so this build (%@) uses hotd0g, which couldn't open them either. Restart the device and try again; if it stays like this, send the Log." = "Không mở được thư mục nào trong số %lu thư mục ứng dụng được lấy mẫu. Apple đã vá worse_query trong iOS 27.3 beta 2, nên bản dựng này (%@) dùng hotd0g, nhưng hotd0g cũng không mở được chúng. Hãy khởi động lại thiết bị và thử lại; nếu vẫn như vậy, hãy gửi Nhật ký.";
 "iOS %@ through hotd0g (experimental)." = "iOS %@ qua hotd0g (thử nghiệm).";
 "iOS %@ (%@): Apple patched worse_query in iOS 27.3 beta 2, so WQ Files uses hotd0g here." = "iOS %@ (%@): Apple đã vá worse_query trong iOS 27.3 beta 2, nên WQ Files dùng hotd0g ở đây.";
@@ -1341,10 +1353,10 @@
 "Prefer hotd0g" = "Ưu tiên hotd0g";
 "worse_query only" = "Chỉ worse_query";
 "Automatic" = "Tự động";
-"hotd0g Local Setup" = "Thiết lập cục bộ hotd0g";
+"Check hotd0g" = "Kiểm tra hotd0g";
 "Ready" = "Sẵn sàng";
 "Not checked yet" = "Chưa kiểm tra";
-"Choose On My iPhone folder" = "Chọn thư mục Trên iPhone của tôi";
+"Not working" = "Không hoạt động";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g không phản hồi kịp. Dịch vụ Phím tắt Siri có thể chậm hoặc bị treo: hãy khởi động lại thiết bị (hoặc, nếu đã jailbreak, dừng siriactionsd) rồi thử lại; xem Nhật ký.";
 "Access Route" = "Cách truy cập";
 
@@ -1353,17 +1365,15 @@
 "hotd0g Can't Connect" = "hotd0g không thể kết nối";
 "%@\n\nSee Log for details." = "%@\n\nXem Log để biết chi tiết.";
 "Using worse_query" = "Đang dùng worse_query";
-"hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here. For the faster direct listing, set up a folder in hotd0g Local Setup." = "hotd0g không thể liệt kê thư mục khi không có carrier, nên WQ Files tiếp tục dùng worse_query vốn đã hoạt động ở đây. Để có danh sách trực tiếp nhanh hơn, hãy thiết lập một thư mục trong Thiết lập cục bộ của hotd0g.";
+"hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here." = "hotd0g không thể liệt kê thư mục khi không có carrier, nên WQ Files tiếp tục dùng worse_query vốn đã hoạt động ở đây.";
 "Testing hotd0g" = "Đang kiểm tra hotd0g";
 "Connecting to Siri Shortcuts and listing the app folders…" = "Đang kết nối với Siri Shortcuts và liệt kê các thư mục ứng dụng…";
-"Set Up hotd0g Without iCloud" = "Thiết lập hotd0g không cần iCloud";
 "Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Chọn bất kỳ thư mục nào trong “Trên iPhone của tôi”. WQ Files lưu bookmark FileProvider của nó cho hotd0g; bản thân thư mục không bị đọc, sao chép hay thay đổi. Bạn chỉ cần làm lại việc này nếu bookmark đã lưu ngừng hoạt động.";
 "Choose Folder" = "Chọn thư mục";
-"Local Setup Failed" = "Thiết lập cục bộ thất bại";
 "The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "Mục đã chọn không cung cấp bookmark FileProvider. Hãy chọn một thư mục trong “Trên iPhone của tôi” hoặc một nhà cung cấp tệp khác. Xem Log để biết chi tiết.";
 "hotd0g Still Can't Connect" = "hotd0g vẫn không thể kết nối";
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "Carrier đã được lưu, nhưng hotd0g không thể liệt kê thư mục: %@\n\nXem Log để biết chi tiết.";
-"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 15/16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "Thiết lập cục bộ hotd0g: trên iOS 18 và iOS 27, hotd0g cần bookmark FileProvider; iOS 15/16/17 không cần. Khi iCloud Drive tắt, hãy chọn một thư mục trong “Trên iPhone của tôi” một lần; thư mục đã chọn không bị đọc. Ở nơi worse_query đã hoạt động, việc này là tùy chọn — chỉ để hotd0g liệt kê trực tiếp nhanh hơn. Trên iOS 18 và iOS 27.3 đã vá, WQ Files liệt kê các thư mục ứng dụng qua hotd0g thay vì quét mọi tệp.";
+"Check hotd0g: tests whether hotd0g can open the app folders. WQ Files sets hotd0g up by itself; only if that fails does it ask for a folder." = "Kiểm tra hotd0g: kiểm tra xem hotd0g có mở được các thư mục ứng dụng không. WQ Files tự thiết lập hotd0g; chỉ khi không thành công mới yêu cầu chọn thư mục.";
 "%@. The previous data was put back.%@" = "%@. Dữ liệu trước đó đã được khôi phục.%@";
 "%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, và việc khôi phục dữ liệu trước đó cũng thất bại (%@). Dữ liệu nằm trong bản sao lưu %@; xem Nhật ký.%@";
 "%@ Some selected backups may still exist." = "%@ Một số bản sao lưu đã chọn có thể vẫn còn tồn tại.";
@@ -1379,8 +1389,8 @@
 "Flow" = "Dòng chảy";
 "Minimal" = "Tối giản";
 "WQ Files requires iOS 15 or later." = "WQ Files yêu cầu iOS 15 trở lên.";
-"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "không có carrier FileProvider; chọn một thư mục trong “Trên iPhone của tôi” trong Thiết lập cục bộ hotd0g";
-"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "không có carrier FileProvider và tuyến bookmark thông thường bị từ chối trên phiên bản iOS này; chọn một thư mục trong “Trên iPhone của tôi” trong Thiết lập cục bộ hotd0g";
+"no FileProvider carrier" = "không có carrier FileProvider";
+"no FileProvider carrier, and the plain bookmark route is refused on this iOS version" = "không có carrier FileProvider và tuyến bookmark thông thường bị từ chối trên phiên bản iOS này";
 "failed" = "thất bại";
 
 /* media errors */
@@ -1425,7 +1435,6 @@
 "%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu liên kết hoặc tệp đặc biệt không có trong ZIP; ZIP không thể chứa chúng.";
 "%@ (%lu items left out)" = "%@ (bỏ qua %lu mục)";
 "The property list was too large to pass to the script whole; it saw part of it." = "Danh sách thuộc tính quá lớn để chuyển toàn bộ cho script; script chỉ thấy một phần.";
-"No folder needed" = "Không cần thư mục";
 
 /* Folder pickers refused by a forced-copy import fix (#122) */
 "Can't Choose a Folder" = "Không thể chọn thư mục";
@@ -1458,3 +1467,38 @@
 "Upload failed: the connection was lost. Keep WQ Files open and on screen until the upload finishes." = "Tải lên thất bại: mất kết nối. Hãy giữ WQ Files mở và hiển thị trên màn hình cho đến khi tải lên xong.";
 "Sharing stopped because WQ Files went to the background. An upload that was still running did not finish." = "Đã dừng chia sẻ vì WQ Files chuyển sang chạy nền. Một lượt tải lên đang chạy đã không hoàn tất.";
 "Compact List" = "Danh sách thu gọn";
+"Folder already exists" = "Thư mục đã tồn tại";
+"%@ already exists here. Merging replaces files with the same name (each is backed up first) and keeps all other files. Close the app that uses them first." = "%@ đã tồn tại ở đây. Việc gộp sẽ thay thế các tệp trùng tên (mỗi tệp được sao lưu trước) và giữ lại tất cả các tệp khác. Hãy đóng ứng dụng đang dùng chúng trước.";
+"Merge and Replace" = "Gộp và Thay thế";
+"Files replaced: %lu. The previous versions are in Backups." = "Số tệp đã thay thế: %lu. Các phiên bản trước nằm trong Bản sao lưu.";
+"Not imported: %@ is not the same kind of item here as in the import (file, folder or link)." = "Chưa nhập: %@ ở đây không cùng loại với mục trong dữ liệu nhập (tệp, thư mục hoặc liên kết).";
+"The import stopped, and everything was put back as it was." = "Quá trình nhập đã dừng và mọi thứ được đưa về như cũ.";
+"The import stopped, and some items could not be put back. The previous versions are in Backups." = "Quá trình nhập đã dừng và một số mục không thể đưa về như cũ. Các phiên bản trước nằm trong Bản sao lưu.";
+"Not moved: %@ is not the same kind of item in both folders (file, folder or link)." = "Chưa di chuyển: %@ không cùng loại trong hai thư mục (tệp, thư mục hoặc liên kết).";
+"The move stopped, and everything was put back as it was." = "Quá trình di chuyển đã dừng và mọi thứ được đưa về như cũ.";
+"The move stopped, and some items could not be put back. The previous versions are in Backups." = "Quá trình di chuyển đã dừng và một số mục không thể đưa về như cũ. Các phiên bản trước nằm trong Bản sao lưu.";
+"Some items stayed in the original folder: %@" = "Một số mục vẫn ở thư mục ban đầu: %@";
+"Nothing was changed." = "Không có gì bị thay đổi.";
+"Disk Usage" = "Dung lượng đã dùng";
+"No copy is made in Backups, so this can't be undone. Backups made earlier stay." = "Không tạo bản sao nào trong Bản sao lưu nên không thể hoàn tác. Các bản sao lưu trước đó vẫn còn.";
+"Not loaded yet. Pull down to load." = "Chưa tải. Kéo xuống để tải.";
+"Load Apps Automatically" = "Tự động tải ứng dụng";
+"Load Apps Automatically: when off, Apps and App Data don't read every app when you open them. They show the last list, or stay empty, until you pull down." = "Tự động tải ứng dụng: khi tắt, “Ứng dụng” và “Dữ liệu ứng dụng” không đọc mọi ứng dụng khi bạn mở. Chúng hiển thị danh sách gần nhất, hoặc để trống, cho đến khi bạn kéo xuống.";
+"Parent Folder" = "Thư mục cha";
+"Search keys and values" = "Tìm khóa và giá trị";
+"%lu files were deleted, then:\n%@" = "%lu tệp đã bị xóa, sau đó:\n%@";
+"Stopped after %lu files were deleted." = "Đã dừng sau khi xóa %lu tệp.";
+"Rename Backup…" = "Đổi tên bản sao lưu…";
+"Rename which backup?" = "Đổi tên bản sao lưu nào?";
+"Only the name shown in WQ Files changes. Leave it empty to show the original name again." = "Chỉ tên hiển thị trong WQ Files thay đổi. Để trống để hiển thị lại tên gốc.";
+"Save to Files…" = "Lưu vào Tệp…";
+"Left out: %lu. These items couldn't be read, or are links or special files." = "Đã bỏ qua: %lu. Không thể đọc các mục này, hoặc chúng là liên kết hay tệp đặc biệt.";
+"This is part of your photo, music or ringtone library. Deleting it here can damage the library. If possible, delete it in the Photos or Music app instead." = "Mục này thuộc thư viện ảnh, nhạc hoặc nhạc chuông của bạn. Xóa ở đây có thể làm hỏng thư viện. Nếu có thể, hãy xóa trong ứng dụng Ảnh hoặc Nhạc.";
+"This item's permissions (mode %03o) don't allow this, but you can change them: touch and hold the item, then %@ → %@ → %03o." = "Quyền của mục này (chế độ %03o) không cho phép điều này, nhưng bạn có thể thay đổi: chạm và giữ mục, rồi %@ → %@ → %03o.";
+"This item's permissions (mode %03o) don't let WQ Files open it. WQ Files can change them to %03o and open it. The app it belongs to may have set them on purpose." = "Quyền của mục này (chế độ %03o) không cho phép WQ Files mở. WQ Files có thể đổi quyền thành %03o rồi mở mục. Có thể ứng dụng sở hữu mục này đã cố ý đặt như vậy.";
+"Change and Open" = "Thay đổi và mở";
+"Delete from Photos" = "Xóa khỏi Ảnh";
+"Deleting only the file leaves its entry in Photos. “Delete from Photos” moves the item to Recently Deleted in the Photos app instead, and iOS removes the file about 30 days later. With iCloud Photos, it's deleted on all your devices." = "Nếu chỉ xóa tệp, mục của tệp vẫn còn trong Ảnh. “Xóa khỏi Ảnh” sẽ chuyển mục vào Đã xóa gần đây trong ứng dụng Ảnh, và iOS xóa tệp sau khoảng 30 ngày. Với Ảnh iCloud, mục bị xóa trên tất cả thiết bị của bạn.";
+"WQ Files couldn't find this in your photo library. It may be hidden, already in Recently Deleted in the Photos app, or part of another photo, such as a Live Photo." = "WQ Files không tìm thấy mục này trong thư viện ảnh của bạn. Mục có thể đang bị ẩn, đã nằm trong Đã xóa gần đây của ứng dụng Ảnh hoặc là một phần của ảnh khác, chẳng hạn Live Photo.";
+"To delete from Photos, WQ Files needs full access to your photo library. You can allow it in the Settings app, under WQ Files → Photos." = "Để xóa khỏi Ảnh, WQ Files cần toàn quyền truy cập thư viện ảnh của bạn. Bạn có thể cho phép trong ứng dụng Cài đặt, tại WQ Files → Ảnh.";
+"hotd0g works on this device." = "hotd0g hoạt động trên thiết bị này.";

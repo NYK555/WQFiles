@@ -36,6 +36,7 @@
 "Copy Identifier" = "Copy Identifier";
 "Copy Path" = "Copy Path";
 "New Folder" = "New Folder";
+"New File" = "New File";
 "Import File" = "Import File";
 "Select" = "Select";
 "Select All" = "Select All";
@@ -136,6 +137,7 @@
 "Open System Group" = "Open System Group";
 "A folder or file path" = "A folder or file path";
 "Cannot create folder" = "Cannot create folder";
+"Cannot create file" = "Cannot create file";
 "Cannot rename" = "Cannot rename";
 "Cannot delete" = "Cannot delete";
 "Cannot delete backup" = "Cannot delete backup";
@@ -349,6 +351,9 @@
 "Select app caches or Crash Logs to see the deletion scope. No backup is kept." = "Select app caches or Crash Logs to see the deletion scope. No backup is kept.";
 "Select None" = "Select None";
 "Select Large Caches (50 MB+)" = "Select Large Caches (50 MB+)";
+"Minimum Size" = "Minimum Size";
+"No Minimum" = "No Minimum";
+"Apps with less than %@ to clean are hidden and not cleaned (%@ → %@)." = "Apps with less than %@ to clean are hidden and not cleaned (%@ → %@).";
 "Scan incomplete: %@. See Log." = "Scan incomplete: %@. See Log.";
 "limited rows are excluded; the remaining rows can still be cleaned" = "limited rows are excluded; the remaining rows can still be cleaned";
 "Crash Logs" = "Crash Logs";
@@ -681,8 +686,7 @@
 "read" = "read";
 "open" = "open";
 "This file belongs to %@ (mode %o) and only its owner may %@ it. WQ Files reaches the folder, but runs as mobile (uid %d), so no app can %@ this file." = "This file belongs to %@ (mode %o) and only its owner may %@ it. WQ Files reaches the folder, but runs as mobile (uid %d), so no app can %@ this file.";
-"The archive would be larger than 4 GB, which isn't supported yet." = "The archive would be larger than 4 GB, which isn't supported yet.";
-"Too many items for one ZIP (more than 65535)." = "Too many items for one ZIP (more than 65535).";
+"Too many items for one ZIP (more than 100000)." = "Too many items for one ZIP (more than 100000).";
 "Can't read %@ (%s)" = "Can't read %@ (%s)";
 "Can't start compression" = "Can't start compression";
 "Compression failed" = "Compression failed";
@@ -940,6 +944,14 @@
 "Modified" = "Modified";
 "Owner" = "Owner";
 "Permissions" = "Permissions";
+"Locked" = "Locked";
+"Lock" = "Lock";
+"Unlock" = "Unlock";
+"Yes" = "Yes";
+"No" = "No";
+"A locked file can't be changed, replaced, renamed or deleted until you unlock it. The app or iOS service that uses it may stop working correctly, and iOS may remove the lock." = "A locked file can't be changed, replaced, renamed or deleted until you unlock it. The app or iOS service that uses it may stop working correctly, and iOS may remove the lock.";
+"Apps and iOS can change, replace and delete this file again." = "Apps and iOS can change, replace and delete this file again.";
+"“%@” is locked. Unlock it in Get Info first." = "“%@” is locked. Unlock it in Get Info first.";
 "Inode" = "Inode";
 "Points to" = "Points to";
 "at least %@ (some items couldn't be read)" = "at least %@ (some items couldn't be read)";
@@ -1322,11 +1334,11 @@
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude.";
 
 /* hotd0g */
-"Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → hotd0g Local Setup, and see Log.";
+"Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → Check hotd0g, and see Log." = "Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → Check hotd0g, and see Log.";
 "Missing, so worse_query can't run: WQ Files uses hotd0g instead, which doesn't use the App Group." = "Missing, so worse_query can't run: WQ Files uses hotd0g instead, which doesn't use the App Group.";
 "Not needed: on this iOS version WQ Files uses hotd0g, which doesn't use the App Group." = "Not needed: on this iOS version WQ Files uses hotd0g, which doesn't use the App Group.";
 "The Siri Shortcuts service, which hotd0g goes through, isn't answering: it isn't running or got stuck (for example after many folders were opened). Restart the device, then open WQ Files again. On a jailbroken device, killing siriactionsd (for example with CocoaTop) does the same: it starts again on the next connection." = "The Siri Shortcuts service, which hotd0g goes through, isn't answering: it isn't running or got stuck (for example after many folders were opened). Restart the device, then open WQ Files again. On a jailbroken device, killing siriactionsd (for example with CocoaTop) does the same: it starts again on the next connection.";
-"hotd0g is the only access route on this iOS version and couldn't list them: %@. Open Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "hotd0g is the only access route on this iOS version and couldn't list them: %@. Open Settings → Troubleshooting → hotd0g Local Setup, and see Log.";
+"hotd0g is the only access route on this iOS version and couldn't list them: %@. Open Settings → Troubleshooting → Check hotd0g, and see Log." = "hotd0g is the only access route on this iOS version and couldn't list them: %@. Open Settings → Troubleshooting → Check hotd0g, and see Log.";
 "None of %lu sampled app folders could be opened. Apple patched worse_query in iOS 27.3 beta 2, so this build (%@) uses hotd0g, which couldn't open them either. Restart the device and try again; if it stays like this, send the Log." = "None of %lu sampled app folders could be opened. Apple patched worse_query in iOS 27.3 beta 2, so this build (%@) uses hotd0g, which couldn't open them either. Restart the device and try again; if it stays like this, send the Log.";
 "iOS %@ through hotd0g (experimental)." = "iOS %@ through hotd0g (experimental).";
 "iOS %@ (%@): Apple patched worse_query in iOS 27.3 beta 2, so WQ Files uses hotd0g here." = "iOS %@ (%@): Apple patched worse_query in iOS 27.3 beta 2, so WQ Files uses hotd0g here.";
@@ -1341,10 +1353,10 @@
 "Prefer hotd0g" = "Prefer hotd0g";
 "worse_query only" = "worse_query only";
 "Automatic" = "Automatic";
-"hotd0g Local Setup" = "hotd0g Local Setup";
+"Check hotd0g" = "Check hotd0g";
 "Ready" = "Ready";
 "Not checked yet" = "Not checked yet";
-"Choose On My iPhone folder" = "Choose On My iPhone folder";
+"Not working" = "Not working";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log.";
 "Access Route" = "Access Route";
 
@@ -1353,17 +1365,15 @@
 "hotd0g Can't Connect" = "hotd0g Can't Connect";
 "%@\n\nSee Log for details." = "%@\n\nSee Log for details.";
 "Using worse_query" = "Using worse_query";
-"hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here. For the faster direct listing, set up a folder in hotd0g Local Setup." = "hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here. For the faster direct listing, set up a folder in hotd0g Local Setup.";
+"hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here." = "hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here.";
 "Testing hotd0g" = "Testing hotd0g";
 "Connecting to Siri Shortcuts and listing the app folders…" = "Connecting to Siri Shortcuts and listing the app folders…";
-"Set Up hotd0g Without iCloud" = "Set Up hotd0g Without iCloud";
 "Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working.";
 "Choose Folder" = "Choose Folder";
-"Local Setup Failed" = "Local Setup Failed";
 "The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details.";
 "hotd0g Still Can't Connect" = "hotd0g Still Can't Connect";
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details.";
-"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 15/16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 15/16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files.";
+"Check hotd0g: tests whether hotd0g can open the app folders. WQ Files sets hotd0g up by itself; only if that fails does it ask for a folder." = "Check hotd0g: tests whether hotd0g can open the app folders. WQ Files sets hotd0g up by itself; only if that fails does it ask for a folder.";
 "%@. The previous data was put back.%@" = "%@. The previous data was put back.%@";
 "%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@";
 "%@ Some selected backups may still exist." = "%@ Some selected backups may still exist.";
@@ -1379,8 +1389,8 @@
 "Flow" = "Flow";
 "Minimal" = "Minimal";
 "WQ Files requires iOS 15 or later." = "WQ Files requires iOS 15 or later.";
-"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup";
-"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup";
+"no FileProvider carrier" = "no FileProvider carrier";
+"no FileProvider carrier, and the plain bookmark route is refused on this iOS version" = "no FileProvider carrier, and the plain bookmark route is refused on this iOS version";
 "failed" = "failed";
 
 /* media errors */
@@ -1425,7 +1435,6 @@
 "%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu links or special files are not in the ZIP; a ZIP can't hold them.";
 "%@ (%lu items left out)" = "%@ (%lu items left out)";
 "The property list was too large to pass to the script whole; it saw part of it." = "The property list was too large to pass to the script whole; it saw part of it.";
-"No folder needed" = "No folder needed";
 
 /* Folder pickers refused by a forced-copy import fix (#122) */
 "Can't Choose a Folder" = "Can't Choose a Folder";
@@ -1458,3 +1467,38 @@
 "Upload failed: the connection was lost. Keep WQ Files open and on screen until the upload finishes." = "Upload failed: the connection was lost. Keep WQ Files open and on screen until the upload finishes.";
 "Sharing stopped because WQ Files went to the background. An upload that was still running did not finish." = "Sharing stopped because WQ Files went to the background. An upload that was still running did not finish.";
 "Compact List" = "Compact List";
+"Folder already exists" = "Folder already exists";
+"%@ already exists here. Merging replaces files with the same name (each is backed up first) and keeps all other files. Close the app that uses them first." = "%@ already exists here. Merging replaces files with the same name (each is backed up first) and keeps all other files. Close the app that uses them first.";
+"Merge and Replace" = "Merge and Replace";
+"Files replaced: %lu. The previous versions are in Backups." = "Files replaced: %lu. The previous versions are in Backups.";
+"Not imported: %@ is not the same kind of item here as in the import (file, folder or link)." = "Not imported: %@ is not the same kind of item here as in the import (file, folder or link).";
+"The import stopped, and everything was put back as it was." = "The import stopped, and everything was put back as it was.";
+"The import stopped, and some items could not be put back. The previous versions are in Backups." = "The import stopped, and some items could not be put back. The previous versions are in Backups.";
+"Not moved: %@ is not the same kind of item in both folders (file, folder or link)." = "Not moved: %@ is not the same kind of item in both folders (file, folder or link).";
+"The move stopped, and everything was put back as it was." = "The move stopped, and everything was put back as it was.";
+"The move stopped, and some items could not be put back. The previous versions are in Backups." = "The move stopped, and some items could not be put back. The previous versions are in Backups.";
+"Some items stayed in the original folder: %@" = "Some items stayed in the original folder: %@";
+"Nothing was changed." = "Nothing was changed.";
+"Disk Usage" = "Disk Usage";
+"No copy is made in Backups, so this can't be undone. Backups made earlier stay." = "No copy is made in Backups, so this can't be undone. Backups made earlier stay.";
+"Not loaded yet. Pull down to load." = "Not loaded yet. Pull down to load.";
+"Load Apps Automatically" = "Load Apps Automatically";
+"Load Apps Automatically: when off, Apps and App Data don't read every app when you open them. They show the last list, or stay empty, until you pull down." = "Load Apps Automatically: when off, Apps and App Data don't read every app when you open them. They show the last list, or stay empty, until you pull down.";
+"Parent Folder" = "Parent Folder";
+"Search keys and values" = "Search keys and values";
+"%lu files were deleted, then:\n%@" = "%lu files were deleted, then:\n%@";
+"Stopped after %lu files were deleted." = "Stopped after %lu files were deleted.";
+"Rename Backup…" = "Rename Backup…";
+"Rename which backup?" = "Rename which backup?";
+"Only the name shown in WQ Files changes. Leave it empty to show the original name again." = "Only the name shown in WQ Files changes. Leave it empty to show the original name again.";
+"Save to Files…" = "Save to Files…";
+"Left out: %lu. These items couldn't be read, or are links or special files." = "Left out: %lu. These items couldn't be read, or are links or special files.";
+"This is part of your photo, music or ringtone library. Deleting it here can damage the library. If possible, delete it in the Photos or Music app instead." = "This is part of your photo, music or ringtone library. Deleting it here can damage the library. If possible, delete it in the Photos or Music app instead.";
+"This item's permissions (mode %03o) don't allow this, but you can change them: touch and hold the item, then %@ → %@ → %03o." = "This item's permissions (mode %03o) don't allow this, but you can change them: touch and hold the item, then %@ → %@ → %03o.";
+"This item's permissions (mode %03o) don't let WQ Files open it. WQ Files can change them to %03o and open it. The app it belongs to may have set them on purpose." = "This item's permissions (mode %03o) don't let WQ Files open it. WQ Files can change them to %03o and open it. The app it belongs to may have set them on purpose.";
+"Change and Open" = "Change and Open";
+"Delete from Photos" = "Delete from Photos";
+"Deleting only the file leaves its entry in Photos. “Delete from Photos” moves the item to Recently Deleted in the Photos app instead, and iOS removes the file about 30 days later. With iCloud Photos, it's deleted on all your devices." = "Deleting only the file leaves its entry in Photos. “Delete from Photos” moves the item to Recently Deleted in the Photos app instead, and iOS removes the file about 30 days later. With iCloud Photos, it's deleted on all your devices.";
+"WQ Files couldn't find this in your photo library. It may be hidden, already in Recently Deleted in the Photos app, or part of another photo, such as a Live Photo." = "WQ Files couldn't find this in your photo library. It may be hidden, already in Recently Deleted in the Photos app, or part of another photo, such as a Live Photo.";
+"To delete from Photos, WQ Files needs full access to your photo library. You can allow it in the Settings app, under WQ Files → Photos." = "To delete from Photos, WQ Files needs full access to your photo library. You can allow it in the Settings app, under WQ Files → Photos.";
+"hotd0g works on this device." = "hotd0g works on this device.";

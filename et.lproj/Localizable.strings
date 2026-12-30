@@ -36,6 +36,7 @@
 "Copy Identifier" = "Kopeeri identifikaator";
 "Copy Path" = "Kopeeri asukohatee";
 "New Folder" = "Uus kaust";
+"New File" = "Uus fail";
 "Import File" = "Impordi fail";
 "Select" = "Vali";
 "Select All" = "Vali kõik";
@@ -136,6 +137,7 @@
 "Open System Group" = "Ava süsteemirühm";
 "A folder or file path" = "Kausta või faili tee";
 "Cannot create folder" = "Kausta ei saa luua";
+"Cannot create file" = "Faili ei saa luua";
 "Cannot rename" = "Ümbernimetamine pole võimalik";
 "Cannot delete" = "Kustutamine pole võimalik";
 "Cannot delete backup" = "Varukoopiat ei saa kustutada";
@@ -349,6 +351,9 @@
 "Select app caches or Crash Logs to see the deletion scope. No backup is kept." = "Kustutatava sisu nägemiseks valige rakenduste vahemälud või krahhilogid. Varukoopiat ei säilitata.";
 "Select None" = "Ära vali midagi";
 "Select Large Caches (50 MB+)" = "Vali suured vahemälud (50 MB+)";
+"Minimum Size" = "Minimaalne suurus";
+"No Minimum" = "Miinimumita";
+"Apps with less than %@ to clean are hidden and not cleaned (%@ → %@)." = "Rakendused, milles on puhastada vähem kui %@, on peidetud ja neid ei puhastata (%@ → %@).";
 "Scan incomplete: %@. See Log." = "Skannimine jäi pooleli: %@. Vaadake logi.";
 "limited rows are excluded; the remaining rows can still be cleaned" = "piiratud juurdepääsuga read jäetakse välja; ülejäänud ridu saab siiski puhastada";
 "Crash Logs" = "Krahhilogid";
@@ -681,8 +686,7 @@
 "read" = "lugemine";
 "open" = "avamine";
 "This file belongs to %@ (mode %o) and only its owner may %@ it. WQ Files reaches the folder, but runs as mobile (uid %d), so no app can %@ this file." = "See fail kuulub kasutajale %@ (režiim %o) ja ainult selle omanik võib seda toimingut teha: %@. WQ Files pääseb kaustale juurde, kuid töötab kasutajana mobile (uid %d), seega ei saa ükski rakendus seda faili toiminguga %@ käsitleda.";
-"The archive would be larger than 4 GB, which isn't supported yet." = "Arhiiv oleks suurem kui 4 GB, mida veel ei toetata.";
-"Too many items for one ZIP (more than 65535)." = "Ühe ZIP-faili jaoks on liiga palju üksusi (üle 65535).";
+"Too many items for one ZIP (more than 100000)." = "Ühe ZIP-faili jaoks on liiga palju üksusi (üle 100000).";
 "Can't read %@ (%s)" = "Ei saa lugeda %@ (%s)";
 "Can't start compression" = "Tihendamist ei saa alustada";
 "Compression failed" = "Tihendamine nurjus";
@@ -940,6 +944,14 @@
 "Modified" = "Muudetud";
 "Owner" = "Omanik";
 "Permissions" = "Õigused";
+"Locked" = "Lukustatud";
+"Lock" = "Lukusta";
+"Unlock" = "Ava lukust";
+"Yes" = "Jah";
+"No" = "Ei";
+"A locked file can't be changed, replaced, renamed or deleted until you unlock it. The app or iOS service that uses it may stop working correctly, and iOS may remove the lock." = "Lukustatud faili ei saa muuta, asendada, ümber nimetada ega kustutada enne, kui selle lukust avad. Seda kasutav rakendus või iOS-i teenus ei pruugi enam õigesti töötada ning iOS võib luku eemaldada.";
+"Apps and iOS can change, replace and delete this file again." = "Rakendused ja iOS saavad seda faili taas muuta, asendada ja kustutada.";
+"“%@” is locked. Unlock it in Get Info first." = "„%@“ on lukustatud. Ava see esmalt lukust jaotises „Kuva teave“.";
 "Inode" = "Inode";
 "Points to" = "Osutab";
 "at least %@ (some items couldn't be read)" = "vähemalt %@ (mõnda üksust ei saanud lugeda)";
@@ -1322,11 +1334,11 @@
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Välistatud rakendusi pole. Rakenduse jätmiseks Rakendustest ja Vahemälu puhastajast välja hoia sellel sõrme ja vali Välista.";
 
 /* hotd0g */
-"Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "Rakendusi ei kuvata: selles iOS-i versioonis on hotd0g ainus juurdepääsutee ja see ei suutnud neid loetleda (%@). Kasutage valikut Seaded → Tõrkeotsing → hotd0g kohalik seadistus ja vaadake logi.";
+"Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → Check hotd0g, and see Log." = "Rakendusi ei kuvata: selles iOS-i versioonis on hotd0g ainus juurdepääsutee ja see ei suutnud neid loetleda (%@). Kasutage valikut Seaded → Tõrkeotsing → Kontrolli hotd0gi ja vaadake logi.";
 "Missing, so worse_query can't run: WQ Files uses hotd0g instead, which doesn't use the App Group." = "Puudub, seega worse_query ei saa töötada: WQ Files kasutab selle asemel hotd0g-i, mis App Groupi ei kasuta.";
 "Not needed: on this iOS version WQ Files uses hotd0g, which doesn't use the App Group." = "Pole vaja: selles iOS-i versioonis kasutab WQ Files hotd0g-i, mis App Groupi ei kasuta.";
 "The Siri Shortcuts service, which hotd0g goes through, isn't answering: it isn't running or got stuck (for example after many folders were opened). Restart the device, then open WQ Files again. On a jailbroken device, killing siriactionsd (for example with CocoaTop) does the same: it starts again on the next connection." = "Siri Shortcuts teenus, mille kaudu hotd0g töötab, ei vasta: see ei tööta või on kinni jäänud (näiteks pärast paljude kaustade avamist). Taaskäivitage seade ja avage seejärel WQ Files uuesti. Jailbreak'itud seadmes teeb sama siriactionsd sulgemine (näiteks CocoaTopiga): see käivitub järgmise ühenduse korral uuesti.";
-"hotd0g is the only access route on this iOS version and couldn't list them: %@. Open Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "hotd0g on selles iOS-i versioonis ainus juurdepääsutee ega suutnud neid loetleda: %@. Avage Seaded → Tõrkeotsing → hotd0g kohalik seadistus ja vaadake logi.";
+"hotd0g is the only access route on this iOS version and couldn't list them: %@. Open Settings → Troubleshooting → Check hotd0g, and see Log." = "hotd0g on selles iOS-i versioonis ainus juurdepääsutee ega suutnud neid loetleda: %@. Avage Seaded → Tõrkeotsing → Kontrolli hotd0gi ja vaadake logi.";
 "None of %lu sampled app folders could be opened. Apple patched worse_query in iOS 27.3 beta 2, so this build (%@) uses hotd0g, which couldn't open them either. Restart the device and try again; if it stays like this, send the Log." = "Ühtegi %lu valimisse võetud rakenduse kaustast ei õnnestunud avada. Apple parandas worse_query iOS 27.3 beta 2-s, seega kasutab see järk (%@) hotd0g-i, mis ei suutnud neid samuti avada. Taaskäivitage seade ja proovige uuesti; kui olukord püsib, saatke logi.";
 "iOS %@ through hotd0g (experimental)." = "iOS %@ hotd0g-i kaudu (katseline).";
 "iOS %@ (%@): Apple patched worse_query in iOS 27.3 beta 2, so WQ Files uses hotd0g here." = "iOS %@ (%@): Apple parandas worse_query iOS 27.3 beta 2-s, seega kasutab WQ Files siin hotd0g-i.";
@@ -1341,10 +1353,10 @@
 "Prefer hotd0g" = "Eelista hotd0g-i";
 "worse_query only" = "Ainult worse_query";
 "Automatic" = "Automaatne";
-"hotd0g Local Setup" = "hotd0g kohalik seadistus";
+"Check hotd0g" = "Kontrolli hotd0gi";
 "Ready" = "Valmis";
 "Not checked yet" = "Veel kontrollimata";
-"Choose On My iPhone folder" = "Vali kaust asukohas „Minu iPhone'is”";
+"Not working" = "Ei tööta";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g ei vastanud õigeaegselt. Siri Shortcuts teenus võib olla aeglane või kinni jäänud: taaskäivitage seade (või jailbreak'itud seadmes sulgege siriactionsd) ja proovige uuesti; vaadake logi.";
 "Access Route" = "Juurdepääsutee";
 
@@ -1353,17 +1365,15 @@
 "hotd0g Can't Connect" = "hotd0g ei saa ühendust";
 "%@\n\nSee Log for details." = "%@\n\nÜksikasju vt Log.";
 "Using worse_query" = "Kasutusel worse_query";
-"hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here. For the faster direct listing, set up a folder in hotd0g Local Setup." = "hotd0g ei suutnud kaustu ilma kandjata loetleda, seega WQ Files jätkab worse_query kasutamist, mis siin juba töötab. Kiiremaks otseloenduseks seadistage kaust hotd0g kohalikus seadistuses.";
+"hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here." = "hotd0g ei suutnud kaustu ilma kandjata loetleda, seega WQ Files jätkab worse_query kasutamist, mis siin juba töötab.";
 "Testing hotd0g" = "hotd0g testimine";
 "Connecting to Siri Shortcuts and listing the app folders…" = "Ühendamine Siri Shortcutsiga ja rakenduste kaustade loendamine…";
-"Set Up hotd0g Without iCloud" = "hotd0g seadistamine ilma iCloudita";
 "Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Valige ükskõik milline kaust jaotises „Minu iPhone'is”. WQ Files salvestab hotd0g jaoks FileProvider-i järjehoidja; kausta ennast ei loeta, ei kopeerita ega muudeta. Seda tuleb uuesti teha ainult siis, kui salvestatud järjehoidja lakkab töötamast.";
 "Choose Folder" = "Vali kaust";
-"Local Setup Failed" = "Kohalik seadistamine ebaõnnestus";
 "The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "Valitud üksus ei andnud FileProvider-i järjehoidjat. Valige kaust jaotises „Minu iPhone'is” või mõne muu failiteenuse pakkuja juures. Üksikasju vt Log.";
 "hotd0g Still Can't Connect" = "hotd0g ei saa endiselt ühendust";
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "Kandja on salvestatud, kuid hotd0g ei suutnud kausta loetleda: %@\n\nÜksikasju vt Log.";
-"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 15/16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "hotd0g kohalik seadistus: iOS 18 ja iOS 27 puhul vajab hotd0g FileProvider-i järjehoidjat; iOS 15/16/17 ei vaja seda. Kui iCloud Drive on väljas, valige üks kord kaust jaotises „Minu iPhone'is”; valitud kausta ei loeta. Seal, kus worse_query juba töötab, on see valikuline — ainult hotd0g kiirema otseloenduse jaoks. iOS 18 ja parandatud iOS 27.3 puhul loendab WQ Files rakenduste kaustu hotd0g kaudu, mitte ei skaneeri kõiki faile.";
+"Check hotd0g: tests whether hotd0g can open the app folders. WQ Files sets hotd0g up by itself; only if that fails does it ask for a folder." = "Kontrolli hotd0gi: testib, kas hotd0g saab rakenduste kaustu avada. WQ Files seadistab hotd0gi ise ja küsib kausta ainult siis, kui see ebaõnnestub.";
 "%@. The previous data was put back.%@" = "%@. Eelmised andmed taastati.%@";
 "%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@ ja ka eelmiste andmete taastamine ebaõnnestus (%@). Need on varukoopias %@; vt Logi.%@";
 "%@ Some selected backups may still exist." = "%@ Mõned valitud varukoopiad võivad veel alles olla.";
@@ -1379,8 +1389,8 @@
 "Flow" = "Voog";
 "Minimal" = "Minimaalne";
 "WQ Files requires iOS 15 or later." = "WQ Files vajab iOS-i 15 või uhemat.";
-"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "FileProvider-i kandja puudub; valige kaust jaotises „Minu iPhone'is” hotd0g kohalikus seadistuses";
-"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "FileProvider-i kandja puudub ja tavaline järjehoidja tee lükatakse selles iOS-i versioonis tagasi; valige kaust jaotises „Minu iPhone'is” hotd0g kohalikus seadistuses";
+"no FileProvider carrier" = "FileProvider-i kandja puudub";
+"no FileProvider carrier, and the plain bookmark route is refused on this iOS version" = "FileProvider-i kandja puudub ja tavaline järjehoidja tee lükatakse selles iOS-i versioonis tagasi";
 "failed" = "ebaõnnestus";
 
 /* media errors */
@@ -1425,7 +1435,6 @@
 "%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu linki või erifaili pole ZIP-is; ZIP ei saa neid sisaldada.";
 "%@ (%lu items left out)" = "%@ (%lu üksust välja jäetud)";
 "The property list was too large to pass to the script whole; it saw part of it." = "Atribuudiloend oli skriptile tervikuna andmiseks liiga suur; skript nägi sellest ainult osa.";
-"No folder needed" = "Kausta pole vaja";
 
 /* Folder pickers refused by a forced-copy import fix (#122) */
 "Can't Choose a Folder" = "Kausta ei saa valida";
@@ -1458,3 +1467,38 @@
 "Upload failed: the connection was lost. Keep WQ Files open and on screen until the upload finishes." = "Üleslaadimine nurjus: ühendus katkes. Hoia WQ Files avatuna ja ekraanil, kuni üleslaadimine lõpeb.";
 "Sharing stopped because WQ Files went to the background. An upload that was still running did not finish." = "Jagamine peatati, sest WQ Files läks taustale. Pooleli olnud üleslaadimine ei lõppenud.";
 "Compact List" = "Kompaktne loend";
+"Folder already exists" = "Kaust on juba olemas";
+"%@ already exists here. Merging replaces files with the same name (each is backed up first) and keeps all other files. Close the app that uses them first." = "%@ on siin juba olemas. Ühendamine asendab sama nimega failid (igaühest tehakse enne varukoopia) ja säilitab kõik muud failid. Sulge enne rakendus, mis neid kasutab.";
+"Merge and Replace" = "Ühenda ja asenda";
+"Files replaced: %lu. The previous versions are in Backups." = "Asendatud faile: %lu. Eelmised versioonid on varukoopiates.";
+"Not imported: %@ is not the same kind of item here as in the import (file, folder or link)." = "Ei imporditud: %@ ei ole siin sama liiki üksus kui impordis (fail, kaust või link).";
+"The import stopped, and everything was put back as it was." = "Import peatus ja kõik taastati endisele kujule.";
+"The import stopped, and some items could not be put back. The previous versions are in Backups." = "Import peatus ja mõnda üksust ei saanud taastada. Eelmised versioonid on varukoopiates.";
+"Not moved: %@ is not the same kind of item in both folders (file, folder or link)." = "Ei teisaldatud: %@ ei ole mõlemas kaustas sama liiki üksus (fail, kaust või link).";
+"The move stopped, and everything was put back as it was." = "Teisaldamine peatus ja kõik taastati endisele kujule.";
+"The move stopped, and some items could not be put back. The previous versions are in Backups." = "Teisaldamine peatus ja mõnda üksust ei saanud taastada. Eelmised versioonid on varukoopiates.";
+"Some items stayed in the original folder: %@" = "Mõned üksused jäid algsesse kausta: %@";
+"Nothing was changed." = "Midagi ei muudetud.";
+"Disk Usage" = "Ruumikasutus";
+"No copy is made in Backups, so this can't be undone. Backups made earlier stay." = "Varukoopiatesse koopiat ei tehta, seega ei saa seda tagasi võtta. Varasemad varukoopiad jäävad alles.";
+"Not loaded yet. Pull down to load." = "Pole veel laaditud. Laadimiseks tõmba alla.";
+"Load Apps Automatically" = "Laadi rakendused automaatselt";
+"Load Apps Automatically: when off, Apps and App Data don't read every app when you open them. They show the last list, or stay empty, until you pull down." = "Laadi rakendused automaatselt: kui see on väljas, ei loe „Rakendused“ ja „Rakenduse andmed“ avamisel kõiki rakendusi. Need näitavad viimast loendit või jäävad tühjaks, kuni tõmbad alla.";
+"Parent Folder" = "Ülemkaust";
+"Search keys and values" = "Otsi võtmeid ja väärtusi";
+"%lu files were deleted, then:\n%@" = "Kustutati %lu faili, seejärel:\n%@";
+"Stopped after %lu files were deleted." = "Peatati pärast %lu faili kustutamist.";
+"Rename Backup…" = "Nimeta varukoopia ümber…";
+"Rename which backup?" = "Millise varukoopia soovite ümber nimetada?";
+"Only the name shown in WQ Files changes. Leave it empty to show the original name again." = "Muutub ainult WQ Filesis kuvatav nimi. Algse nime uuesti kuvamiseks jätke see tühjaks.";
+"Save to Files…" = "Salvesta Failidesse…";
+"Left out: %lu. These items couldn't be read, or are links or special files." = "Välja jäetud: %lu. Neid üksusi ei saanud lugeda või on need lingid või erifailid.";
+"This is part of your photo, music or ringtone library. Deleting it here can damage the library. If possible, delete it in the Photos or Music app instead." = "See on osa sinu fotode, muusika või helinate teegist. Siin kustutamine võib teeki kahjustada. Võimaluse korral kustuta see rakenduses Photos või Music.";
+"This item's permissions (mode %03o) don't allow this, but you can change them: touch and hold the item, then %@ → %@ → %03o." = "Selle üksuse õigused (režiim %03o) ei luba seda, kuid saate neid muuta: hoidke üksusel sõrme ja seejärel %@ → %@ → %03o.";
+"This item's permissions (mode %03o) don't let WQ Files open it. WQ Files can change them to %03o and open it. The app it belongs to may have set them on purpose." = "Selle üksuse õigused (režiim %03o) ei luba WQ Filesil seda avada. WQ Files saab need muuta väärtusele %03o ja üksuse avada. Rakendus, millele see kuulub, võis need meelega nii määrata.";
+"Change and Open" = "Muuda ja ava";
+"Delete from Photos" = "Kustuta rakendusest Photos";
+"Deleting only the file leaves its entry in Photos. “Delete from Photos” moves the item to Recently Deleted in the Photos app instead, and iOS removes the file about 30 days later. With iCloud Photos, it's deleted on all your devices." = "Kui kustutate ainult faili, jääb selle kirje rakendusse Photos alles. „Kustuta rakendusest Photos“ viib üksuse hoopis rakenduse Photos hiljuti kustutatute hulka ja iOS eemaldab faili umbes 30 päeva pärast. iCloud Photosi kasutamisel kustutatakse see kõigist teie seadmetest.";
+"WQ Files couldn't find this in your photo library. It may be hidden, already in Recently Deleted in the Photos app, or part of another photo, such as a Live Photo." = "WQ Files ei leidnud seda teie fototeegist. See võib olla peidetud, juba rakenduse Photos hiljuti kustutatute hulgas või osa teisest fotost, näiteks Live Photost.";
+"To delete from Photos, WQ Files needs full access to your photo library. You can allow it in the Settings app, under WQ Files → Photos." = "Rakendusest Photos kustutamiseks vajab WQ Files täielikku juurdepääsu teie fototeegile. Saate selle lubada rakenduses Settings jaotises WQ Files → Photos.";
+"hotd0g works on this device." = "hotd0g töötab selles seadmes.";

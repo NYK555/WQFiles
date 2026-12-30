@@ -57,6 +57,8 @@ static NSArray<NSString *> *WQCacheCrashLogCandidates(void)
 @property (nonatomic) BOOL limited;
 @property (nonatomic) BOOL crashLogs;
 @property (nonatomic) BOOL wasExcluded;   // so including it again can select it
+@property (nonatomic) BOOL tooSmall;      // hidden by Minimum Size (#155)
+@property (nonatomic) BOOL selectedBeforeHiding;
 @property (nonatomic, copy) NSString *containerPath;
 @property (nonatomic) BOOL containerIdentityKnown;
 @property (nonatomic) dev_t containerDevice;
@@ -286,6 +288,19 @@ static NSString *WQCacheCrashPathProblem(NSString *path)
         if (S_ISLNK(st.st_mode)) return [NSString stringWithFormat:@"%@ is a symbolic link", prefix];
     }
     return [NSString stringWithFormat:@"resolves to %@", WQCacheSafetyCanonicalPath(path)];
+}
+
+#pragma mark Minimum size
+
+// Select → Minimum Size (#155): apps with less than this in their caches and
+// temporary files are neither shown nor cleaned. 0 is off. Crash Logs and
+// what the user added stay: those were asked for by name.
+static NSString *const kWQCacheMinimumPref = @"WQCleanerMinimumBytes";
+
+static unsigned long long wq_cache_minimum(void)
+{
+    id stored = [NSUserDefaults.standardUserDefaults objectForKey:kWQCacheMinimumPref];
+    return [stored isKindOfClass:NSNumber.class] && [stored longLongValue] > 0 ? [stored unsignedLongLongValue] : 0;
 }
 
 #pragma mark Custom targets
@@ -779,6 +794,7 @@ static NSString *WQCacheSelectionKey(WQCacheItem *item)
 - (void)viewWillAppear:(BOOL)animated
 {
     [super viewWillAppear:animated];
+    if (!_cleaning) [self rebuildVisibleItems];   // Minimum Size may have changed in another window
     [self scanTaskChanged:nil];
     // Sizes older than 10 minutes are measured again on their own (the old
     // result stays visible meanwhile); pull to refresh any time.
@@ -805,11 +821,24 @@ static NSString *WQCacheSelectionKey(WQCacheItem *item)
     // Excluded apps (Settings → Excluded Apps) are neither shown nor cleaned:
     // Clean takes the selected rows, so theirs are deselected here.
     NSMutableArray<WQCacheItem *> *shown = [NSMutableArray new];
+    unsigned long long minimum = wq_cache_minimum();
     for (WQCacheItem *it in _items) {
         if (!it.crashLogs && wq_app_excluded(it.bundleID)) {
             it.selected = NO;
             it.wasExcluded = YES;
             continue;
+        }
+        if (!it.crashLogs && !it.customRelative && it.bytes < minimum) {
+            // Hidden rows are never cleaned; one shown again is selected as
+            // it was, unless Select None came in between.
+            if (it.selected || !it.tooSmall) it.selectedBeforeHiding = it.selected;
+            it.tooSmall = YES;
+            it.selected = NO;
+            continue;
+        }
+        if (it.tooSmall) {
+            it.tooSmall = NO;
+            it.selected = it.selectedBeforeHiding && ![_handDeselected containsObject:WQCacheSelectionKey(it)];
         }
         if (_query.length && ![it.name localizedCaseInsensitiveContainsString:_query] &&
             !(it.bundleID && [it.bundleID localizedCaseInsensitiveContainsString:_query])) continue;
@@ -922,8 +951,8 @@ static NSString *WQCacheSelectionKey(WQCacheItem *item)
     }];
     all.state = hasEligible && allVisible ? UIMenuElementStateOn : UIMenuElementStateOff;
     UIBarButtonItem *select = [[UIBarButtonItem alloc] initWithTitle:WQLocalizedNullable(@"Select")
-                                                                menu:[UIMenu menuWithChildren:@[all, invert, none, large]]];
-    select.enabled = visible.count > 0 || n > 0;
+                                                                menu:[UIMenu menuWithChildren:@[all, invert, none, large, [self minimumSizeMenu]]]];
+    select.enabled = _items.count > 0;   // also when Minimum Size hides every row
     NSMutableArray<UIBarButtonItem *> *bar = [NSMutableArray arrayWithObjects:clean, select, nil];
     // ⋯ → Delete Crash Logs, on their own and without touching the selection.
     // Only when the row is fully readable and holds something: a limited row
@@ -943,6 +972,31 @@ static NSString *WQCacheSelectionKey(WQCacheItem *item)
         [bar addObject:more];
     }
     self.navigationItem.rightBarButtonItems = bar;
+}
+
+- (UIMenu *)minimumSizeMenu
+{
+    unsigned long long current = wq_cache_minimum();
+    NSMutableArray<UIAction *> *choices = [NSMutableArray new];
+    __weak typeof(self) weakSelf = self;
+    for (NSNumber *megabytes in @[@0, @1, @10, @50, @100, @500]) {
+        unsigned long long bytes = megabytes.unsignedLongLongValue * 1000 * 1000;
+        UIAction *choice = [UIAction actionWithTitle:bytes ? wq_size_text(bytes) : WQLocalizedNullable(@"No Minimum") image:nil identifier:nil
+                                             handler:^(UIAction *__unused a) { [weakSelf setMinimumSize:bytes]; }];
+        choice.state = bytes == current ? UIMenuElementStateOn : UIMenuElementStateOff;
+        [choices addObject:choice];
+    }
+    return [UIMenu menuWithTitle:WQLocalizedNullable(@"Minimum Size") image:[UIImage systemImageNamed:@"line.3.horizontal.decrease.circle"]
+                      identifier:nil options:0 children:choices];
+}
+
+- (void)setMinimumSize:(unsigned long long)bytes
+{
+    if (_cleaning) return;
+    [NSUserDefaults.standardUserDefaults setObject:@(bytes) forKey:kWQCacheMinimumPref];
+    [self rebuildVisibleItems];
+    [self.tableView reloadData];
+    [self updateButtons];
 }
 
 // The Crash Logs row, when it can be cleaned on its own: every folder opened
@@ -1333,7 +1387,7 @@ static NSString *WQCacheSelectionKey(WQCacheItem *item)
 {
     if (section == 0 || !_items.count) return nil;
     NSUInteger shown = self.visibleItems.count;
-    if (_query.length) return WQLocalizedFormat(@"%lu of %lu", (unsigned long)shown, (unsigned long)_items.count);
+    if (_query.length || wq_cache_minimum()) return WQLocalizedFormat(@"%lu of %lu", (unsigned long)shown, (unsigned long)_items.count);
     NSUInteger appCount = 0, customCount = 0;
     for (WQCacheItem *item in _items) {
         if (item.customRelative) customCount++;
@@ -1353,7 +1407,12 @@ static NSString *WQCacheSelectionKey(WQCacheItem *item)
     NSString *paths = WQCacheCustomPaths(selected);
     NSString *scope = paths.length ? [NSString stringWithFormat:@"%@\n%@", WQCacheConfirmationScope(selected), paths]
                                    : WQCacheFooterScope(selected);
-    return [scope stringByAppendingString:WQLocalized(@" Close running apps first.")];
+    scope = [scope stringByAppendingString:WQLocalized(@" Close running apps first.")];
+    unsigned long long minimum = wq_cache_minimum();
+    if (minimum) scope = [scope stringByAppendingFormat:@"\n\n%@",
+        WQLocalizedFormat(@"Apps with less than %@ to clean are hidden and not cleaned (%@ → %@).",
+                          wq_size_text(minimum), WQLocalized(@"Select"), WQLocalized(@"Minimum Size"))];
+    return scope;
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
@@ -1647,6 +1706,7 @@ static NSString *WQCacheSelectionKey(WQCacheItem *item)
             dispatch_async(dispatch_get_main_queue(), ^{
                 [self setStatus:WQLocalizedFormat(@"Cleaning %lu of %lu: %@", (unsigned long)i, (unsigned long)selected.count, item.name)];
             });
+            unsigned long long freedBefore = freed;
             for (WQCacheTargetRecord *record in item.targetRecords) {
                 if (cancellation.isCancelled) { cancelled = YES; break; }
                 NSString *reason = nil;
@@ -1669,6 +1729,12 @@ static NSString *WQCacheSelectionKey(WQCacheItem *item)
                     if (cancellation.isCancelled) { cancelled = YES; break; }
                 }
             }
+            // What was emptied, for the Log: the total alone couldn't answer
+            // whether a clean had touched something (#147).
+            wq_log(@"clean: %@: %@, freed %@", item.bundleID.length ? item.bundleID : item.name,
+                   item.crashLogs ? [item.targets componentsJoinedByString:@" and "]
+                                  : item.customRelative ?: [WQCacheBuiltInRelatives() componentsJoinedByString:@" and "],
+                   wq_size_text(freed - freedBefore));
             if (validationFailure || cancelled) break;
         }
         wq_log(@"clean: freed %llu bytes, allOk=%d cancelled=%d", freed, allOk, cancelled);

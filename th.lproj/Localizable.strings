@@ -36,6 +36,7 @@
 "Copy Identifier" = "คัดลอกตัวระบุ";
 "Copy Path" = "คัดลอกพาธ";
 "New Folder" = "โฟลเดอร์ใหม่";
+"New File" = "ไฟล์ใหม่";
 "Import File" = "นำเข้าไฟล์";
 "Select" = "เลือก";
 "Select All" = "เลือกทั้งหมด";
@@ -136,6 +137,7 @@
 "Open System Group" = "เปิดกลุ่มระบบ";
 "A folder or file path" = "พาธโฟลเดอร์หรือไฟล์";
 "Cannot create folder" = "ไม่สามารถสร้างโฟลเดอร์ได้";
+"Cannot create file" = "ไม่สามารถสร้างไฟล์ได้";
 "Cannot rename" = "ไม่สามารถเปลี่ยนชื่อได้";
 "Cannot delete" = "ไม่สามารถลบได้";
 "Cannot delete backup" = "ไม่สามารถลบข้อมูลสำรองได้";
@@ -349,6 +351,9 @@
 "Select app caches or Crash Logs to see the deletion scope. No backup is kept." = "เลือกแคชของแอปหรือบันทึกข้อขัดข้องเพื่อดูขอบเขตการลบ ไม่มีการเก็บข้อมูลสำรอง";
 "Select None" = "ไม่เลือกเลย";
 "Select Large Caches (50 MB+)" = "เลือกแคชขนาดใหญ่ (50 MB+)";
+"Minimum Size" = "ขนาดขั้นต่ำ";
+"No Minimum" = "ไม่มีขั้นต่ำ";
+"Apps with less than %@ to clean are hidden and not cleaned (%@ → %@)." = "แอปที่มีข้อมูลให้ล้างน้อยกว่า %@ จะถูกซ่อนและไม่ถูกล้าง (%@ → %@)";
 "Scan incomplete: %@. See Log." = "สแกนไม่สมบูรณ์: %@ ดูที่บันทึก";
 "limited rows are excluded; the remaining rows can still be cleaned" = "แถวที่เข้าถึงได้จำกัดจะถูกยกเว้น แถวที่เหลือยังคงล้างได้";
 "Crash Logs" = "บันทึกข้อขัดข้อง";
@@ -681,8 +686,7 @@
 "read" = "อ่าน";
 "open" = "เปิด";
 "This file belongs to %@ (mode %o) and only its owner may %@ it. WQ Files reaches the folder, but runs as mobile (uid %d), so no app can %@ this file." = "ไฟล์นี้เป็นของ %@ (โหมด %o) และมีเพียงเจ้าของเท่านั้นที่ %@ ได้ WQ Files เข้าถึงโฟลเดอร์ได้ แต่ทำงานในชื่อ mobile (uid %d) จึงไม่มีแอปใดที่ %@ ไฟล์นี้ได้";
-"The archive would be larger than 4 GB, which isn't supported yet." = "ไฟล์เก็บถาวรจะมีขนาดเกิน 4 GB ซึ่งยังไม่รองรับ";
-"Too many items for one ZIP (more than 65535)." = "มีรายการมากเกินไปสำหรับ ZIP เดียว (เกิน 65535)";
+"Too many items for one ZIP (more than 100000)." = "มีรายการมากเกินไปสำหรับ ZIP เดียว (เกิน 100000)";
 "Can't read %@ (%s)" = "ไม่สามารถอ่าน %@ ได้ (%s)";
 "Can't start compression" = "ไม่สามารถเริ่มการบีบอัดได้";
 "Compression failed" = "การบีบอัดไม่สำเร็จ";
@@ -940,6 +944,14 @@
 "Modified" = "แก้ไขเมื่อ";
 "Owner" = "เจ้าของ";
 "Permissions" = "สิทธิ์";
+"Locked" = "ล็อกอยู่";
+"Lock" = "ล็อก";
+"Unlock" = "ปลดล็อก";
+"Yes" = "ใช่";
+"No" = "ไม่ใช่";
+"A locked file can't be changed, replaced, renamed or deleted until you unlock it. The app or iOS service that uses it may stop working correctly, and iOS may remove the lock." = "ไฟล์ที่ล็อกไว้จะแก้ไข แทนที่ เปลี่ยนชื่อ หรือลบไม่ได้จนกว่าคุณจะปลดล็อก แอปหรือบริการของ iOS ที่ใช้ไฟล์นี้อาจทำงานไม่ถูกต้อง และ iOS อาจนำการล็อกออก";
+"Apps and iOS can change, replace and delete this file again." = "แอปและ iOS จะแก้ไข แทนที่ และลบไฟล์นี้ได้อีกครั้ง";
+"“%@” is locked. Unlock it in Get Info first." = "“%@” ถูกล็อกอยู่ ปลดล็อกใน “รับข้อมูล” ก่อน";
 "Inode" = "Inode";
 "Points to" = "ชี้ไปที่";
 "at least %@ (some items couldn't be read)" = "อย่างน้อย %@ (อ่านบางรายการไม่ได้)";
@@ -1322,11 +1334,11 @@
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "ไม่มีแอปที่ยกเว้น หากต้องการไม่ให้แอปอยู่ในแอปและตัวล้างแคช ให้แตะค้างที่แอปนั้นแล้วเลือก ยกเว้น";
 
 /* hotd0g */
-"Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "ไม่แสดงรายการแอป: บน iOS เวอร์ชันนี้ hotd0g เป็นช่องทางเข้าถึงเดียว และแสดงรายการแอปไม่ได้ (%@) ใช้ การตั้งค่า → การแก้ไขปัญหา → ตั้งค่า hotd0g ในเครื่อง และดูบันทึก";
+"Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → Check hotd0g, and see Log." = "ไม่แสดงรายการแอป: บน iOS เวอร์ชันนี้ hotd0g เป็นช่องทางเข้าถึงเดียว และแสดงรายการแอปไม่ได้ (%@) ใช้ การตั้งค่า → การแก้ไขปัญหา → ตรวจสอบ hotd0g และดูบันทึก";
 "Missing, so worse_query can't run: WQ Files uses hotd0g instead, which doesn't use the App Group." = "ไม่มี จึงเรียกใช้ worse_query ไม่ได้: WQ Files ใช้ hotd0g แทน ซึ่งไม่ใช้ App Group";
 "Not needed: on this iOS version WQ Files uses hotd0g, which doesn't use the App Group." = "ไม่จำเป็น: บน iOS เวอร์ชันนี้ WQ Files ใช้ hotd0g ซึ่งไม่ใช้ App Group";
 "The Siri Shortcuts service, which hotd0g goes through, isn't answering: it isn't running or got stuck (for example after many folders were opened). Restart the device, then open WQ Files again. On a jailbroken device, killing siriactionsd (for example with CocoaTop) does the same: it starts again on the next connection." = "บริการคำสั่งลัด Siri ที่ hotd0g ทำงานผ่านไม่ตอบสนอง: บริการไม่ได้ทำงานหรือค้างอยู่ (เช่น หลังจากเปิดโฟลเดอร์จำนวนมาก) เริ่มอุปกรณ์ใหม่ แล้วเปิด WQ Files อีกครั้ง บนอุปกรณ์ที่เจลเบรกแล้ว การปิด siriactionsd (เช่น ด้วย CocoaTop) ให้ผลเหมือนกัน: บริการจะเริ่มอีกครั้งเมื่อมีการเชื่อมต่อครั้งถัดไป";
-"hotd0g is the only access route on this iOS version and couldn't list them: %@. Open Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "บน iOS เวอร์ชันนี้ hotd0g เป็นช่องทางเข้าถึงเดียว และแสดงรายการไม่ได้: %@ เปิด การตั้งค่า → การแก้ไขปัญหา → ตั้งค่า hotd0g ในเครื่อง และดูบันทึก";
+"hotd0g is the only access route on this iOS version and couldn't list them: %@. Open Settings → Troubleshooting → Check hotd0g, and see Log." = "บน iOS เวอร์ชันนี้ hotd0g เป็นช่องทางเข้าถึงเดียว และแสดงรายการไม่ได้: %@ เปิด การตั้งค่า → การแก้ไขปัญหา → ตรวจสอบ hotd0g และดูบันทึก";
 "None of %lu sampled app folders could be opened. Apple patched worse_query in iOS 27.3 beta 2, so this build (%@) uses hotd0g, which couldn't open them either. Restart the device and try again; if it stays like this, send the Log." = "เปิดโฟลเดอร์แอปที่สุ่มตรวจ %lu โฟลเดอร์ไม่ได้เลย Apple แพตช์ worse_query ใน iOS 27.3 beta 2 บิลด์นี้ (%@) จึงใช้ hotd0g ซึ่งก็เปิดไม่ได้เช่นกัน เริ่มอุปกรณ์ใหม่แล้วลองอีกครั้ง หากยังเป็นอยู่ ให้ส่งบันทึก";
 "iOS %@ through hotd0g (experimental)." = "iOS %@ ผ่าน hotd0g (ทดลอง)";
 "iOS %@ (%@): Apple patched worse_query in iOS 27.3 beta 2, so WQ Files uses hotd0g here." = "iOS %@ (%@): Apple แพตช์ worse_query ใน iOS 27.3 beta 2 ดังนั้น WQ Files จึงใช้ hotd0g ที่นี่";
@@ -1341,10 +1353,10 @@
 "Prefer hotd0g" = "ใช้ hotd0g ก่อน";
 "worse_query only" = "worse_query เท่านั้น";
 "Automatic" = "อัตโนมัติ";
-"hotd0g Local Setup" = "ตั้งค่า hotd0g ในเครื่อง";
+"Check hotd0g" = "ตรวจสอบ hotd0g";
 "Ready" = "พร้อม";
 "Not checked yet" = "ยังไม่ได้ตรวจสอบ";
-"Choose On My iPhone folder" = "เลือกโฟลเดอร์ใน “ใน iPhone ของฉัน”";
+"Not working" = "ไม่ทำงาน";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g ไม่ตอบสนองทันเวลา บริการคำสั่งลัด Siri อาจช้าหรือค้าง: เริ่มอุปกรณ์ใหม่ (หรือหากเจลเบรกแล้ว ให้ปิด siriactionsd) แล้วลองอีกครั้ง ดูบันทึก";
 "Access Route" = "ช่องทางเข้าถึง";
 
@@ -1353,17 +1365,15 @@
 "hotd0g Can't Connect" = "hotd0g เชื่อมต่อไม่ได้";
 "%@\n\nSee Log for details." = "%@\n\nดูรายละเอียดได้ที่ Log";
 "Using worse_query" = "กำลังใช้ worse_query";
-"hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here. For the faster direct listing, set up a folder in hotd0g Local Setup." = "hotd0g ไม่สามารถแสดงรายการโฟลเดอร์ได้โดยไม่มี carrier ดังนั้น WQ Files จึงใช้ worse_query ต่อไป ซึ่งทำงานได้อยู่แล้วที่นี่ หากต้องการการแสดงรายการโดยตรงที่เร็วกว่า ให้ตั้งค่าโฟลเดอร์ใน hotd0g Local Setup";
+"hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here." = "hotd0g ไม่สามารถแสดงรายการโฟลเดอร์ได้โดยไม่มี carrier ดังนั้น WQ Files จึงใช้ worse_query ต่อไป ซึ่งทำงานได้อยู่แล้วที่นี่";
 "Testing hotd0g" = "กำลังทดสอบ hotd0g";
 "Connecting to Siri Shortcuts and listing the app folders…" = "กำลังเชื่อมต่อกับ Siri Shortcuts และแสดงรายการโฟลเดอร์ของแอป…";
-"Set Up hotd0g Without iCloud" = "ตั้งค่า hotd0g โดยไม่ใช้ iCloud";
 "Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "เลือกโฟลเดอร์ใดก็ได้ภายใต้ “ใน iPhone ของฉัน” WQ Files จะบันทึก FileProvider bookmark สำหรับ hotd0g โดยโฟลเดอร์นั้นจะไม่ถูกอ่าน คัดลอก หรือแก้ไข คุณจะต้องทำอีกครั้งก็ต่อเมื่อ bookmark ที่บันทึกไว้ใช้งานไม่ได้แล้ว";
 "Choose Folder" = "เลือกโฟลเดอร์";
-"Local Setup Failed" = "การตั้งค่าโลคอลล้มเหลว";
 "The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "รายการที่เลือกไม่ได้ให้ FileProvider bookmark โปรดเลือกโฟลเดอร์ภายใต้ “ใน iPhone ของฉัน” หรือผู้ให้บริการไฟล์อื่น ดูรายละเอียดได้ที่ Log";
 "hotd0g Still Can't Connect" = "hotd0g ยังคงเชื่อมต่อไม่ได้";
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "บันทึก carrier แล้ว แต่ hotd0g ไม่สามารถแสดงรายการโฟลเดอร์ได้: %@\n\nดูรายละเอียดได้ที่ Log";
-"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 15/16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "ตั้งค่า hotd0g ในเครื่อง: บน iOS 18 และ iOS 27 hotd0g ต้องมี FileProvider bookmark ส่วน iOS 15/16/17 ไม่ต้อง เมื่อปิด iCloud Drive ให้เลือกโฟลเดอร์ภายใต้ “ใน iPhone ของฉัน” หนึ่งครั้ง โดยโฟลเดอร์ที่เลือกจะไม่ถูกอ่าน ในที่ที่ worse_query ทำงานได้อยู่แล้ว ขั้นตอนนี้เป็นทางเลือก — สำหรับการแสดงรายการโดยตรงที่เร็วกว่าของ hotd0g เท่านั้น บน iOS 18 และ iOS 27.3 ที่แพตช์แล้ว WQ Files จะแสดงรายการโฟลเดอร์ของแอปผ่าน hotd0g แทนการสแกนไฟล์ทั้งหมด";
+"Check hotd0g: tests whether hotd0g can open the app folders. WQ Files sets hotd0g up by itself; only if that fails does it ask for a folder." = "ตรวจสอบ hotd0g: ทดสอบว่า hotd0g เปิดโฟลเดอร์ของแอปได้หรือไม่ WQ Files ตั้งค่า hotd0g ให้เอง และจะขอโฟลเดอร์เฉพาะเมื่อตั้งค่าไม่สำเร็จ";
 "%@. The previous data was put back.%@" = "%@. ข้อมูลก่อนหน้าถูกนำกลับคืนแล้ว%@";
 "%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@ และการนำข้อมูลก่อนหน้ากลับคืนก็ล้มเหลวเช่นกัน (%@) ข้อมูลอยู่ในแบ็กอัป %@; ดูที่บันทึก%@";
 "%@ Some selected backups may still exist." = "%@ แบ็กอัปที่เลือกไว้อาจยังมีอยู่";
@@ -1379,8 +1389,8 @@
 "Flow" = "โฟลว์";
 "Minimal" = "มินิมอล";
 "WQ Files requires iOS 15 or later." = "WQ Files ต้องใช้ iOS 15 ขึ้นไป";
-"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "ไม่มี FileProvider carrier; เลือกโฟลเดอร์ภายใต้ “ใน iPhone ของฉัน” ในการตั้งค่าโลคอลของ hotd0g";
-"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "ไม่มี FileProvider carrier และเส้นทาง bookmark แบบธรรมดาถูกปฏิเสธใน iOS เวอร์ชันนี้; เลือกโฟลเดอร์ภายใต้ “ใน iPhone ของฉัน” ในการตั้งค่าโลคอลของ hotd0g";
+"no FileProvider carrier" = "ไม่มี FileProvider carrier";
+"no FileProvider carrier, and the plain bookmark route is refused on this iOS version" = "ไม่มี FileProvider carrier และเส้นทาง bookmark แบบธรรมดาถูกปฏิเสธใน iOS เวอร์ชันนี้";
 "failed" = "ล้มเหลว";
 
 /* media errors */
@@ -1425,7 +1435,6 @@
 "%lu links or special files are not in the ZIP; a ZIP can't hold them." = "ลิงก์หรือไฟล์พิเศษ %lu รายการไม่อยู่ใน ZIP เพราะ ZIP เก็บไว้ไม่ได้";
 "%@ (%lu items left out)" = "%@ (ละไว้ %lu รายการ)";
 "The property list was too large to pass to the script whole; it saw part of it." = "รายการคุณสมบัติใหญ่เกินกว่าจะส่งให้สคริปต์ทั้งหมด สคริปต์จึงเห็นเพียงบางส่วน";
-"No folder needed" = "ไม่ต้องใช้โฟลเดอร์";
 
 /* Folder pickers refused by a forced-copy import fix (#122) */
 "Can't Choose a Folder" = "เลือกโฟลเดอร์ไม่ได้";
@@ -1458,3 +1467,38 @@
 "Upload failed: the connection was lost. Keep WQ Files open and on screen until the upload finishes." = "อัปโหลดไม่สำเร็จ: การเชื่อมต่อขาดหาย เปิด WQ Files ค้างไว้บนหน้าจอจนกว่าการอัปโหลดจะเสร็จ";
 "Sharing stopped because WQ Files went to the background. An upload that was still running did not finish." = "หยุดแชร์แล้วเพราะ WQ Files ไปทำงานเบื้องหลัง การอัปโหลดที่ยังทำอยู่ไม่เสร็จ";
 "Compact List" = "รายการแบบกะทัดรัด";
+"Folder already exists" = "มีโฟลเดอร์นี้อยู่แล้ว";
+"%@ already exists here. Merging replaces files with the same name (each is backed up first) and keeps all other files. Close the app that uses them first." = "มี %@ อยู่ที่นี่แล้ว การผสานจะแทนที่ไฟล์ที่มีชื่อเดียวกัน (สำรองแต่ละไฟล์ก่อน) และเก็บไฟล์อื่นทั้งหมดไว้ ปิดแอปที่ใช้ไฟล์เหล่านี้ก่อน";
+"Merge and Replace" = "ผสานและแทนที่";
+"Files replaced: %lu. The previous versions are in Backups." = "ไฟล์ที่ถูกแทนที่: %lu เวอร์ชันก่อนหน้าอยู่ในข้อมูลสำรอง";
+"Not imported: %@ is not the same kind of item here as in the import (file, folder or link)." = "ไม่ได้นำเข้า: %@ ที่นี่ไม่ใช่รายการชนิดเดียวกับในการนำเข้า (ไฟล์ โฟลเดอร์ หรือลิงก์)";
+"The import stopped, and everything was put back as it was." = "การนำเข้าหยุดลง และทุกอย่างถูกคืนกลับเป็นเหมือนเดิม";
+"The import stopped, and some items could not be put back. The previous versions are in Backups." = "การนำเข้าหยุดลง และบางรายการไม่สามารถคืนกลับได้ เวอร์ชันก่อนหน้าอยู่ในข้อมูลสำรอง";
+"Not moved: %@ is not the same kind of item in both folders (file, folder or link)." = "ไม่ได้ย้าย: %@ ไม่ใช่รายการชนิดเดียวกันในทั้งสองโฟลเดอร์ (ไฟล์ โฟลเดอร์ หรือลิงก์)";
+"The move stopped, and everything was put back as it was." = "การย้ายหยุดลง และทุกอย่างถูกคืนกลับเป็นเหมือนเดิม";
+"The move stopped, and some items could not be put back. The previous versions are in Backups." = "การย้ายหยุดลง และบางรายการไม่สามารถคืนกลับได้ เวอร์ชันก่อนหน้าอยู่ในข้อมูลสำรอง";
+"Some items stayed in the original folder: %@" = "บางรายการยังอยู่ในโฟลเดอร์เดิม: %@";
+"Nothing was changed." = "ไม่มีการเปลี่ยนแปลงใดๆ";
+"Disk Usage" = "การใช้พื้นที่";
+"No copy is made in Backups, so this can't be undone. Backups made earlier stay." = "จะไม่มีการทำสำเนาไว้ในข้อมูลสำรอง จึงไม่สามารถเลิกทำได้ ข้อมูลสำรองก่อนหน้านี้ยังคงอยู่";
+"Not loaded yet. Pull down to load." = "ยังไม่ได้โหลด ดึงลงเพื่อโหลด";
+"Load Apps Automatically" = "โหลดแอปโดยอัตโนมัติ";
+"Load Apps Automatically: when off, Apps and App Data don't read every app when you open them. They show the last list, or stay empty, until you pull down." = "โหลดแอปโดยอัตโนมัติ: เมื่อปิด “แอป” และ “ข้อมูลแอป” จะไม่อ่านทุกแอปเมื่อเปิด โดยจะแสดงรายการล่าสุดหรือว่างเปล่าจนกว่าคุณจะดึงลง";
+"Parent Folder" = "โฟลเดอร์หลัก";
+"Search keys and values" = "ค้นหาคีย์และค่า";
+"%lu files were deleted, then:\n%@" = "ลบไฟล์ %lu ไฟล์แล้ว จากนั้น:\n%@";
+"Stopped after %lu files were deleted." = "หยุดหลังจากลบไฟล์ไปแล้ว %lu ไฟล์";
+"Rename Backup…" = "เปลี่ยนชื่อข้อมูลสำรอง…";
+"Rename which backup?" = "เปลี่ยนชื่อข้อมูลสำรองใด";
+"Only the name shown in WQ Files changes. Leave it empty to show the original name again." = "เปลี่ยนเฉพาะชื่อที่แสดงใน WQ Files เว้นว่างไว้เพื่อแสดงชื่อเดิมอีกครั้ง";
+"Save to Files…" = "บันทึกไปยังแอปไฟล์…";
+"Left out: %lu. These items couldn't be read, or are links or special files." = "ไม่ได้รวม: %lu รายการเหล่านี้อ่านไม่ได้ หรือเป็นลิงก์หรือไฟล์พิเศษ";
+"This is part of your photo, music or ringtone library. Deleting it here can damage the library. If possible, delete it in the Photos or Music app instead." = "รายการนี้เป็นส่วนหนึ่งของคลังรูปภาพ เพลง หรือเสียงเรียกเข้าของคุณ การลบที่นี่อาจทำให้คลังเสียหาย หากเป็นไปได้ ให้ลบในแอปรูปภาพหรือแอปเพลงแทน";
+"This item's permissions (mode %03o) don't allow this, but you can change them: touch and hold the item, then %@ → %@ → %03o." = "สิทธิ์ของรายการนี้ (โหมด %03o) ไม่อนุญาตให้ทำสิ่งนี้ แต่คุณเปลี่ยนได้: แตะรายการค้างไว้ แล้วเลือก %@ → %@ → %03o";
+"This item's permissions (mode %03o) don't let WQ Files open it. WQ Files can change them to %03o and open it. The app it belongs to may have set them on purpose." = "สิทธิ์ของรายการนี้ (โหมด %03o) ไม่อนุญาตให้ WQ Files เปิด WQ Files สามารถเปลี่ยนสิทธิ์เป็น %03o แล้วเปิดรายการได้ แอปที่เป็นเจ้าของอาจตั้งค่าไว้เช่นนี้โดยตั้งใจ";
+"Change and Open" = "เปลี่ยนแล้วเปิด";
+"Delete from Photos" = "ลบออกจากแอปรูปภาพ";
+"Deleting only the file leaves its entry in Photos. “Delete from Photos” moves the item to Recently Deleted in the Photos app instead, and iOS removes the file about 30 days later. With iCloud Photos, it's deleted on all your devices." = "การลบเฉพาะไฟล์จะทิ้งรายการไว้ในแอปรูปภาพ ส่วน “ลบออกจากแอปรูปภาพ” จะย้ายรายการไปยัง “ที่เพิ่งลบ” ในแอปรูปภาพแทน แล้ว iOS จะลบไฟล์ออกในอีกประมาณ 30 วัน หากใช้รูปภาพ iCloud รายการจะถูกลบออกจากอุปกรณ์ทุกเครื่องของคุณ";
+"WQ Files couldn't find this in your photo library. It may be hidden, already in Recently Deleted in the Photos app, or part of another photo, such as a Live Photo." = "WQ Files ไม่พบรายการนี้ในคลังรูปภาพของคุณ รายการอาจถูกซ่อนไว้ อยู่ใน “ที่เพิ่งลบ” ในแอปรูปภาพแล้ว หรือเป็นส่วนหนึ่งของรูปภาพอื่น เช่น Live Photo";
+"To delete from Photos, WQ Files needs full access to your photo library. You can allow it in the Settings app, under WQ Files → Photos." = "ในการลบออกจากแอปรูปภาพ WQ Files ต้องเข้าถึงคลังรูปภาพของคุณได้ทั้งหมด คุณอนุญาตได้ในแอปการตั้งค่า ที่ WQ Files → รูปภาพ";
+"hotd0g works on this device." = "hotd0g ทำงานบนอุปกรณ์นี้";

@@ -34,6 +34,45 @@ static inline BOOL WQAppsSupportBundleIDValid(NSString *bundleID)
     return [bundleID rangeOfCharacterFromSet:bad].location == NSNotFound;
 }
 
+// The container a path lies in (or is), and the rest of the path ("" for the
+// container itself). NO for anything outside an app's, extension's or group's
+// container. `path` in its /private/var spelling.
+static inline BOOL WQAppsSupportSplitContainer(NSString *path, NSString **container, NSString **relative)
+{
+    if (![path isKindOfClass:NSString.class]) return NO;
+    for (NSString *root in @[@"/private/var/mobile/Containers/Data/Application/", @"/private/var/mobile/Containers/Data/PluginKitPlugin/",
+                             @"/private/var/mobile/Containers/Shared/AppGroup/", @"/private/var/containers/Bundle/Application/"]) {
+        if (![path hasPrefix:root]) continue;
+        NSString *rest = [path substringFromIndex:root.length];
+        NSRange slash = [rest rangeOfString:@"/"];
+        NSString *folder = slash.location == NSNotFound ? rest : [rest substringToIndex:slash.location];
+        if (![[NSUUID alloc] initWithUUIDString:folder]) return NO;
+        if (container) *container = [root stringByAppendingString:folder];
+        if (relative) *relative = slash.location == NSNotFound ? @"" : [rest substringFromIndex:slash.location + 1];
+        return YES;
+    }
+    return NO;
+}
+
+// The Favorites after the one at `path` was found at `newPath`, in `owner`'s
+// container (#154). Its place and name stay. Where the new path is a Favorite
+// already (added again by hand), only that one is kept.
+static inline NSArray<NSDictionary *> *WQAppsSupportFavoritesMoved(NSArray<NSDictionary *> *favorites, NSString *path,
+                                                                   NSString *newPath, NSString *owner)
+{
+    BOOL taken = ![path isEqualToString:newPath] && [[favorites valueForKey:@"path"] containsObject:newPath];
+    NSMutableArray<NSDictionary *> *out = [NSMutableArray new];
+    for (NSDictionary *favorite in favorites) {
+        if (![favorite[@"path"] isEqualToString:path]) { [out addObject:favorite]; continue; }
+        if (taken) continue;
+        NSMutableDictionary *moved = [favorite mutableCopy];
+        moved[@"path"] = newPath;
+        if (owner.length) moved[@"owner"] = owner;
+        [out addObject:moved];
+    }
+    return out;
+}
+
 // App Group backups sit next to app backups (AppBackups/<group id>/...),
 // told apart by the identifier: iOS group identifiers start with "group.".
 // A group backup has one part, "Group": everything in the group folder except
@@ -85,6 +124,42 @@ static inline BOOL WQAppsSupportManifestFailure(NSString **errorOut, NSString *m
 {
     if (errorOut) *errorOut = message;
     return NO;
+}
+
+// A name the user gave a backup or a Favorite (#136, #139): one line, at most
+// 60 characters, without characters that reorder the text around it. nil when
+// nothing is left.
+static inline NSString *WQAppsSupportCleanName(id value)
+{
+    if (![value isKindOfClass:NSString.class]) return nil;
+    NSString *name = [value stringByReplacingOccurrencesOfString:@"[\\p{Cc}\\p{Zl}\\p{Zp}]+" withString:@" "
+                                                         options:NSRegularExpressionSearch range:NSMakeRange(0, [value length])];
+    name = [name stringByReplacingOccurrencesOfString:@"[\\u202A-\\u202E\\u2066-\\u2069]" withString:@""
+                                              options:NSRegularExpressionSearch range:NSMakeRange(0, name.length)];
+    name = [name stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceCharacterSet];
+    __block NSUInteger count = 0, end = name.length;
+    [name enumerateSubstringsInRange:NSMakeRange(0, name.length) options:NSStringEnumerationByComposedCharacterSequences
+                          usingBlock:^(NSString *__unused part, NSRange range, NSRange __unused enclosing, BOOL *stop) {
+        if (++count > 60) { end = range.location; *stop = YES; }
+    }];
+    name = [[name substringToIndex:end] stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceCharacterSet];
+    return name.length ? name : nil;
+}
+
+// The manifest key of a backup's name. Older versions ignore it.
+static NSString *const kWQBackupNameKey = @"Name";
+
+static inline NSString *WQAppsSupportBackupName(NSDictionary *manifest)
+{
+    return [manifest isKindOfClass:NSDictionary.class] ? WQAppsSupportCleanName(manifest[kWQBackupNameKey]) : nil;
+}
+
+// The manifest with another name, or without one. Everything else stays.
+static inline NSDictionary *WQAppsSupportManifestNamed(NSDictionary *manifest, NSString *name)
+{
+    NSMutableDictionary *named = [manifest mutableCopy];
+    named[kWQBackupNameKey] = WQAppsSupportCleanName(name);
+    return named;
 }
 
 static inline BOOL WQAppsSupportManifestFields(NSDictionary *manifest, NSString *bundleID,

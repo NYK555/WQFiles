@@ -1,28 +1,28 @@
-# 构建并发布 Worse Query Files。
+# ????? Worse Query Files?
 #
-# 触发方式：
-#   - 手动（workflow_dispatch）：默认出两个安装包，发布名为
-#     「Worse Query Files <版本号>」的 Release，标签 v<版本号>。
-#   - 推送 v* 标签：同一套流程，版本号取自标签（v0.9.80 -> 0.9.80）。
+# ????:
+#   - ??(workflow_dispatch):????????,????
+#     ?Worse Query Files <???>?? Release,?? v<???>?
+#   - ?? v* ??:?????,???????(v0.9.80 -> 0.9.80)?
 #
-# 构建过程与仓库自带的 build.sh 完全一致：先跑 tests/run_all_tests.sh 回归
-# 预检，再用 clang + swiftc 手工编译（没有 Xcode 工程），最后用
-# appintentsmetadataprocessor 生成快捷指令元数据、actool 编译图标。
-# 这里额外补一步上游手工发布时才做的：TrollStore 版（entitlements-trollstore.plist）。
-name: 构建并发布 IPA
+# ?????????? build.sh ????:?? tests/run_all_tests.sh ??
+# ??,?? clang + swiftc ????(?? Xcode ??),???
+# appintentsmetadataprocessor ??????????actool ?????
+# ?????????????????:TrollStore ?(entitlements-trollstore.plist)?
+name: ????? IPA
 
 on:
   workflow_dispatch:
     inputs:
       runner:
-        description: 构建机。macos-15 为 arm64，容量紧张时可改用 macos-15-intel
+        description: ????macos-15 ? arm64,???????? macos-15-intel
         type: choice
         default: macos-15
         options:
           - macos-15
           - macos-15-intel
       xcode:
-        description: Xcode 版本。源码用到 iOS 26 的 API（UIBarButtonItemStyleProminent 等），必须 26.x；16.4 是镜像默认值，会编译失败
+        description: Xcode ??????? iOS 26 ? API(UIBarButtonItemStyleProminent ?),?? 26.x;16.4 ??????,?????
         type: choice
         default: "26.3"
         options:
@@ -31,19 +31,19 @@ on:
           - "26.1.1"
           - "26.0.1"
       publish:
-        description: 构建完成后发布到 Releases
+        description: ???????? Releases
         type: boolean
         default: true
       bundle_id:
-        description: 额外打一个 Bundle ID 为此值的包（给证书签名用）。本仓库默认 app.pomelo3606.lightning9465；换证书后取新描述文件的 application-identifier 去掉团队前缀。留空则不打
+        description: ????? Bundle ID ?????(??????)?????? app.pomelo3606.lightning9465;??????????? application-identifier ????????????
         type: string
         required: false
       release_notes:
-        description: 自定义发布说明（留空则使用 RELEASE_NOTES_<版本号>.md）
+        description: ???????(????? RELEASE_NOTES_<???>.md)
         type: string
         required: false
       skip_tests:
-        description: 跳过回归预检（仅用于排查构建问题，产物不可信）
+        description: ??????(?????????,?????)
         type: boolean
         default: false
   push:
@@ -59,7 +59,7 @@ concurrency:
 
 jobs:
   build:
-    name: 构建
+    name: ??
     runs-on: ${{ inputs.runner || 'macos-15' }}
     outputs:
       version: ${{ steps.meta.outputs.version }}
@@ -67,16 +67,16 @@ jobs:
       notes: ${{ steps.meta.outputs.notes }}
       publish: ${{ steps.meta.outputs.publish }}
     steps:
-      - name: 检出源码
+      - name: ????
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      # 镜像默认的 Xcode 16.4 只带 iOS 18.5 SDK，而源码用到 iOS 26 的符号
-      # （WQUI.h 的 UIBarButtonItemStyleProminent、main.m 的
-      # interactiveContentPopGestureRecognizer）。@available 只是运行时判断，
-      # 编译期仍要求头文件里存在该符号，因此必须切到 Xcode 26.x。
-      - name: 切换 Xcode
+      # ????? Xcode 16.4 ?? iOS 18.5 SDK,????? iOS 26 ???
+      # (WQUI.h ? UIBarButtonItemStyleProminent?main.m ?
+      # interactiveContentPopGestureRecognizer)?@available ???????,
+      # ???????????????,?????? Xcode 26.x?
+      - name: ?? Xcode
         shell: bash
         env:
           XCODE_VERSION: ${{ inputs.xcode || '26.3' }}
@@ -84,7 +84,7 @@ jobs:
           set -euo pipefail
           app="/Applications/Xcode_${XCODE_VERSION}.app"
           if [[ ! -d "$app" ]]; then
-            echo "镜像里没有 ${app}，可用版本：" >&2
+            echo "????? ${app},????:" >&2
             ls -d /Applications/Xcode*.app >&2 || true
             exit 1
           fi
@@ -95,11 +95,11 @@ jobs:
           echo "iPhoneOS SDK: $sdk_version"
           major=${sdk_version%%.*}
           if [[ "$major" -lt 26 ]]; then
-            echo "SDK ${sdk_version} 低于 26，源码无法编译" >&2
+            echo "SDK ${sdk_version} ?? 26,??????" >&2
             exit 1
           fi
 
-      - name: 读取版本号
+      - name: ?????
         id: meta
         shell: bash
         env:
@@ -114,17 +114,17 @@ jobs:
           if [[ "$EVENT_NAME" == "push" && "$REF_NAME" == v* ]]; then
             tag_version=${REF_NAME#v}
             if [[ "$tag_version" != "$version" ]]; then
-              echo "标签 ${REF_NAME} 与 Info.plist 的版本号 ${version} 不一致，拒绝发布" >&2
+              echo "?? ${REF_NAME} ? Info.plist ???? ${version} ???,????" >&2
               exit 1
             fi
           fi
-          # 手动触发时看 publish 开关；标签推送一律发布。
+          # ?????? publish ??;?????????
           if [[ "$EVENT_NAME" == "workflow_dispatch" && "$INPUT_PUBLISH" == "false" ]]; then
             publish=false
           else
             publish=true
           fi
-          # 发布说明：优先用手动输入的，其次用仓库里的 RELEASE_NOTES_<版本号>.md。
+          # ????:????????,??????? RELEASE_NOTES_<???>.md?
           notes_file="RELEASE_NOTES_${version}.md"
           {
             echo "version=$version"
@@ -144,33 +144,33 @@ jobs:
               echo "WQ_EOF"
             fi
           } >> "$GITHUB_OUTPUT"
-          echo "版本 ${version}（构建号 ${build}），发布：${publish}"
+          echo "?? ${version}(??? ${build}),??:${publish}"
 
-      - name: 回归预检
+      - name: ????
         if: ${{ !inputs.skip_tests }}
         run: bash tests/run_all_tests.sh
 
-      - name: 构建 WQFiles.ipa
+      - name: ?? WQFiles.ipa
         if: ${{ !inputs.skip_tests }}
         run: WQFILES_FINAL_IPA="$RUNNER_TEMP/WQFiles.ipa" bash build.sh
 
-      - name: 构建 WQFiles.ipa（跳过回归预检）
+      - name: ?? WQFiles.ipa(??????)
         if: ${{ inputs.skip_tests }}
         env:
           WQ_SKIP_PREFLIGHT: "1"
         run: WQFILES_FINAL_IPA="$RUNNER_TEMP/WQFiles.ipa" bash build.sh
 
-      - name: 构建 WQFiles-trollstore.tipa
+      - name: ?? WQFiles-trollstore.tipa
         env:
           WQ_SKIP_PREFLIGHT: "1"
           WQ_ENTITLEMENTS: ${{ github.workspace }}/entitlements-trollstore.plist
         run: WQFILES_FINAL_IPA="$RUNNER_TEMP/WQFiles-trollstore.tipa" bash build.sh
 
-      # 证书签名（爱思助手、Feather、ESign 等）会把描述文件里的 App ID 写进
-      # application-identifier，却保留 IPA 自己的 Bundle ID。hotd0g 要经
-      # siriactionsd 连进来，而它只认「签名标识 == 安装标识」的应用，不一致就
-      # 直接 4097。这一步把 Bundle ID 改成证书的 App ID，签名与安装就对齐了。
-      - name: 按指定 Bundle ID 重新打包
+      # ????(?????Feather?ESign ?)???????? App ID ??
+      # application-identifier,??? IPA ??? Bundle ID?hotd0g ??
+      # siriactionsd ???,????????? == ????????,????
+      # ?? 4097????? Bundle ID ????? App ID,??????????
+      - name: ??? Bundle ID ????
         if: ${{ inputs.bundle_id }}
         shell: bash
         env:
@@ -184,9 +184,9 @@ jobs:
           app=repack/Payload/WQFiles.app
           /usr/libexec/PlistBuddy -c "Set :CFBundleIdentifier $BUNDLE_ID" "$app/Info.plist"
           /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Info.plist"
-          # 证书的描述文件里一般没有 group.cz.kolbi.wqfiles，带上它会被签名
-          # 工具判为授权错误。iOS 15 至 18 走 hotd0g，不需要 App Group，
-          # 因此这里只留一个空的授权字典。
+          # ???????????? group.cz.kolbi.wqfiles,???????
+          # ?????????iOS 15 ? 18 ? hotd0g,??? App Group,
+          # ???????????????
           printf '%s\n' \
             '<?xml version="1.0" encoding="UTF-8"?>' \
             '<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">' \
@@ -199,7 +199,7 @@ jobs:
           (cd repack && zip -qry "../WQFiles-${BUNDLE_ID}.ipa" Payload)
           shasum -a 256 "WQFiles-${BUNDLE_ID}.ipa"
 
-      - name: 核对安装包内容
+      - name: ???????
         shell: bash
         env:
           VERSION: ${{ steps.meta.outputs.version }}
@@ -208,28 +208,28 @@ jobs:
           set -euo pipefail
           cd "$RUNNER_TEMP"
           for ipa in WQFiles.ipa WQFiles-trollstore.tipa; do
-            [[ -f "$ipa" ]] || { echo "缺少 $ipa" >&2; exit 1; }
+            [[ -f "$ipa" ]] || { echo "?? $ipa" >&2; exit 1; }
             entries=$(unzip -Z1 "$ipa")
-            grep -qx 'Payload/WQFiles.app/WQFiles' <<<"$entries" || { echo "$ipa 缺少可执行文件" >&2; exit 1; }
-            grep -qx 'Payload/WQFiles.app/Info.plist' <<<"$entries" || { echo "$ipa 缺少 Info.plist" >&2; exit 1; }
-            grep -qx 'Payload/WQFiles.app/Metadata.appintents/extract.actionsdata' <<<"$entries" || { echo "$ipa 缺少快捷指令元数据" >&2; exit 1; }
-            grep -qx 'Payload/WQFiles.app/Assets.car' <<<"$entries" || { echo "$ipa 缺少 Assets.car" >&2; exit 1; }
-            # 应用内「发布说明」页读的是 ReleaseNotes 目录，缺了会是一片空白。
-            grep -q 'Payload/WQFiles.app/ReleaseNotes/RELEASE_NOTES_' <<<"$entries" || { echo "$ipa 缺少发布说明" >&2; exit 1; }
+            grep -qx 'Payload/WQFiles.app/WQFiles' <<<"$entries" || { echo "$ipa ???????" >&2; exit 1; }
+            grep -qx 'Payload/WQFiles.app/Info.plist' <<<"$entries" || { echo "$ipa ?? Info.plist" >&2; exit 1; }
+            grep -qx 'Payload/WQFiles.app/Metadata.appintents/extract.actionsdata' <<<"$entries" || { echo "$ipa ?????????" >&2; exit 1; }
+            grep -qx 'Payload/WQFiles.app/Assets.car' <<<"$entries" || { echo "$ipa ?? Assets.car" >&2; exit 1; }
+            # ????????????? ReleaseNotes ??,?????????
+            grep -q 'Payload/WQFiles.app/ReleaseNotes/RELEASE_NOTES_' <<<"$entries" || { echo "$ipa ??????" >&2; exit 1; }
             lproj_count=$(grep -c 'Payload/WQFiles.app/[^/]*\.lproj/Localizable.strings$' <<<"$entries")
-            [[ "$lproj_count" -ge 40 ]] || { echo "$ipa 只有 $lproj_count 种语言，少于 40" >&2; exit 1; }
+            [[ "$lproj_count" -ge 40 ]] || { echo "$ipa ?? $lproj_count ???,?? 40" >&2; exit 1; }
             rm -rf "check-$ipa"
             mkdir -p "check-$ipa"
             unzip -q "$ipa" -d "check-$ipa"
             got_version=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "check-$ipa/Payload/WQFiles.app/Info.plist")
             got_build=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "check-$ipa/Payload/WQFiles.app/Info.plist")
-            [[ "$got_version" == "$VERSION" ]] || { echo "$ipa 版本号 $got_version 与源码 $VERSION 不一致" >&2; exit 1; }
-            [[ "$got_build" == "$BUILD" ]] || { echo "$ipa 构建号 $got_build 与源码 $BUILD 不一致" >&2; exit 1; }
+            [[ "$got_version" == "$VERSION" ]] || { echo "$ipa ??? $got_version ??? $VERSION ???" >&2; exit 1; }
+            [[ "$got_build" == "$BUILD" ]] || { echo "$ipa ??? $got_build ??? $BUILD ???" >&2; exit 1; }
             codesign --verify --deep --strict "check-$ipa/Payload/WQFiles.app"
-            echo "$ipa 校验通过：$lproj_count 种语言，版本 $got_version ($got_build)"
+            echo "$ipa ????:$lproj_count ???,?? $got_version ($got_build)"
           done
 
-      - name: 生成 SHA256SUMS.txt
+      - name: ?? SHA256SUMS.txt
         shell: bash
         run: |
           set -euo pipefail
@@ -237,7 +237,7 @@ jobs:
           shasum -a 256 WQFiles.ipa WQFiles-trollstore.tipa > SHA256SUMS.txt
           cat SHA256SUMS.txt
 
-      - name: 上传构建产物
+      - name: ??????
         uses: actions/upload-artifact@v4
         with:
           name: WQFiles-${{ steps.meta.outputs.version }}-${{ steps.meta.outputs.build }}
@@ -249,7 +249,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: 发布到 Releases
+      - name: ??? Releases
         if: ${{ steps.meta.outputs.publish == 'true' }}
         shell: bash
         env:
@@ -267,9 +267,9 @@ jobs:
             assets+=("WQFiles-${BUNDLE_ID}.ipa")
           fi
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            # 同一版本重跑：只更新说明。附件不覆盖——仓库若开启了「不可变发布」，
-            # 删除附件会被拒绝（HTTP 422: Cannot delete asset from an immutable
-            # release），而 --clobber 的实现方式正是先删后传。
+            # ??????:???????????--?????????????,
+            # ????????(HTTP 422: Cannot delete asset from an immutable
+            # release),? --clobber ????????????
             gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --title "$title" --notes "$NOTES"
             missing=()
             for f in "${assets[@]}"; do
@@ -278,11 +278,11 @@ jobs:
               fi
             done
             if (( ${#missing[@]} )); then
-              echo "补传缺失的附件：${missing[*]}"
+              echo "???????:${missing[*]}"
               gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" "${missing[@]}" \
-                || echo "::warning::附件上传失败，可能因发布不可变；Release 已存在且说明已更新"
+                || echo "::warning::??????,????????;Release ?????????"
             else
-              echo "附件齐全，跳过上传（发布不可变，不覆盖已有附件）"
+              echo "????,????(?????,???????)"
             fi
           else
             gh release create "$TAG" --repo "$GITHUB_REPOSITORY" \
@@ -291,11 +291,11 @@ jobs:
               --notes "$NOTES" \
               "${assets[@]}"
           fi
-          # 手动触发的发布补打标签，方便之后按标签重跑；标签推送时它已存在。
-          # git 必须在仓库目录里执行，脚本前面已经 cd 到了临时目录。
+          # ???????????,?????????;??????????
+          # git ??????????,?????? cd ???????
           cd "$GITHUB_WORKSPACE"
           if ! git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null 2>&1; then
             git tag "$TAG" "$GITHUB_SHA"
-            git push origin "refs/tags/$TAG" || echo "::warning::标签 $TAG 推送失败，Release 已发布"
+            git push origin "refs/tags/$TAG" || echo "::warning::?? $TAG ????,Release ???"
           fi
-          echo "已发布：$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json url --jq .url)"
+          echo "???:$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json url --jq .url)"

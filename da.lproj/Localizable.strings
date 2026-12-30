@@ -36,6 +36,7 @@
 "Copy Identifier" = "Kopiér identifikator";
 "Copy Path" = "Kopiér sti";
 "New Folder" = "Ny mappe";
+"New File" = "Ny fil";
 "Import File" = "Importer fil";
 "Select" = "Vælg";
 "Select All" = "Vælg alle";
@@ -136,6 +137,7 @@
 "Open System Group" = "Åbn systemgruppe";
 "A folder or file path" = "En mappe- eller filsti";
 "Cannot create folder" = "Kan ikke oprette mappe";
+"Cannot create file" = "Kan ikke oprette fil";
 "Cannot rename" = "Kan ikke omdøbe";
 "Cannot delete" = "Kan ikke slette";
 "Cannot delete backup" = "Kan ikke slette sikkerhedskopi";
@@ -349,6 +351,9 @@
 "Select app caches or Crash Logs to see the deletion scope. No backup is kept." = "Vælg app-cacher eller nedbrudslogger for at se, hvad der slettes. Der gemmes ingen sikkerhedskopi.";
 "Select None" = "Fravælg alle";
 "Select Large Caches (50 MB+)" = "Vælg store cacher (50 MB+)";
+"Minimum Size" = "Mindste størrelse";
+"No Minimum" = "Ingen grænse";
+"Apps with less than %@ to clean are hidden and not cleaned (%@ → %@)." = "Apps med mindre end %@ at rydde op er skjult og ryddes ikke (%@ → %@).";
 "Scan incomplete: %@. See Log." = "Scanning ufuldstændig: %@. Se Log.";
 "limited rows are excluded; the remaining rows can still be cleaned" = "rækker med begrænset adgang er udeladt; de resterende rækker kan stadig ryddes";
 "Crash Logs" = "Nedbrudslogger";
@@ -681,8 +686,7 @@
 "read" = "læse";
 "open" = "åbne";
 "This file belongs to %@ (mode %o) and only its owner may %@ it. WQ Files reaches the folder, but runs as mobile (uid %d), so no app can %@ this file." = "Denne fil tilhører %@ (tilstand %o), og kun ejeren må %@ den. WQ Files har adgang til mappen, men kører som mobile (uid %d), så ingen app kan %@ denne fil.";
-"The archive would be larger than 4 GB, which isn't supported yet." = "Arkivet ville blive større end 4 GB, hvilket endnu ikke understøttes.";
-"Too many items for one ZIP (more than 65535)." = "For mange elementer til én ZIP-fil (mere end 65535).";
+"Too many items for one ZIP (more than 100000)." = "For mange elementer til én ZIP-fil (mere end 100000).";
 "Can't read %@ (%s)" = "Kan ikke læse %@ (%s)";
 "Can't start compression" = "Kan ikke starte komprimering";
 "Compression failed" = "Komprimering mislykkedes";
@@ -940,6 +944,14 @@
 "Modified" = "Ændret";
 "Owner" = "Ejer";
 "Permissions" = "Tilladelser";
+"Locked" = "Låst";
+"Lock" = "Lås";
+"Unlock" = "Lås op";
+"Yes" = "Ja";
+"No" = "Nej";
+"A locked file can't be changed, replaced, renamed or deleted until you unlock it. The app or iOS service that uses it may stop working correctly, and iOS may remove the lock." = "En låst fil kan ikke ændres, erstattes, omdøbes eller slettes, før du låser den op. Den app eller iOS-tjeneste, der bruger den, fungerer måske ikke længere korrekt, og iOS kan fjerne låsen.";
+"Apps and iOS can change, replace and delete this file again." = "Apps og iOS kan igen ændre, erstatte og slette denne fil.";
+"“%@” is locked. Unlock it in Get Info first." = "“%@” er låst. Lås den først op i “Vis info”.";
 "Inode" = "Inode";
 "Points to" = "Peget på";
 "at least %@ (some items couldn't be read)" = "mindst %@ (nogle elementer kunne ikke læses)";
@@ -1322,11 +1334,11 @@
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Ingen udelukkede apps. Hvis du vil holde en app ude af Apps og Cacheoprydning, skal du holde fingeren på den der og vælge Udelad.";
 
 /* hotd0g */
-"Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "Apps vises ikke: På denne iOS-version er hotd0g den eneste adgangsvej, og den kunne ikke vise dem (%@). Brug Indstillinger → Fejlfinding → Lokal opsætning af hotd0g, og se Log.";
+"Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → Check hotd0g, and see Log." = "Apps vises ikke: På denne iOS-version er hotd0g den eneste adgangsvej, og den kunne ikke vise dem (%@). Brug Indstillinger → Fejlfinding → Kontroller hotd0g, og se Log.";
 "Missing, so worse_query can't run: WQ Files uses hotd0g instead, which doesn't use the App Group." = "Mangler, så worse_query kan ikke køre: WQ Files bruger i stedet hotd0g, som ikke bruger App Group.";
 "Not needed: on this iOS version WQ Files uses hotd0g, which doesn't use the App Group." = "Ikke nødvendig: På denne iOS-version bruger WQ Files hotd0g, som ikke bruger App Group.";
 "The Siri Shortcuts service, which hotd0g goes through, isn't answering: it isn't running or got stuck (for example after many folders were opened). Restart the device, then open WQ Files again. On a jailbroken device, killing siriactionsd (for example with CocoaTop) does the same: it starts again on the next connection." = "Siri-genveje-tjenesten, som hotd0g går igennem, svarer ikke: Den kører ikke eller sidder fast (f.eks. efter at mange mapper er blevet åbnet). Genstart enheden, og åbn derefter WQ Files igen. På en jailbreaket enhed har det samme effekt at afslutte siriactionsd (f.eks. med CocoaTop): Den starter igen ved næste forbindelse.";
-"hotd0g is the only access route on this iOS version and couldn't list them: %@. Open Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "hotd0g er den eneste adgangsvej på denne iOS-version og kunne ikke vise dem: %@. Åbn Indstillinger → Fejlfinding → Lokal opsætning af hotd0g, og se Log.";
+"hotd0g is the only access route on this iOS version and couldn't list them: %@. Open Settings → Troubleshooting → Check hotd0g, and see Log." = "hotd0g er den eneste adgangsvej på denne iOS-version og kunne ikke vise dem: %@. Åbn Indstillinger → Fejlfinding → Kontroller hotd0g, og se Log.";
 "None of %lu sampled app folders could be opened. Apple patched worse_query in iOS 27.3 beta 2, so this build (%@) uses hotd0g, which couldn't open them either. Restart the device and try again; if it stays like this, send the Log." = "Ingen af de %lu undersøgte appmapper kunne åbnes. Apple lukkede worse_query i iOS 27.3 beta 2, så denne build (%@) bruger hotd0g, som heller ikke kunne åbne dem. Genstart enheden, og prøv igen; hvis det fortsætter, så send Log.";
 "iOS %@ through hotd0g (experimental)." = "iOS %@ via hotd0g (eksperimentel).";
 "iOS %@ (%@): Apple patched worse_query in iOS 27.3 beta 2, so WQ Files uses hotd0g here." = "iOS %@ (%@): Apple lukkede worse_query i iOS 27.3 beta 2, så WQ Files bruger hotd0g her.";
@@ -1341,10 +1353,10 @@
 "Prefer hotd0g" = "Foretræk hotd0g";
 "worse_query only" = "Kun worse_query";
 "Automatic" = "Automatisk";
-"hotd0g Local Setup" = "Lokal opsætning af hotd0g";
+"Check hotd0g" = "Kontroller hotd0g";
 "Ready" = "Klar";
 "Not checked yet" = "Ikke kontrolleret endnu";
-"Choose On My iPhone folder" = "Vælg mappe på På min iPhone";
+"Not working" = "Virker ikke";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g svarede ikke i tide. Siri-genveje-tjenesten er muligvis langsom eller sidder fast: Genstart enheden (eller afslut siriactionsd, hvis den er jailbreaket), og prøv igen; se Log.";
 "Access Route" = "Adgangsvej";
 
@@ -1353,17 +1365,15 @@
 "hotd0g Can't Connect" = "hotd0g kan ikke oprette forbindelse";
 "%@\n\nSee Log for details." = "%@\n\nSe Log for detaljer.";
 "Using worse_query" = "worse_query bruges";
-"hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here. For the faster direct listing, set up a folder in hotd0g Local Setup." = "hotd0g kunne ikke liste mapperne uden en bærer, så WQ Files fortsætter med at bruge worse_query, som allerede virker her. Hvis du vil have den hurtigere direkte listning, skal du oprette en mappe i hotd0g Lokal opsætning.";
+"hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here." = "hotd0g kunne ikke liste mapperne uden en bærer, så WQ Files fortsætter med at bruge worse_query, som allerede virker her.";
 "Testing hotd0g" = "Tester hotd0g";
 "Connecting to Siri Shortcuts and listing the app folders…" = "Opretter forbindelse til Siri Shortcuts og lister appmapperne…";
-"Set Up hotd0g Without iCloud" = "Opsæt hotd0g uden iCloud";
 "Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Vælg en vilkårlig mappe under “På min iPhone”. WQ Files gemmer sit FileProvider-bogmærke til hotd0g; selve mappen læses, kopieres eller ændres ikke. Du behøver kun at gøre dette igen, hvis det gemte bogmærke holder op med at virke.";
 "Choose Folder" = "Vælg mappe";
-"Local Setup Failed" = "Lokal opsætning mislykkedes";
 "The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "Det valgte element gav ikke et FileProvider-bogmærke. Vælg en mappe under “På min iPhone” eller en anden filudbyder. Se Log for detaljer.";
 "hotd0g Still Can't Connect" = "hotd0g kan stadig ikke oprette forbindelse";
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "Bæreren er gemt, men hotd0g kunne ikke liste en mappe: %@\n\nSe Log for detaljer.";
-"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 15/16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "hotd0g Lokal opsætning: på iOS 18 og iOS 27 har hotd0g brug for et FileProvider-bogmærke; iOS 15/16/17 har ikke brug for noget. Med iCloud Drive slået fra vælger du én gang en mappe under “På min iPhone”; den valgte mappe læses ikke. Hvor worse_query allerede virker, er dette valgfrit — kun til hotd0gs hurtigere direkte listning. På iOS 18 og patchet iOS 27.3 lister WQ Files appmapper via hotd0g i stedet for at scanne alle filer.";
+"Check hotd0g: tests whether hotd0g can open the app folders. WQ Files sets hotd0g up by itself; only if that fails does it ask for a folder." = "Kontroller hotd0g: tester, om hotd0g kan åbne appmapperne. WQ Files sætter selv hotd0g op og beder kun om en mappe, hvis det mislykkes.";
 "%@. The previous data was put back.%@" = "%@. De tidligere data blev gendannet.%@";
 "%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, og det lykkedes heller ikke at gendanne de tidligere data (%@). De ligger i backup %@; se Log.%@";
 "%@ Some selected backups may still exist." = "%@ Nogle valgte backupper kan stadig findes.";
@@ -1379,8 +1389,8 @@
 "Flow" = "Flydende";
 "Minimal" = "Minimalistisk";
 "WQ Files requires iOS 15 or later." = "WQ Files kræver iOS 15 eller nyere.";
-"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "ingen FileProvider-bærer; vælg en mappe under “På min iPhone” i hotd0g Lokal opsætning";
-"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "ingen FileProvider-bærer, og den almindelige bogmærkevej afvises på denne iOS-version; vælg en mappe under “På min iPhone” i hotd0g Lokal opsætning";
+"no FileProvider carrier" = "ingen FileProvider-bærer";
+"no FileProvider carrier, and the plain bookmark route is refused on this iOS version" = "ingen FileProvider-bærer, og den almindelige bogmærkevej afvises på denne iOS-version";
 "failed" = "mislykkedes";
 
 /* media errors */
@@ -1425,7 +1435,6 @@
 "%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu links eller specielle filer er ikke i ZIP-filen; en ZIP kan ikke rumme dem.";
 "%@ (%lu items left out)" = "%@ (%lu emner udeladt)";
 "The property list was too large to pass to the script whole; it saw part of it." = "Egenskabslisten var for stor til at blive givet hel til scriptet; det så kun en del af den.";
-"No folder needed" = "Ingen mappe nødvendig";
 
 /* Folder pickers refused by a forced-copy import fix (#122) */
 "Can't Choose a Folder" = "Kan ikke vælge en mappe";
@@ -1458,3 +1467,38 @@
 "Upload failed: the connection was lost. Keep WQ Files open and on screen until the upload finishes." = "Upload mislykkedes: forbindelsen blev afbrudt. Hold WQ Files åben og på skærmen, til uploaden er færdig.";
 "Sharing stopped because WQ Files went to the background. An upload that was still running did not finish." = "Deling blev stoppet, fordi WQ Files gik i baggrunden. En upload, der stadig var i gang, blev ikke færdig.";
 "Compact List" = "Kompakt liste";
+"Folder already exists" = "Mappen findes allerede";
+"%@ already exists here. Merging replaces files with the same name (each is backed up first) and keeps all other files. Close the app that uses them first." = "%@ findes allerede her. Fletning erstatter filer med samme navn (hver sikkerhedskopieres først) og beholder alle andre filer. Luk først den app, der bruger dem.";
+"Merge and Replace" = "Flet og erstat";
+"Files replaced: %lu. The previous versions are in Backups." = "Erstattede filer: %lu. De tidligere versioner findes i Backups.";
+"Not imported: %@ is not the same kind of item here as in the import (file, folder or link)." = "Ikke importeret: %@ er ikke samme slags emne her som i importen (fil, mappe eller link).";
+"The import stopped, and everything was put back as it was." = "Importen stoppede, og alt blev sat tilbage, som det var.";
+"The import stopped, and some items could not be put back. The previous versions are in Backups." = "Importen stoppede, og nogle emner kunne ikke sættes tilbage. De tidligere versioner findes i Backups.";
+"Not moved: %@ is not the same kind of item in both folders (file, folder or link)." = "Ikke flyttet: %@ er ikke samme slags emne i begge mapper (fil, mappe eller link).";
+"The move stopped, and everything was put back as it was." = "Flytningen stoppede, og alt blev sat tilbage, som det var.";
+"The move stopped, and some items could not be put back. The previous versions are in Backups." = "Flytningen stoppede, og nogle emner kunne ikke sættes tilbage. De tidligere versioner findes i Backups.";
+"Some items stayed in the original folder: %@" = "Nogle emner blev i den oprindelige mappe: %@";
+"Nothing was changed." = "Intet blev ændret.";
+"Disk Usage" = "Pladsforbrug";
+"No copy is made in Backups, so this can't be undone. Backups made earlier stay." = "Der laves ingen kopi i Sikkerhedskopier, så det kan ikke fortrydes. Tidligere sikkerhedskopier bliver.";
+"Not loaded yet. Pull down to load." = "Ikke indlæst endnu. Træk ned for at indlæse.";
+"Load Apps Automatically" = "Indlæs apps automatisk";
+"Load Apps Automatically: when off, Apps and App Data don't read every app when you open them. They show the last list, or stay empty, until you pull down." = "Indlæs apps automatisk: når det er slået fra, læser “Apps” og “Appdata” ikke alle apps, når du åbner dem. De viser den seneste liste eller er tomme, indtil du trækker ned.";
+"Parent Folder" = "Overordnet mappe";
+"Search keys and values" = "Søg i nøgler og værdier";
+"%lu files were deleted, then:\n%@" = "%lu filer blev slettet, derefter:\n%@";
+"Stopped after %lu files were deleted." = "Stoppede, efter at %lu filer var slettet.";
+"Rename Backup…" = "Omdøb sikkerhedskopi…";
+"Rename which backup?" = "Hvilken sikkerhedskopi skal omdøbes?";
+"Only the name shown in WQ Files changes. Leave it empty to show the original name again." = "Kun navnet, der vises i WQ Files, ændres. Lad det være tomt for at vise det oprindelige navn igen.";
+"Save to Files…" = "Gem i Arkiver…";
+"Left out: %lu. These items couldn't be read, or are links or special files." = "Udeladt: %lu. Disse emner kunne ikke læses, eller de er links eller specielle filer.";
+"This is part of your photo, music or ringtone library. Deleting it here can damage the library. If possible, delete it in the Photos or Music app instead." = "Dette er en del af dit foto-, musik- eller ringetonebibliotek. Hvis du sletter det her, kan biblioteket blive beskadiget. Slet det om muligt i appen Fotos eller Musik.";
+"This item's permissions (mode %03o) don't allow this, but you can change them: touch and hold the item, then %@ → %@ → %03o." = "Elementets tilladelser (tilstand %03o) tillader ikke dette, men du kan ændre dem: Hold fingeren på elementet, og vælg derefter %@ → %@ → %03o.";
+"This item's permissions (mode %03o) don't let WQ Files open it. WQ Files can change them to %03o and open it. The app it belongs to may have set them on purpose." = "Elementets tilladelser (tilstand %03o) forhindrer WQ Files i at åbne det. WQ Files kan ændre dem til %03o og åbne elementet. Appen, som det tilhører, kan have indstillet dem med vilje.";
+"Change and Open" = "Ændr og åbn";
+"Delete from Photos" = "Slet fra Fotos";
+"Deleting only the file leaves its entry in Photos. “Delete from Photos” moves the item to Recently Deleted in the Photos app instead, and iOS removes the file about 30 days later. With iCloud Photos, it's deleted on all your devices." = "Hvis du kun sletter filen, bliver posten i Fotos. “Slet fra Fotos” flytter i stedet emnet til Slettet for nylig i appen Fotos, og iOS fjerner filen efter ca. 30 dage. Med iCloud-fotos slettes det på alle dine enheder.";
+"WQ Files couldn't find this in your photo library. It may be hidden, already in Recently Deleted in the Photos app, or part of another photo, such as a Live Photo." = "WQ Files kunne ikke finde dette i dit fotobibliotek. Det kan være skjult, allerede ligge i Slettet for nylig i appen Fotos eller være en del af et andet foto, f.eks. et Live Photo.";
+"To delete from Photos, WQ Files needs full access to your photo library. You can allow it in the Settings app, under WQ Files → Photos." = "For at slette fra Fotos skal WQ Files have fuld adgang til dit fotobibliotek. Du kan tillade det i appen Indstillinger under WQ Files → Fotos.";
+"hotd0g works on this device." = "hotd0g virker på denne enhed.";

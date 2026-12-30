@@ -36,6 +36,7 @@
 "Copy Identifier" = "पहचानकर्ता कॉपी करें";
 "Copy Path" = "पाथ कॉपी करें";
 "New Folder" = "नया फ़ोल्डर";
+"New File" = "नई फ़ाइल";
 "Import File" = "फ़ाइल इंपोर्ट करें";
 "Select" = "चुनें";
 "Select All" = "सभी चुनें";
@@ -136,6 +137,7 @@
 "Open System Group" = "सिस्टम समूह खोलें";
 "A folder or file path" = "फ़ोल्डर या फ़ाइल पाथ";
 "Cannot create folder" = "फ़ोल्डर नहीं बनाया जा सकता";
+"Cannot create file" = "फ़ाइल नहीं बनाई जा सकती";
 "Cannot rename" = "नाम नहीं बदला जा सकता";
 "Cannot delete" = "हटाया नहीं जा सकता";
 "Cannot delete backup" = "बैकअप हटाया नहीं जा सकता";
@@ -349,6 +351,9 @@
 "Select app caches or Crash Logs to see the deletion scope. No backup is kept." = "हटाने का दायरा देखने के लिए ऐप कैश या Crash Logs चुनें। कोई बैकअप नहीं रखा जाता।";
 "Select None" = "कुछ भी न चुनें";
 "Select Large Caches (50 MB+)" = "बड़े कैश चुनें (50 MB+)";
+"Minimum Size" = "न्यूनतम आकार";
+"No Minimum" = "कोई न्यूनतम नहीं";
+"Apps with less than %@ to clean are hidden and not cleaned (%@ → %@)." = "जिन ऐप्स में साफ़ करने के लिए %@ से कम है, वे छिपे रहते हैं और साफ़ नहीं किए जाते (%@ → %@)।";
 "Scan incomplete: %@. See Log." = "स्कैन अधूरा है: %@। लॉग देखें।";
 "limited rows are excluded; the remaining rows can still be cleaned" = "सीमित एक्सेस वाली पंक्तियाँ शामिल नहीं हैं; बाकी पंक्तियाँ फिर भी साफ़ की जा सकती हैं";
 "Crash Logs" = "क्रैश लॉग";
@@ -681,8 +686,7 @@
 "read" = "पढ़ें";
 "open" = "खोलें";
 "This file belongs to %@ (mode %o) and only its owner may %@ it. WQ Files reaches the folder, but runs as mobile (uid %d), so no app can %@ this file." = "यह फ़ाइल %@ की है (mode %o) और केवल उसका मालिक ही इसे %@ सकता है। WQ Files फ़ोल्डर तक पहुँचता है, लेकिन mobile (uid %d) के रूप में चलता है, इसलिए कोई ऐप इस फ़ाइल को %@ नहीं सकता।";
-"The archive would be larger than 4 GB, which isn't supported yet." = "आर्काइव 4 GB से बड़ा हो जाएगा, जो अभी समर्थित नहीं है।";
-"Too many items for one ZIP (more than 65535)." = "एक ZIP के लिए बहुत अधिक आइटम हैं (65535 से अधिक)।";
+"Too many items for one ZIP (more than 100000)." = "एक ZIP के लिए बहुत अधिक आइटम हैं (100000 से अधिक)।";
 "Can't read %@ (%s)" = "%@ पढ़ा नहीं जा सकता (%s)";
 "Can't start compression" = "कंप्रेशन शुरू नहीं किया जा सकता";
 "Compression failed" = "कंप्रेशन विफल हुआ";
@@ -940,6 +944,14 @@
 "Modified" = "संशोधित";
 "Owner" = "मालिक";
 "Permissions" = "अनुमतियाँ";
+"Locked" = "लॉक है";
+"Lock" = "लॉक करें";
+"Unlock" = "अनलॉक करें";
+"Yes" = "हाँ";
+"No" = "नहीं";
+"A locked file can't be changed, replaced, renamed or deleted until you unlock it. The app or iOS service that uses it may stop working correctly, and iOS may remove the lock." = "लॉक की गई फ़ाइल को अनलॉक करने तक बदला, प्रतिस्थापित, पुनर्नामित या हटाया नहीं जा सकता। इसका उपयोग करने वाला ऐप या iOS सेवा ठीक से काम करना बंद कर सकती है, और iOS लॉक हटा सकता है।";
+"Apps and iOS can change, replace and delete this file again." = "ऐप और iOS इस फ़ाइल को फिर से बदल, प्रतिस्थापित और हटा सकते हैं।";
+"“%@” is locked. Unlock it in Get Info first." = "“%@” लॉक है। पहले इसे “जानकारी प्राप्त करें” में अनलॉक करें।";
 "Inode" = "Inode";
 "Points to" = "यहाँ इंगित करता है";
 "at least %@ (some items couldn't be read)" = "कम से कम %@ (कुछ आइटम पढ़े नहीं जा सके)";
@@ -1322,11 +1334,11 @@
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "कोई ऐप बाहर नहीं रखा गया है। किसी ऐप को ऐप्स और कैश क्लीनर से बाहर रखने के लिए, वहाँ उसे दबाकर रखें और बाहर रखें चुनें।";
 
 /* hotd0g */
-"Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "ऐप्स सूचीबद्ध नहीं हैं: इस iOS संस्करण पर hotd0g ही पहुँच का एकमात्र तरीका है और वह उन्हें सूचीबद्ध नहीं कर सका (%@)। सेटिंग्स → समस्या निवारण → hotd0g लोकल सेटअप का उपयोग करें, और लॉग देखें।";
+"Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → Check hotd0g, and see Log." = "ऐप्स सूचीबद्ध नहीं हैं: इस iOS संस्करण पर hotd0g ही पहुँच का एकमात्र तरीका है और वह उन्हें सूचीबद्ध नहीं कर सका (%@)। सेटिंग्स → समस्या निवारण → hotd0g जाँचें का उपयोग करें, और लॉग देखें।";
 "Missing, so worse_query can't run: WQ Files uses hotd0g instead, which doesn't use the App Group." = "मौजूद नहीं है, इसलिए worse_query नहीं चल सकता: WQ Files इसके बजाय hotd0g का उपयोग करता है, जो App Group का उपयोग नहीं करता।";
 "Not needed: on this iOS version WQ Files uses hotd0g, which doesn't use the App Group." = "ज़रूरी नहीं: इस iOS संस्करण पर WQ Files hotd0g का उपयोग करता है, जो App Group का उपयोग नहीं करता।";
 "The Siri Shortcuts service, which hotd0g goes through, isn't answering: it isn't running or got stuck (for example after many folders were opened). Restart the device, then open WQ Files again. On a jailbroken device, killing siriactionsd (for example with CocoaTop) does the same: it starts again on the next connection." = "Siri शॉर्टकट सेवा, जिसके ज़रिए hotd0g काम करता है, जवाब नहीं दे रही: वह चल नहीं रही या अटक गई है (उदाहरण के लिए कई फ़ोल्डर खोलने के बाद)। डिवाइस रीस्टार्ट करें, फिर WQ Files दोबारा खोलें। जेलब्रेक किए गए डिवाइस पर siriactionsd को बंद करना (उदाहरण के लिए CocoaTop से) भी यही करता है: अगले कनेक्शन पर वह फिर से शुरू हो जाती है।";
-"hotd0g is the only access route on this iOS version and couldn't list them: %@. Open Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "इस iOS संस्करण पर hotd0g ही पहुँच का एकमात्र तरीका है और वह उन्हें सूचीबद्ध नहीं कर सका: %@। सेटिंग्स → समस्या निवारण → hotd0g लोकल सेटअप खोलें, और लॉग देखें।";
+"hotd0g is the only access route on this iOS version and couldn't list them: %@. Open Settings → Troubleshooting → Check hotd0g, and see Log." = "इस iOS संस्करण पर hotd0g ही पहुँच का एकमात्र तरीका है और वह उन्हें सूचीबद्ध नहीं कर सका: %@। सेटिंग्स → समस्या निवारण → hotd0g जाँचें खोलें, और लॉग देखें।";
 "None of %lu sampled app folders could be opened. Apple patched worse_query in iOS 27.3 beta 2, so this build (%@) uses hotd0g, which couldn't open them either. Restart the device and try again; if it stays like this, send the Log." = "जाँचे गए %lu ऐप फ़ोल्डरों में से कोई भी नहीं खोला जा सका। Apple ने iOS 27.3 beta 2 में worse_query को पैच कर दिया, इसलिए यह बिल्ड (%@) hotd0g का उपयोग करता है, जो भी उन्हें नहीं खोल सका। डिवाइस रीस्टार्ट करें और फिर से कोशिश करें; अगर ऐसा ही रहे, तो लॉग भेजें।";
 "iOS %@ through hotd0g (experimental)." = "iOS %@, hotd0g के ज़रिए (प्रायोगिक)।";
 "iOS %@ (%@): Apple patched worse_query in iOS 27.3 beta 2, so WQ Files uses hotd0g here." = "iOS %@ (%@): Apple ने iOS 27.3 beta 2 में worse_query को पैच कर दिया, इसलिए यहाँ WQ Files hotd0g का उपयोग करता है।";
@@ -1341,10 +1353,10 @@
 "Prefer hotd0g" = "hotd0g को प्राथमिकता दें";
 "worse_query only" = "केवल worse_query";
 "Automatic" = "स्वचालित";
-"hotd0g Local Setup" = "hotd0g लोकल सेटअप";
+"Check hotd0g" = "hotd0g जाँचें";
 "Ready" = "तैयार";
 "Not checked yet" = "अभी जाँचा नहीं गया";
-"Choose On My iPhone folder" = "“मेरे iPhone पर” फ़ोल्डर चुनें";
+"Not working" = "काम नहीं कर रहा";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g ने समय पर जवाब नहीं दिया। Siri शॉर्टकट सेवा धीमी या अटकी हुई हो सकती है: डिवाइस रीस्टार्ट करें (या, जेलब्रेक होने पर, siriactionsd बंद करें) और फिर से कोशिश करें; लॉग देखें।";
 "Access Route" = "पहुँच का तरीका";
 
@@ -1353,17 +1365,15 @@
 "hotd0g Can't Connect" = "hotd0g कनेक्ट नहीं हो सकता";
 "%@\n\nSee Log for details." = "%@\n\nविवरण के लिए Log देखें।";
 "Using worse_query" = "worse_query का उपयोग हो रहा है";
-"hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here. For the faster direct listing, set up a folder in hotd0g Local Setup." = "hotd0g बिना कैरियर के फ़ोल्डर सूचीबद्ध नहीं कर सका, इसलिए WQ Files worse_query का उपयोग जारी रखता है, जो यहाँ पहले से काम करता है। तेज़ सीधी सूची के लिए, hotd0g Local Setup में एक फ़ोल्डर सेट करें।";
+"hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here." = "hotd0g बिना कैरियर के फ़ोल्डर सूचीबद्ध नहीं कर सका, इसलिए WQ Files worse_query का उपयोग जारी रखता है, जो यहाँ पहले से काम करता है।";
 "Testing hotd0g" = "hotd0g का परीक्षण";
 "Connecting to Siri Shortcuts and listing the app folders…" = "Siri Shortcuts से कनेक्ट हो रहा है और ऐप फ़ोल्डर सूचीबद्ध कर रहा है…";
-"Set Up hotd0g Without iCloud" = "iCloud के बिना hotd0g सेट करें";
 "Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "“मेरे iPhone पर” के अंतर्गत कोई भी फ़ोल्डर चुनें। WQ Files hotd0g के लिए अपना FileProvider बुकमार्क सहेजता है; फ़ोल्डर स्वयं पढ़ा, कॉपी या बदला नहीं जाता। आपको यह फिर से केवल तब करना होगा जब सहेजा गया बुकमार्क काम करना बंद कर दे।";
 "Choose Folder" = "फ़ोल्डर चुनें";
-"Local Setup Failed" = "लोकल सेटअप विफल";
 "The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "चुने गए आइटम ने FileProvider बुकमार्क प्रदान नहीं किया। “मेरे iPhone पर” या किसी अन्य फ़ाइल प्रदाता के अंतर्गत फ़ोल्डर चुनें। विवरण के लिए Log देखें।";
 "hotd0g Still Can't Connect" = "hotd0g अब भी कनेक्ट नहीं हो सकता";
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "कैरियर सहेजा गया, लेकिन hotd0g कोई फ़ोल्डर सूचीबद्ध नहीं कर सका: %@\n\nविवरण के लिए Log देखें।";
-"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 15/16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "hotd0g लोकल सेटअप: iOS 18 और iOS 27 पर hotd0g को FileProvider बुकमार्क चाहिए; iOS 15/16/17 को किसी की ज़रूरत नहीं। iCloud Drive बंद होने पर, एक बार “मेरे iPhone पर” के अंतर्गत फ़ोल्डर चुनें; चुना गया फ़ोल्डर पढ़ा नहीं जाता। जहाँ worse_query पहले से काम करता है, यह वैकल्पिक है — केवल hotd0g की तेज़ सीधी सूची के लिए। iOS 18 और पैच किए गए iOS 27.3 पर, WQ Files सभी फ़ाइलों को स्कैन करने के बजाय hotd0g के माध्यम से ऐप फ़ोल्डर सूचीबद्ध करता है।";
+"Check hotd0g: tests whether hotd0g can open the app folders. WQ Files sets hotd0g up by itself; only if that fails does it ask for a folder." = "hotd0g जाँचें: जाँचता है कि hotd0g ऐप फ़ोल्डर खोल सकता है या नहीं। WQ Files hotd0g को ख़ुद सेट अप करता है; ऐसा न हो पाने पर ही फ़ोल्डर माँगता है।";
 "%@. The previous data was put back.%@" = "%@. पिछला डेटा वापस रखा गया।%@";
 "%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, और पिछला डेटा वापस रखना भी विफल रहा (%@)। यह बैकअप %@ में है; लॉग देखें।%@";
 "%@ Some selected backups may still exist." = "%@ चुने गए कुछ बैकअप अभी भी मौजूद हो सकते हैं।";
@@ -1379,8 +1389,8 @@
 "Flow" = "प्रवाह";
 "Minimal" = "न्यूनतम";
 "WQ Files requires iOS 15 or later." = "WQ Files के लिए iOS 15 या बाद का संस्करण आवश्यक है।";
-"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "कोई FileProvider कैरियर नहीं; hotd0g Local Setup में “मेरे iPhone पर” के अंतर्गत फ़ोल्डर चुनें";
-"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "कोई FileProvider कैरियर नहीं, और इस iOS संस्करण पर सादा बुकमार्क मार्ग अस्वीकार किया जाता है; hotd0g Local Setup में “मेरे iPhone पर” के अंतर्गत फ़ोल्डर चुनें";
+"no FileProvider carrier" = "कोई FileProvider कैरियर नहीं";
+"no FileProvider carrier, and the plain bookmark route is refused on this iOS version" = "कोई FileProvider कैरियर नहीं, और इस iOS संस्करण पर सादा बुकमार्क मार्ग अस्वीकार किया जाता है";
 "failed" = "विफल";
 
 /* media errors */
@@ -1425,7 +1435,6 @@
 "%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu लिंक या विशेष फ़ाइलें ZIP में नहीं हैं; ZIP उन्हें नहीं रख सकता।";
 "%@ (%lu items left out)" = "%@ (%lu आइटम छोड़े गए)";
 "The property list was too large to pass to the script whole; it saw part of it." = "प्रॉपर्टी लिस्ट स्क्रिप्ट को पूरी देने के लिए बहुत बड़ी थी; उसने उसका केवल एक हिस्सा देखा।";
-"No folder needed" = "फ़ोल्डर की आवश्यकता नहीं";
 
 /* Folder pickers refused by a forced-copy import fix (#122) */
 "Can't Choose a Folder" = "फ़ोल्डर नहीं चुना जा सकता";
@@ -1458,3 +1467,38 @@
 "Upload failed: the connection was lost. Keep WQ Files open and on screen until the upload finishes." = "अपलोड विफल: कनेक्शन टूट गया। अपलोड पूरा होने तक WQ Files को खुला और स्क्रीन पर रखें।";
 "Sharing stopped because WQ Files went to the background. An upload that was still running did not finish." = "WQ Files बैकग्राउंड में जाने के कारण शेयरिंग रोक दी गई। चल रहा एक अपलोड पूरा नहीं हुआ।";
 "Compact List" = "संक्षिप्त सूची";
+"Folder already exists" = "फ़ोल्डर पहले से मौजूद है";
+"%@ already exists here. Merging replaces files with the same name (each is backed up first) and keeps all other files. Close the app that uses them first." = "%@ यहाँ पहले से मौजूद है। मर्ज करने पर समान नाम वाली फ़ाइलें बदल दी जाती हैं (पहले हर एक का बैकअप लिया जाता है) और बाकी सभी फ़ाइलें बनी रहती हैं। पहले वह ऐप बंद करें जो इनका उपयोग करता है।";
+"Merge and Replace" = "मर्ज करें और बदलें";
+"Files replaced: %lu. The previous versions are in Backups." = "बदली गई फ़ाइलें: %lu। पिछले संस्करण Backups में हैं।";
+"Not imported: %@ is not the same kind of item here as in the import (file, folder or link)." = "इंपोर्ट नहीं हुआ: %@ यहाँ और इंपोर्ट में एक ही प्रकार का आइटम नहीं है (फ़ाइल, फ़ोल्डर या लिंक)।";
+"The import stopped, and everything was put back as it was." = "इंपोर्ट रुक गया और सब कुछ पहले जैसा कर दिया गया।";
+"The import stopped, and some items could not be put back. The previous versions are in Backups." = "इंपोर्ट रुक गया और कुछ आइटम वापस नहीं रखे जा सके। पिछले संस्करण Backups में हैं।";
+"Not moved: %@ is not the same kind of item in both folders (file, folder or link)." = "स्थानांतरित नहीं हुआ: %@ दोनों फ़ोल्डरों में एक ही प्रकार का आइटम नहीं है (फ़ाइल, फ़ोल्डर या लिंक)।";
+"The move stopped, and everything was put back as it was." = "स्थानांतरण रुक गया और सब कुछ पहले जैसा कर दिया गया।";
+"The move stopped, and some items could not be put back. The previous versions are in Backups." = "स्थानांतरण रुक गया और कुछ आइटम वापस नहीं रखे जा सके। पिछले संस्करण Backups में हैं।";
+"Some items stayed in the original folder: %@" = "कुछ आइटम मूल फ़ोल्डर में रह गए: %@";
+"Nothing was changed." = "कुछ भी नहीं बदला गया।";
+"Disk Usage" = "स्टोरेज उपयोग";
+"No copy is made in Backups, so this can't be undone. Backups made earlier stay." = "बैकअप में कोई कॉपी नहीं बनती, इसलिए इसे वापस नहीं लाया जा सकता। पहले के बैकअप बने रहते हैं।";
+"Not loaded yet. Pull down to load." = "अभी लोड नहीं हुआ। लोड करने के लिए नीचे खींचें।";
+"Load Apps Automatically" = "ऐप्स अपने-आप लोड करें";
+"Load Apps Automatically: when off, Apps and App Data don't read every app when you open them. They show the last list, or stay empty, until you pull down." = "ऐप्स अपने-आप लोड करें: बंद होने पर “ऐप्स” और “ऐप डेटा” खोलते समय हर ऐप नहीं पढ़ते। नीचे खींचने तक वे पिछली सूची दिखाते हैं या खाली रहते हैं।";
+"Parent Folder" = "ऊपर का फ़ोल्डर";
+"Search keys and values" = "कुंजियाँ और मान खोजें";
+"%lu files were deleted, then:\n%@" = "%lu फ़ाइलें हटाई गईं, फिर:\n%@";
+"Stopped after %lu files were deleted." = "%lu फ़ाइलें हटाने के बाद रुक गया।";
+"Rename Backup…" = "बैकअप का नाम बदलें…";
+"Rename which backup?" = "किस बैकअप का नाम बदलना है?";
+"Only the name shown in WQ Files changes. Leave it empty to show the original name again." = "केवल WQ Files में दिखने वाला नाम बदलता है। मूल नाम फिर से दिखाने के लिए इसे खाली छोड़ें।";
+"Save to Files…" = "फ़ाइल में सेव करें…";
+"Left out: %lu. These items couldn't be read, or are links or special files." = "छोड़े गए: %lu। इन आइटम को पढ़ा नहीं जा सका, या ये लिंक या विशेष फ़ाइलें हैं।";
+"This is part of your photo, music or ringtone library. Deleting it here can damage the library. If possible, delete it in the Photos or Music app instead." = "यह आपकी फ़ोटो, संगीत या रिंगटोन लाइब्रेरी का हिस्सा है। इसे यहाँ मिटाने से लाइब्रेरी ख़राब हो सकती है। हो सके तो इसे फ़ोटो या संगीत ऐप में मिटाएँ।";
+"This item's permissions (mode %03o) don't allow this, but you can change them: touch and hold the item, then %@ → %@ → %03o." = "इस आइटम की अनुमतियाँ (मोड %03o) इसकी अनुमति नहीं देतीं, लेकिन आप इन्हें बदल सकते हैं: आइटम को टच करके रखें, फिर %@ → %@ → %03o।";
+"This item's permissions (mode %03o) don't let WQ Files open it. WQ Files can change them to %03o and open it. The app it belongs to may have set them on purpose." = "इस आइटम की अनुमतियाँ (मोड %03o) WQ Files को इसे खोलने नहीं देतीं। WQ Files इन्हें %03o में बदलकर इसे खोल सकता है। हो सकता है कि जिस ऐप का यह आइटम है, उसने इन्हें जानबूझकर सेट किया हो।";
+"Change and Open" = "बदलें और खोलें";
+"Delete from Photos" = "Photos से डिलीट करें";
+"Deleting only the file leaves its entry in Photos. “Delete from Photos” moves the item to Recently Deleted in the Photos app instead, and iOS removes the file about 30 days later. With iCloud Photos, it's deleted on all your devices." = "केवल फ़ाइल डिलीट करने पर उसकी एंट्री Photos में बनी रहती है। “Photos से डिलीट करें” इसके बजाय आइटम को Photos ऐप के “हाल ही में डिलीट किए गए” में ले जाता है, और iOS लगभग 30 दिन बाद फ़ाइल हटा देता है। iCloud Photos के साथ यह आपके सभी डिवाइस से डिलीट हो जाता है।";
+"WQ Files couldn't find this in your photo library. It may be hidden, already in Recently Deleted in the Photos app, or part of another photo, such as a Live Photo." = "WQ Files को यह आपकी फ़ोटो लाइब्रेरी में नहीं मिला। हो सकता है कि यह छिपा हो, पहले से Photos ऐप के “हाल ही में डिलीट किए गए” में हो, या किसी अन्य फ़ोटो का हिस्सा हो, जैसे Live Photo।";
+"To delete from Photos, WQ Files needs full access to your photo library. You can allow it in the Settings app, under WQ Files → Photos." = "Photos से डिलीट करने के लिए WQ Files को आपकी फ़ोटो लाइब्रेरी का पूरा ऐक्सेस चाहिए। आप इसकी अनुमति सेटिंग्ज़ ऐप में WQ Files → Photos में दे सकते हैं।";
+"hotd0g works on this device." = "hotd0g इस डिवाइस पर काम करता है।";

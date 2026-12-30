@@ -21,6 +21,60 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "0.9.95",
+          "buildVersion": "164",
+          "date": "2026-12-28",
+          "size": 4448155,
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.95/WQFiles.ipa",
+          "localizedDescription": "Favorites follow their app when it gets a new folder. The Cache Cleaner has a Minimum Size that hides small apps. Change and Open unlocks files and folders whose own permissions keep WQ Files out.",
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.9.94",
+          "buildVersion": "163",
+          "date": "2026-12-27",
+          "size": 4429123,
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.94/WQFiles.ipa",
+          "localizedDescription": "Folders in your photo, music and ringtone libraries can no longer be deleted. Delete from Photos leaves no thumbnail behind. Videos open without controls over them, and Check hotd0g replaces hotd0g Local Setup. The Log names each app the Cache Cleaner cleaned.",
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.9.93",
+          "buildVersion": "162",
+          "date": "2026-12-25",
+          "size": 4409193,
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.93/WQFiles.ipa",
+          "localizedDescription": "Line numbers in the text editor, and New File in every folder. hotd0g no longer needs you to choose a folder in most cases. WQ Files recognizes almost all app extensions on iOS 26. Nothing covers full-screen pictures any more, Rename is on the left swipe, and the photo and music library folders are protected from deleting.",
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.9.92",
+          "buildVersion": "161",
+          "date": "2026-12-24",
+          "size": 4390961,
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.92/WQFiles.ipa",
+          "localizedDescription": "Pictures and videos open in full screen, and you can zoom into pictures. Save files and whole folders to the Files app without a ZIP. The Apps list no longer flickers during a scan, and Cancel stays within reach when you move a file with a very long name.",
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.9.91",
+          "buildVersion": "160",
+          "date": "2026-12-23",
+          "size": 4370774,
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.91/WQFiles.ipa",
+          "localizedDescription": "ZIPs and shared backups can be larger than 4 GB. Moving a folder can merge it into one with the same name. Lock a file so nothing changes it, delete without keeping a copy, search in plist files, and give backups and Favorites your own names.",
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.9.90",
+          "buildVersion": "144",
+          "date": "2026-12-22",
+          "size": 4304521,
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.90/WQFiles.ipa",
+          "localizedDescription": "A pie chart shows what takes up space in a folder. Importing a folder can merge into an existing one. Search in text files, a compact list with one line per item, WebP pictures and animated GIFs. Library/Caches and Preferences open again on iOS 27.2 and later.",
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "0.9.80",
           "buildVersion": "143",
           "date": "2026-12-20",

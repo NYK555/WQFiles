@@ -36,6 +36,7 @@
 "Copy Identifier" = "Копиране на идентификатора";
 "Copy Path" = "Копиране на пътя";
 "New Folder" = "Нова папка";
+"New File" = "Нов файл";
 "Import File" = "Импортиране на файл";
 "Select" = "Избиране";
 "Select All" = "Избиране на всички";
@@ -136,6 +137,7 @@
 "Open System Group" = "Отваряне на системна група";
 "A folder or file path" = "Път до папка или файл";
 "Cannot create folder" = "Папката не може да бъде създадена";
+"Cannot create file" = "Файлът не може да бъде създаден";
 "Cannot rename" = "Преименуването е невъзможно";
 "Cannot delete" = "Изтриването е невъзможно";
 "Cannot delete backup" = "Резервното копие не може да бъде изтрито";
@@ -349,6 +351,9 @@
 "Select app caches or Crash Logs to see the deletion scope. No backup is kept." = "Изберете кешове на приложения или системни журнали за сривове, за да видите обхвата на изтриването. Не се запазва резервно копие.";
 "Select None" = "Премахване на всички отметки";
 "Select Large Caches (50 MB+)" = "Избиране на големи кешове (50 MB+)";
+"Minimum Size" = "Минимален размер";
+"No Minimum" = "Без минимум";
+"Apps with less than %@ to clean are hidden and not cleaned (%@ → %@)." = "Приложенията с по-малко от %@ за почистване са скрити и не се почистват (%@ → %@).";
 "Scan incomplete: %@. See Log." = "Сканирането е непълно: %@. Вижте дневника.";
 "limited rows are excluded; the remaining rows can still be cleaned" = "редовете с ограничен достъп са изключени; останалите редове все още могат да бъдат почистени";
 "Crash Logs" = "Системни журнали за сривове";
@@ -681,8 +686,7 @@
 "read" = "четене";
 "open" = "отваряне";
 "This file belongs to %@ (mode %o) and only its owner may %@ it. WQ Files reaches the folder, but runs as mobile (uid %d), so no app can %@ this file." = "Този файл принадлежи на %@ (режим %o) и само собственикът му може да го %@. WQ Files има достъп до папката, но работи като mobile (uid %d), затова никое приложение не може да %@ този файл.";
-"The archive would be larger than 4 GB, which isn't supported yet." = "Архивът би бил по-голям от 4 GB, което все още не се поддържа.";
-"Too many items for one ZIP (more than 65535)." = "Твърде много елементи за един ZIP архив (повече от 65535).";
+"Too many items for one ZIP (more than 100000)." = "Твърде много елементи за един ZIP архив (повече от 100000).";
 "Can't read %@ (%s)" = "%@ не може да бъде прочетен (%s)";
 "Can't start compression" = "Компресирането не може да започне";
 "Compression failed" = "Компресирането е неуспешно";
@@ -940,6 +944,14 @@
 "Modified" = "Променен";
 "Owner" = "Собственик";
 "Permissions" = "Разрешения";
+"Locked" = "Заключен";
+"Lock" = "Заключване";
+"Unlock" = "Отключване";
+"Yes" = "Да";
+"No" = "Не";
+"A locked file can't be changed, replaced, renamed or deleted until you unlock it. The app or iOS service that uses it may stop working correctly, and iOS may remove the lock." = "Заключен файл не може да бъде променян, заменян, преименуван или изтриван, докато не го отключите. Приложението или услугата на iOS, която го използва, може да спре да работи правилно, а iOS може да премахне заключването.";
+"Apps and iOS can change, replace and delete this file again." = "Приложенията и iOS отново могат да променят, заменят и изтриват този файл.";
+"“%@” is locked. Unlock it in Get Info first." = "„%@“ е заключен. Първо го отключете в „Информация“.";
 "Inode" = "Inode";
 "Points to" = "Сочи към";
 "at least %@ (some items couldn't be read)" = "поне %@ (някои елементи не можаха да бъдат прочетени)";
@@ -1322,11 +1334,11 @@
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Няма изключени приложения. За да оставите приложение извън Приложения и Почистване на кеша, задръжте върху него и изберете Изключване.";
 
 /* hotd0g */
-"Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "Приложенията не са показани: в тази версия на iOS hotd0g е единственият път за достъп и не успя да ги изброи (%@). Използвайте Настройки → Отстраняване на проблеми → Локална настройка на hotd0g и вижте дневника.";
+"Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → Check hotd0g, and see Log." = "Приложенията не са показани: в тази версия на iOS hotd0g е единственият път за достъп и не успя да ги изброи (%@). Използвайте Настройки → Отстраняване на проблеми → Проверка на hotd0g и вижте дневника.";
 "Missing, so worse_query can't run: WQ Files uses hotd0g instead, which doesn't use the App Group." = "Липсва, затова worse_query не може да работи: вместо това WQ Files използва hotd0g, който не използва App Group.";
 "Not needed: on this iOS version WQ Files uses hotd0g, which doesn't use the App Group." = "Не е необходимо: в тази версия на iOS WQ Files използва hotd0g, който не използва App Group.";
 "The Siri Shortcuts service, which hotd0g goes through, isn't answering: it isn't running or got stuck (for example after many folders were opened). Restart the device, then open WQ Files again. On a jailbroken device, killing siriactionsd (for example with CocoaTop) does the same: it starts again on the next connection." = "Услугата Siri Shortcuts, през която работи hotd0g, не отговаря: не работи или е блокирала (например след отваряне на много папки). Рестартирайте устройството, след това отворете WQ Files отново. На устройство с джейлбрейк прекратяването на siriactionsd (например с CocoaTop) има същия ефект: услугата стартира отново при следващата връзка.";
-"hotd0g is the only access route on this iOS version and couldn't list them: %@. Open Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "hotd0g е единственият път за достъп в тази версия на iOS и не успя да ги изброи: %@. Отворете Настройки → Отстраняване на проблеми → Локална настройка на hotd0g и вижте дневника.";
+"hotd0g is the only access route on this iOS version and couldn't list them: %@. Open Settings → Troubleshooting → Check hotd0g, and see Log." = "hotd0g е единственият път за достъп в тази версия на iOS и не успя да ги изброи: %@. Отворете Настройки → Отстраняване на проблеми → Проверка на hotd0g и вижте дневника.";
 "None of %lu sampled app folders could be opened. Apple patched worse_query in iOS 27.3 beta 2, so this build (%@) uses hotd0g, which couldn't open them either. Restart the device and try again; if it stays like this, send the Log." = "Нито една от %lu проверени папки на приложения не може да бъде отворена. Apple поправи worse_query в iOS 27.3 beta 2, затова тази компилация (%@) използва hotd0g, който също не успя да ги отвори. Рестартирайте устройството и опитайте отново; ако остане така, изпратете дневника.";
 "iOS %@ through hotd0g (experimental)." = "iOS %@ чрез hotd0g (експериментално).";
 "iOS %@ (%@): Apple patched worse_query in iOS 27.3 beta 2, so WQ Files uses hotd0g here." = "iOS %@ (%@): Apple поправи worse_query в iOS 27.3 beta 2, затова тук WQ Files използва hotd0g.";
@@ -1341,10 +1353,10 @@
 "Prefer hotd0g" = "Предпочитане на hotd0g";
 "worse_query only" = "Само worse_query";
 "Automatic" = "Автоматично";
-"hotd0g Local Setup" = "Локална настройка на hotd0g";
+"Check hotd0g" = "Проверка на hotd0g";
 "Ready" = "Готово";
 "Not checked yet" = "Все още не е проверено";
-"Choose On My iPhone folder" = "Избор на папка в „На iPhone“";
+"Not working" = "Не работи";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g не отговори навреме. Услугата Siri Shortcuts може да е бавна или блокирала: рестартирайте устройството (или, при джейлбрейк, прекратете siriactionsd) и опитайте отново; вижте дневника.";
 "Access Route" = "Път за достъп";
 
@@ -1353,17 +1365,15 @@
 "hotd0g Can't Connect" = "hotd0g не може да се свърже";
 "%@\n\nSee Log for details." = "%@\n\nВижте Log за подробности.";
 "Using worse_query" = "Използва се worse_query";
-"hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here. For the faster direct listing, set up a folder in hotd0g Local Setup." = "hotd0g не можа да изброи папките без носител, затова WQ Files продължава да използва worse_query, който вече работи тук. За по-бързо директно изброяване задайте папка в hotd0g Local Setup.";
+"hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here." = "hotd0g не можа да изброи папките без носител, затова WQ Files продължава да използва worse_query, който вече работи тук.";
 "Testing hotd0g" = "Тестване на hotd0g";
 "Connecting to Siri Shortcuts and listing the app folders…" = "Свързване със Siri Shortcuts и изброяване на папките на приложението…";
-"Set Up hotd0g Without iCloud" = "Настройване на hotd0g без iCloud";
 "Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Изберете произволна папка в „На iPhone“. WQ Files запазва отметка FileProvider за hotd0g; самата папка не се чете, копира или променя. Трябва да направите това отново само ако запазената отметка спре да работи.";
 "Choose Folder" = "Избор на папка";
-"Local Setup Failed" = "Локалното настройване е неуспешно";
 "The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "Избраният елемент не предостави отметка FileProvider. Изберете папка в „На iPhone“ или при друг доставчик на файлове. Вижте Log за подробности.";
 "hotd0g Still Can't Connect" = "hotd0g все още не може да се свърже";
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "Носителят е запазен, но hotd0g не можа да изброи папка: %@\n\nВижте Log за подробности.";
-"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 15/16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "Локална настройка на hotd0g: в iOS 18 и iOS 27 hotd0g се нуждае от отметка FileProvider; iOS 15/16/17 не се нуждаят от такава. Когато iCloud Drive е изключен, изберете веднъж папка в „На iPhone“; избраната папка не се чете. Където worse_query вече работи, това е по избор — само за по-бързото директно изброяване на hotd0g. В iOS 18 и в поправения iOS 27.3 WQ Files изброява папките на приложенията чрез hotd0g, вместо да сканира всички файлове.";
+"Check hotd0g: tests whether hotd0g can open the app folders. WQ Files sets hotd0g up by itself; only if that fails does it ask for a folder." = "Проверка на hotd0g: проверява дали hotd0g може да отваря папките на приложенията. WQ Files настройва hotd0g сам и иска папка само ако това не успее.";
 "%@. The previous data was put back.%@" = "%@. Предишните данни бяха възстановени.%@";
 "%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, а връщането на предишните данни също е неуспешно (%@). Те са в резервно копие %@; вижте дневника.%@";
 "%@ Some selected backups may still exist." = "%@ Някои избрани резервни копия може все още да съществуват.";
@@ -1379,8 +1389,8 @@
 "Flow" = "Поток";
 "Minimal" = "Минимален";
 "WQ Files requires iOS 15 or later." = "WQ Files изисква iOS 15 или по-нова версия.";
-"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "няма носител FileProvider; изберете папка в „На iPhone“ в hotd0g Local Setup";
-"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "няма носител FileProvider и обичайният път през отметки се отхвърля в тази версия на iOS; изберете папка в „На iPhone“ в hotd0g Local Setup";
+"no FileProvider carrier" = "няма носител FileProvider";
+"no FileProvider carrier, and the plain bookmark route is refused on this iOS version" = "няма носител FileProvider и обичайният път през отметки се отхвърля в тази версия на iOS";
 "failed" = "неуспешно";
 
 /* media errors */
@@ -1425,7 +1435,6 @@
 "%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu връзки или специални файла не са в ZIP; ZIP не може да ги съдържа.";
 "%@ (%lu items left out)" = "%@ (пропуснати елементи: %lu)";
 "The property list was too large to pass to the script whole; it saw part of it." = "Списъкът със свойства беше твърде голям, за да се подаде цял на скрипта; той видя само част от него.";
-"No folder needed" = "Не е нужна папка";
 
 /* Folder pickers refused by a forced-copy import fix (#122) */
 "Can't Choose a Folder" = "Не може да се избере папка";
@@ -1458,3 +1467,38 @@
 "Upload failed: the connection was lost. Keep WQ Files open and on screen until the upload finishes." = "Качването е неуспешно: връзката прекъсна. Дръжте WQ Files отворен и на екрана, докато качването приключи.";
 "Sharing stopped because WQ Files went to the background. An upload that was still running did not finish." = "Споделянето беше спряно, защото WQ Files премина във фонов режим. Качване, което още течеше, не завърши.";
 "Compact List" = "Компактен списък";
+"Folder already exists" = "Папката вече съществува";
+"%@ already exists here. Merging replaces files with the same name (each is backed up first) and keeps all other files. Close the app that uses them first." = "%@ вече съществува тук. Обединяването заменя файловете със същото име (преди това се създава резервно копие на всеки) и запазва всички останали файлове. Първо затворете приложението, което ги използва.";
+"Merge and Replace" = "Обединяване и замяна";
+"Files replaced: %lu. The previous versions are in Backups." = "Заменени файлове: %lu. Предишните версии са в „Резервни копия“.";
+"Not imported: %@ is not the same kind of item here as in the import (file, folder or link)." = "Не е импортирано: %@ тук не е от същия вид като в импорта (файл, папка или връзка).";
+"The import stopped, and everything was put back as it was." = "Импортирането спря и всичко беше върнато както преди.";
+"The import stopped, and some items could not be put back. The previous versions are in Backups." = "Импортирането спря и някои елементи не можаха да бъдат върнати. Предишните версии са в „Резервни копия“.";
+"Not moved: %@ is not the same kind of item in both folders (file, folder or link)." = "Не е преместено: %@ не е от един и същ вид в двете папки (файл, папка или връзка).";
+"The move stopped, and everything was put back as it was." = "Преместването спря и всичко беше върнато както преди.";
+"The move stopped, and some items could not be put back. The previous versions are in Backups." = "Преместването спря и някои елементи не можаха да бъдат върнати. Предишните версии са в „Резервни копия“.";
+"Some items stayed in the original folder: %@" = "Някои елементи останаха в първоначалната папка: %@";
+"Nothing was changed." = "Нищо не беше променено.";
+"Disk Usage" = "Използвано място";
+"No copy is made in Backups, so this can't be undone. Backups made earlier stay." = "Не се прави копие в „Резервни копия“, затова това не може да бъде отменено. По-ранните резервни копия остават.";
+"Not loaded yet. Pull down to load." = "Още не е заредено. Дръпнете надолу за зареждане.";
+"Load Apps Automatically" = "Автоматично зареждане на приложенията";
+"Load Apps Automatically: when off, Apps and App Data don't read every app when you open them. They show the last list, or stay empty, until you pull down." = "Автоматично зареждане на приложенията: когато е изключено, „Приложения“ и „Данни на приложенията“ не прочитат всички приложения при отваряне. Показват последния списък или остават празни, докато не дръпнете надолу.";
+"Parent Folder" = "Горна папка";
+"Search keys and values" = "Търсене в ключове и стойности";
+"%lu files were deleted, then:\n%@" = "Изтрити са %lu файла, след което:\n%@";
+"Stopped after %lu files were deleted." = "Спряно след изтриването на %lu файла.";
+"Rename Backup…" = "Преименуване на резервно копие…";
+"Rename which backup?" = "Кое резервно копие да бъде преименувано?";
+"Only the name shown in WQ Files changes. Leave it empty to show the original name again." = "Променя се само името, показвано в WQ Files. Оставете го празно, за да се показва отново първоначалното име.";
+"Save to Files…" = "Запазване във Файлове…";
+"Left out: %lu. These items couldn't be read, or are links or special files." = "Пропуснати: %lu. Тези елементи не можаха да бъдат прочетени или са връзки или специални файлове.";
+"This is part of your photo, music or ringtone library. Deleting it here can damage the library. If possible, delete it in the Photos or Music app instead." = "Това е част от библиотеката ви със снимки, музика или мелодии. Изтриването му тук може да повреди библиотеката. Ако е възможно, го изтрийте в приложението Снимки или Музика.";
+"This item's permissions (mode %03o) don't allow this, but you can change them: touch and hold the item, then %@ → %@ → %03o." = "Разрешенията на този елемент (режим %03o) не позволяват това, но можете да ги промените: докоснете и задръжте елемента, после %@ → %@ → %03o.";
+"This item's permissions (mode %03o) don't let WQ Files open it. WQ Files can change them to %03o and open it. The app it belongs to may have set them on purpose." = "Разрешенията на този елемент (режим %03o) не позволяват на WQ Files да го отвори. WQ Files може да ги промени на %03o и да го отвори. Приложението, на което принадлежи, може да ги е задало нарочно.";
+"Change and Open" = "Промяна и отваряне";
+"Delete from Photos" = "Изтриване от Снимки";
+"Deleting only the file leaves its entry in Photos. “Delete from Photos” moves the item to Recently Deleted in the Photos app instead, and iOS removes the file about 30 days later. With iCloud Photos, it's deleted on all your devices." = "Ако изтриете само файла, записът му остава в Снимки. „Изтриване от Снимки“ вместо това премества елемента в „Последно изтрити“ в приложението Снимки, а iOS премахва файла след около 30 дни. Със Снимки в iCloud той се изтрива от всичките ви устройства.";
+"WQ Files couldn't find this in your photo library. It may be hidden, already in Recently Deleted in the Photos app, or part of another photo, such as a Live Photo." = "WQ Files не намери това във фотобиблиотеката ви. Може да е скрито, вече да е в „Последно изтрити“ в приложението Снимки или да е част от друга снимка, например Live Photo.";
+"To delete from Photos, WQ Files needs full access to your photo library. You can allow it in the Settings app, under WQ Files → Photos." = "За да изтрива от Снимки, WQ Files се нуждае от пълен достъп до фотобиблиотеката ви. Можете да го разрешите в приложението Настройки, в WQ Files → Снимки.";
+"hotd0g works on this device." = "hotd0g работи на това устройство.";

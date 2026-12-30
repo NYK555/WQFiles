@@ -36,6 +36,7 @@
 "Copy Identifier" = "அடையாளத்தை நகலெடு";
 "Copy Path" = "பாதையை நகலெடு";
 "New Folder" = "புதிய கோப்புறை";
+"New File" = "புதிய கோப்பு";
 "Import File" = "கோப்பை இறக்குமதி செய்";
 "Select" = "தேர்ந்தெடு";
 "Select All" = "அனைத்தையும் தேர்ந்தெடு";
@@ -136,6 +137,7 @@
 "Open System Group" = "கணினிக் குழுவைத் திற";
 "A folder or file path" = "கோப்புறை அல்லது கோப்புப் பாதை";
 "Cannot create folder" = "கோப்புறையை உருவாக்க முடியாது";
+"Cannot create file" = "கோப்பை உருவாக்க முடியாது";
 "Cannot rename" = "மறுபெயரிட முடியாது";
 "Cannot delete" = "நீக்க முடியாது";
 "Cannot delete backup" = "காப்புப்பிரதியை நீக்க முடியாது";
@@ -349,6 +351,9 @@
 "Select app caches or Crash Logs to see the deletion scope. No backup is kept." = "நீக்கப்படும் அளவைப் பார்க்க செயலிக் கேஷ்கள் அல்லது Crash Logs-ஐத் தேர்ந்தெடுக்கவும். காப்புப்பிரதி வைக்கப்படாது.";
 "Select None" = "எதையும் தேர்ந்தெடுக்க வேண்டாம்";
 "Select Large Caches (50 MB+)" = "பெரிய கேஷ்களைத் தேர்ந்தெடு (50 MB+)";
+"Minimum Size" = "குறைந்தபட்ச அளவு";
+"No Minimum" = "குறைந்தபட்சம் இல்லை";
+"Apps with less than %@ to clean are hidden and not cleaned (%@ → %@)." = "சுத்தம் செய்ய %@-க்கும் குறைவாக உள்ள செயலிகள் மறைக்கப்படும், சுத்தம் செய்யப்படாது (%@ → %@).";
 "Scan incomplete: %@. See Log." = "ஸ்கேன் முழுமையடையவில்லை: %@. பதிவைப் பார்க்கவும்.";
 "limited rows are excluded; the remaining rows can still be cleaned" = "வரையறுக்கப்பட்ட வரிசைகள் விலக்கப்பட்டுள்ளன; மீதமுள்ள வரிசைகளை இன்னும் சுத்தம் செய்யலாம்";
 "Crash Logs" = "செயலிழப்பு பதிவுகள்";
@@ -681,8 +686,7 @@
 "read" = "படி";
 "open" = "திற";
 "This file belongs to %@ (mode %o) and only its owner may %@ it. WQ Files reaches the folder, but runs as mobile (uid %d), so no app can %@ this file." = "இந்தக் கோப்பு %@-க்குச் சொந்தமானது (mode %o); அதன் உரிமையாளர் மட்டுமே இதை %@ முடியும். WQ Files கோப்புறையை அணுகினாலும் mobile (uid %d) ஆக இயங்குவதால் எந்தச் செயலியாலும் இந்தக் கோப்பை %@ முடியாது.";
-"The archive would be larger than 4 GB, which isn't supported yet." = "காப்பகத்தின் அளவு 4 GB-ஐ விட அதிகமாக இருக்கும்; இது இன்னும் ஆதரிக்கப்படவில்லை.";
-"Too many items for one ZIP (more than 65535)." = "ஒரே ZIP-இல் மிக அதிக உருப்படிகள் உள்ளன (65535-ஐ விட அதிகம்).";
+"Too many items for one ZIP (more than 100000)." = "ஒரே ZIP-இல் மிக அதிக உருப்படிகள் உள்ளன (100000-ஐ விட அதிகம்).";
 "Can't read %@ (%s)" = "%@ ஐப் படிக்க முடியவில்லை (%s)";
 "Can't start compression" = "சுருக்கத்தைத் தொடங்க முடியவில்லை";
 "Compression failed" = "சுருக்குதல் தோல்வியடைந்தது";
@@ -940,6 +944,14 @@
 "Modified" = "மாற்றப்பட்டது";
 "Owner" = "உரிமையாளர்";
 "Permissions" = "அனுமதிகள்";
+"Locked" = "பூட்டப்பட்டது";
+"Lock" = "பூட்டு";
+"Unlock" = "பூட்டைத் திற";
+"Yes" = "ஆம்";
+"No" = "இல்லை";
+"A locked file can't be changed, replaced, renamed or deleted until you unlock it. The app or iOS service that uses it may stop working correctly, and iOS may remove the lock." = "பூட்டப்பட்ட கோப்பின் பூட்டைத் திறக்கும் வரை அதை மாற்றவோ, பதிலீடு செய்யவோ, பெயர் மாற்றவோ, நீக்கவோ முடியாது. அதைப் பயன்படுத்தும் செயலி அல்லது iOS சேவை சரியாக இயங்காமல் போகலாம், iOS பூட்டை அகற்றவும் கூடும்.";
+"Apps and iOS can change, replace and delete this file again." = "செயலிகளும் iOS-உம் இந்தக் கோப்பை மீண்டும் மாற்றவும், பதிலீடு செய்யவும், நீக்கவும் முடியும்.";
+"“%@” is locked. Unlock it in Get Info first." = "“%@” பூட்டப்பட்டுள்ளது. முதலில் “தகவலைப் பெறு”-இல் பூட்டைத் திறக்கவும்.";
 "Inode" = "Inode";
 "Points to" = "சுட்டுவது";
 "at least %@ (some items couldn't be read)" = "குறைந்தது %@ (சில உருப்படிகளைப் படிக்க முடியவில்லை)";
@@ -1322,11 +1334,11 @@
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "விலக்கப்பட்ட செயலிகள் இல்லை. ஒரு செயலியை செயலிகள் மற்றும் கேச் துப்புரவாளரிலிருந்து விலக்க, அங்கே அதைத் தொட்டுப் பிடித்து விலக்கு என்பதைத் தேர்வுசெய்யவும்.";
 
 /* hotd0g */
-"Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "செயலிகள் பட்டியலிடப்படவில்லை: இந்த iOS பதிப்பில் hotd0g மட்டுமே அணுகல் வழி, அதனால் அவற்றைப் பட்டியலிட முடியவில்லை (%@). அமைப்புகள் → சிக்கல் தீர்த்தல் → hotd0g உள்ளூர் அமைவு என்பதைப் பயன்படுத்தி, பதிவைப் பார்க்கவும்.";
+"Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → Check hotd0g, and see Log." = "செயலிகள் பட்டியலிடப்படவில்லை: இந்த iOS பதிப்பில் hotd0g மட்டுமே அணுகல் வழி, அதனால் அவற்றைப் பட்டியலிட முடியவில்லை (%@). அமைப்புகள் → சிக்கல் தீர்த்தல் → hotd0g-ஐச் சரிபார் என்பதைப் பயன்படுத்தி, பதிவைப் பார்க்கவும்.";
 "Missing, so worse_query can't run: WQ Files uses hotd0g instead, which doesn't use the App Group." = "காணவில்லை, எனவே worse_query இயங்க முடியாது: WQ Files அதற்குப் பதிலாக hotd0g-ஐப் பயன்படுத்துகிறது, அது App Group-ஐப் பயன்படுத்தாது.";
 "Not needed: on this iOS version WQ Files uses hotd0g, which doesn't use the App Group." = "தேவையில்லை: இந்த iOS பதிப்பில் WQ Files, App Group-ஐப் பயன்படுத்தாத hotd0g-ஐப் பயன்படுத்துகிறது.";
 "The Siri Shortcuts service, which hotd0g goes through, isn't answering: it isn't running or got stuck (for example after many folders were opened). Restart the device, then open WQ Files again. On a jailbroken device, killing siriactionsd (for example with CocoaTop) does the same: it starts again on the next connection." = "hotd0g செல்லும் வழியான Siri Shortcuts சேவை பதிலளிக்கவில்லை: அது இயங்கவில்லை அல்லது சிக்கிக்கொண்டது (எடுத்துக்காட்டாக, பல கோப்புறைகளைத் திறந்த பிறகு). சாதனத்தை மறுதொடக்கம் செய்து, பின் WQ Files-ஐ மீண்டும் திறக்கவும். ஜெயில்பிரேக் செய்யப்பட்ட சாதனத்தில் siriactionsd-ஐ நிறுத்துவதும் (எடுத்துக்காட்டாக CocoaTop மூலம்) இதையே செய்யும்: அடுத்த இணைப்பில் அது மீண்டும் தொடங்கும்.";
-"hotd0g is the only access route on this iOS version and couldn't list them: %@. Open Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "இந்த iOS பதிப்பில் hotd0g மட்டுமே அணுகல் வழி, அதனால் அவற்றைப் பட்டியலிட முடியவில்லை: %@. அமைப்புகள் → சிக்கல் தீர்த்தல் → hotd0g உள்ளூர் அமைவு என்பதைத் திறந்து, பதிவைப் பார்க்கவும்.";
+"hotd0g is the only access route on this iOS version and couldn't list them: %@. Open Settings → Troubleshooting → Check hotd0g, and see Log." = "இந்த iOS பதிப்பில் hotd0g மட்டுமே அணுகல் வழி, அதனால் அவற்றைப் பட்டியலிட முடியவில்லை: %@. அமைப்புகள் → சிக்கல் தீர்த்தல் → hotd0g-ஐச் சரிபார் என்பதைத் திறந்து, பதிவைப் பார்க்கவும்.";
 "None of %lu sampled app folders could be opened. Apple patched worse_query in iOS 27.3 beta 2, so this build (%@) uses hotd0g, which couldn't open them either. Restart the device and try again; if it stays like this, send the Log." = "சோதிக்கப்பட்ட %lu செயலி கோப்புறைகளில் எதையும் திறக்க முடியவில்லை. Apple, iOS 27.3 beta 2-இல் worse_query-ஐ சரிசெய்துவிட்டதால், இந்த பில்ட் (%@) hotd0g-ஐப் பயன்படுத்துகிறது; அதனாலும் அவற்றைத் திறக்க முடியவில்லை. சாதனத்தை மறுதொடக்கம் செய்து மீண்டும் முயலவும்; இப்படியே தொடர்ந்தால், பதிவை அனுப்பவும்.";
 "iOS %@ through hotd0g (experimental)." = "iOS %@, hotd0g வழியாக (சோதனை நிலை).";
 "iOS %@ (%@): Apple patched worse_query in iOS 27.3 beta 2, so WQ Files uses hotd0g here." = "iOS %@ (%@): Apple, iOS 27.3 beta 2-இல் worse_query-ஐ சரிசெய்துவிட்டதால், இங்கு WQ Files hotd0g-ஐப் பயன்படுத்துகிறது.";
@@ -1341,10 +1353,10 @@
 "Prefer hotd0g" = "hotd0g-க்கு முன்னுரிமை";
 "worse_query only" = "worse_query மட்டும்";
 "Automatic" = "தானியங்கு";
-"hotd0g Local Setup" = "hotd0g உள்ளூர் அமைவு";
+"Check hotd0g" = "hotd0g-ஐச் சரிபார்";
 "Ready" = "தயார்";
 "Not checked yet" = "இன்னும் சரிபார்க்கப்படவில்லை";
-"Choose On My iPhone folder" = "“எனது iPhone-இல்” கோப்புறையைத் தேர்ந்தெடு";
+"Not working" = "செயல்படவில்லை";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g உரிய நேரத்தில் பதிலளிக்கவில்லை. Siri Shortcuts சேவை மெதுவாக இருக்கலாம் அல்லது சிக்கியிருக்கலாம்: சாதனத்தை மறுதொடக்கம் செய்து (அல்லது ஜெயில்பிரேக் செய்திருந்தால் siriactionsd-ஐ நிறுத்தி) மீண்டும் முயலவும்; பதிவைப் பார்க்கவும்.";
 "Access Route" = "அணுகல் வழி";
 
@@ -1353,17 +1365,15 @@
 "hotd0g Can't Connect" = "hotd0g இணைக்க முடியவில்லை";
 "%@\n\nSee Log for details." = "%@\n\nவிவரங்களுக்கு Log பார்க்கவும்.";
 "Using worse_query" = "worse_query பயன்படுத்தப்படுகிறது";
-"hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here. For the faster direct listing, set up a folder in hotd0g Local Setup." = "hotd0g கேரியர் இல்லாமல் கோப்புறைகளைப் பட்டியலிட முடியவில்லை, எனவே WQ Files இங்கே ஏற்கனவே வேலை செய்யும் worse_query-ஐப் பயன்படுத்துவதைத் தொடர்கிறது. விரைவான நேரடிப் பட்டியலுக்கு, hotd0g Local Setup-இல் ஒரு கோப்புறையை அமைக்கவும்.";
+"hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here." = "hotd0g கேரியர் இல்லாமல் கோப்புறைகளைப் பட்டியலிட முடியவில்லை, எனவே WQ Files இங்கே ஏற்கனவே வேலை செய்யும் worse_query-ஐப் பயன்படுத்துவதைத் தொடர்கிறது.";
 "Testing hotd0g" = "hotd0g சோதிக்கப்படுகிறது";
 "Connecting to Siri Shortcuts and listing the app folders…" = "Siri Shortcuts-உடன் இணைந்து ஆப் கோப்புறைகளைப் பட்டியலிடுகிறது…";
-"Set Up hotd0g Without iCloud" = "iCloud இல்லாமல் hotd0g அமைக்கவும்";
 "Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "“எனது iPhone-இல்”-இன் கீழ் எந்தக் கோப்புறையையும் தேர்ந்தெடுக்கவும். WQ Files hotd0g-க்கான அதன் FileProvider புக்மார்க்கைச் சேமிக்கிறது; கோப்புறை படிக்கப்படவோ நகலெடுக்கப்படவோ மாற்றப்படவோ இல்லை. சேமிக்கப்பட்ட புக்மார்க் வேலை செய்வதை நிறுத்தினால் மட்டுமே இதை மீண்டும் செய்ய வேண்டும்.";
 "Choose Folder" = "கோப்புறையைத் தேர்ந்தெடு";
-"Local Setup Failed" = "உள்ளூர் அமைப்பு தோல்வியடைந்தது";
 "The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "தேர்ந்தெடுத்த உருப்படி FileProvider புக்மார்க்கை வழங்கவில்லை. “எனது iPhone-இல்” அல்லது வேறு கோப்பு வழங்குநரின் கீழ் ஒரு கோப்புறையைத் தேர்ந்தெடுக்கவும். விவரங்களுக்கு Log பார்க்கவும்.";
 "hotd0g Still Can't Connect" = "hotd0g இன்னும் இணைக்க முடியவில்லை";
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "கேரியர் சேமிக்கப்பட்டது, ஆனால் hotd0g ஒரு கோப்புறையைப் பட்டியலிட முடியவில்லை: %@\n\nவிவரங்களுக்கு Log பார்க்கவும்.";
-"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 15/16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "hotd0g உள்ளூர் அமைவு: iOS 18 மற்றும் iOS 27-இல் hotd0g-க்கு FileProvider புக்மார்க் தேவை; iOS 15/16/17-க்கு எதுவும் தேவையில்லை. iCloud Drive அணைக்கப்பட்டிருந்தால், ஒருமுறை “எனது iPhone-இல்”-இன் கீழ் ஒரு கோப்புறையைத் தேர்ந்தெடுக்கவும்; தேர்ந்தெடுத்த கோப்புறை படிக்கப்படுவதில்லை. worse_query ஏற்கனவே வேலை செய்யும் இடத்தில், இது விருப்பமானது — hotd0g-இன் விரைவான நேரடிப் பட்டியலுக்கு மட்டுமே. iOS 18 மற்றும் இணைப்பு செய்யப்பட்ட iOS 27.3-இல், WQ Files எல்லாக் கோப்புகளையும் ஸ்கேன் செய்வதற்குப் பதிலாக hotd0g வழியாக ஆப் கோப்புறைகளைப் பட்டியலிடுகிறது.";
+"Check hotd0g: tests whether hotd0g can open the app folders. WQ Files sets hotd0g up by itself; only if that fails does it ask for a folder." = "hotd0g-ஐச் சரிபார்: hotd0g செயலிக் கோப்புறைகளைத் திறக்க முடியுமா எனச் சோதிக்கிறது. WQ Files தானாகவே hotd0g-ஐ அமைக்கும்; அது தோல்வியடைந்தால் மட்டுமே கோப்புறையைக் கேட்கும்.";
 "%@. The previous data was put back.%@" = "%@. முந்தைய தரவு மீண்டும் வைக்கப்பட்டது.%@";
 "%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, மேலும் முந்தைய தரவை மீண்டும் வைப்பதும் தோல்வியடைந்தது (%@). அது காப்புநகல் %@-இல் உள்ளது; பதிவைப் பார்க்கவும்.%@";
 "%@ Some selected backups may still exist." = "%@ தேர்ந்தெடுத்த சில காப்புநகல்கள் இன்னும் இருக்கக்கூடும்.";
@@ -1379,8 +1389,8 @@
 "Flow" = "பாய்வு";
 "Minimal" = "குறைந்தபட்ச";
 "WQ Files requires iOS 15 or later." = "WQ Files-க்கு iOS 15 அல்லது அதற்குப் பிந்தையது தேவை.";
-"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "FileProvider கேரியர் இல்லை; hotd0g Local Setup-இல் “எனது iPhone-இல்”-இன் கீழ் ஒரு கோப்புறையைத் தேர்ந்தெடுக்கவும்";
-"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "FileProvider கேரியர் இல்லை, மேலும் இந்த iOS பதிப்பில் சாதாரண புக்மார்க் வழி நிராகரிக்கப்படுகிறது; hotd0g Local Setup-இல் “எனது iPhone-இல்”-இன் கீழ் ஒரு கோப்புறையைத் தேர்ந்தெடுக்கவும்";
+"no FileProvider carrier" = "FileProvider கேரியர் இல்லை";
+"no FileProvider carrier, and the plain bookmark route is refused on this iOS version" = "FileProvider கேரியர் இல்லை, மேலும் இந்த iOS பதிப்பில் சாதாரண புக்மார்க் வழி நிராகரிக்கப்படுகிறது";
 "failed" = "தோல்வி";
 
 /* media errors */
@@ -1425,7 +1435,6 @@
 "%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu இணைப்புகள் அல்லது சிறப்புக் கோப்புகள் ZIP-இல் இல்லை; ZIP அவற்றை வைத்திருக்க முடியாது.";
 "%@ (%lu items left out)" = "%@ (%lu உருப்படிகள் விடுபட்டன)";
 "The property list was too large to pass to the script whole; it saw part of it." = "பண்புப் பட்டியல் ஸ்கிரிப்டுக்கு முழுமையாகக் கொடுக்க மிகப் பெரியதாக இருந்தது; அது ஒரு பகுதியை மட்டுமே பார்த்தது.";
-"No folder needed" = "கோப்புறை தேவையில்லை";
 
 /* Folder pickers refused by a forced-copy import fix (#122) */
 "Can't Choose a Folder" = "கோப்புறையைத் தேர்வுசெய்ய முடியவில்லை";
@@ -1458,3 +1467,38 @@
 "Upload failed: the connection was lost. Keep WQ Files open and on screen until the upload finishes." = "பதிவேற்றம் தோல்வியடைந்தது: இணைப்பு துண்டிக்கப்பட்டது. பதிவேற்றம் முடியும் வரை WQ Files-ஐத் திறந்து திரையில் வைத்திருங்கள்.";
 "Sharing stopped because WQ Files went to the background. An upload that was still running did not finish." = "WQ Files பின்னணிக்குச் சென்றதால் பகிர்வு நிறுத்தப்பட்டது. நடந்துகொண்டிருந்த ஒரு பதிவேற்றம் முடியவில்லை.";
 "Compact List" = "சுருக்கமான பட்டியல்";
+"Folder already exists" = "கோப்புறை ஏற்கனவே உள்ளது";
+"%@ already exists here. Merging replaces files with the same name (each is backed up first) and keeps all other files. Close the app that uses them first." = "%@ ஏற்கனவே இங்கே உள்ளது. ஒன்றிணைப்பது அதே பெயருள்ள கோப்புகளை மாற்றும் (முதலில் ஒவ்வொன்றுக்கும் காப்புப்பிரதி எடுக்கப்படும்), மற்ற எல்லாக் கோப்புகளையும் வைத்திருக்கும். அவற்றைப் பயன்படுத்தும் செயலியை முதலில் மூடவும்.";
+"Merge and Replace" = "ஒன்றிணைத்து மாற்று";
+"Files replaced: %lu. The previous versions are in Backups." = "மாற்றப்பட்ட கோப்புகள்: %lu. முந்தைய பதிப்புகள் Backups-இல் உள்ளன.";
+"Not imported: %@ is not the same kind of item here as in the import (file, folder or link)." = "இறக்குமதி செய்யப்படவில்லை: %@ இங்கும் இறக்குமதியிலும் ஒரே வகை உருப்படி அல்ல (கோப்பு, கோப்புறை அல்லது இணைப்பு).";
+"The import stopped, and everything was put back as it was." = "இறக்குமதி நின்றது, அனைத்தும் முன்பிருந்தபடி மீட்டமைக்கப்பட்டன.";
+"The import stopped, and some items could not be put back. The previous versions are in Backups." = "இறக்குமதி நின்றது, சில உருப்படிகளை மீட்டமைக்க முடியவில்லை. முந்தைய பதிப்புகள் Backups-இல் உள்ளன.";
+"Not moved: %@ is not the same kind of item in both folders (file, folder or link)." = "நகர்த்தப்படவில்லை: %@ இரு கோப்புறைகளிலும் ஒரே வகை உருப்படி அல்ல (கோப்பு, கோப்புறை அல்லது இணைப்பு).";
+"The move stopped, and everything was put back as it was." = "நகர்த்தல் நின்றது, அனைத்தும் முன்பிருந்தபடி மீட்டமைக்கப்பட்டன.";
+"The move stopped, and some items could not be put back. The previous versions are in Backups." = "நகர்த்தல் நின்றது, சில உருப்படிகளை மீட்டமைக்க முடியவில்லை. முந்தைய பதிப்புகள் Backups-இல் உள்ளன.";
+"Some items stayed in the original folder: %@" = "சில உருப்படிகள் அசல் கோப்புறையிலேயே உள்ளன: %@";
+"Nothing was changed." = "எதுவும் மாற்றப்படவில்லை.";
+"Disk Usage" = "சேமிப்பகப் பயன்பாடு";
+"No copy is made in Backups, so this can't be undone. Backups made earlier stay." = "காப்புப்பிரதிகளில் நகல் எதுவும் உருவாக்கப்படாது, எனவே இதைச் செயல்தவிர்க்க முடியாது. முந்தைய காப்புப்பிரதிகள் இருக்கும்.";
+"Not loaded yet. Pull down to load." = "இன்னும் ஏற்றப்படவில்லை. ஏற்ற கீழே இழுக்கவும்.";
+"Load Apps Automatically" = "செயலிகளைத் தானாக ஏற்று";
+"Load Apps Automatically: when off, Apps and App Data don't read every app when you open them. They show the last list, or stay empty, until you pull down." = "செயலிகளைத் தானாக ஏற்று: முடக்கப்பட்டிருந்தால், “செயலிகள்” மற்றும் “செயலி தரவு” திறக்கும்போது எல்லா செயலிகளையும் படிக்காது. நீங்கள் கீழே இழுக்கும் வரை கடைசிப் பட்டியலைக் காட்டும் அல்லது காலியாக இருக்கும்.";
+"Parent Folder" = "மேல் கோப்புறை";
+"Search keys and values" = "விசைகள் மற்றும் மதிப்புகளைத் தேடு";
+"%lu files were deleted, then:\n%@" = "%lu கோப்புகள் நீக்கப்பட்டன, பின்னர்:\n%@";
+"Stopped after %lu files were deleted." = "%lu கோப்புகள் நீக்கப்பட்ட பிறகு நிறுத்தப்பட்டது.";
+"Rename Backup…" = "காப்புப்பிரதியை மறுபெயரிடு…";
+"Rename which backup?" = "எந்தக் காப்புப்பிரதியை மறுபெயரிட வேண்டும்?";
+"Only the name shown in WQ Files changes. Leave it empty to show the original name again." = "WQ Files-இல் காட்டப்படும் பெயர் மட்டுமே மாறும். அசல் பெயரை மீண்டும் காட்ட இதை காலியாக விடவும்.";
+"Save to Files…" = "கோப்புகளில் சேமி…";
+"Left out: %lu. These items couldn't be read, or are links or special files." = "விடப்பட்டவை: %lu. இந்த உருப்படிகளைப் படிக்க முடியவில்லை, அல்லது அவை இணைப்புகள் அல்லது சிறப்புக் கோப்புகள்.";
+"This is part of your photo, music or ringtone library. Deleting it here can damage the library. If possible, delete it in the Photos or Music app instead." = "இது உங்கள் புகைப்படம், இசை அல்லது ரிங்டோன் நூலகத்தின் ஒரு பகுதி. இங்கே நீக்கினால் நூலகம் சேதமடையலாம். முடிந்தால், Photos அல்லது Music செயலியில் நீக்கவும்.";
+"This item's permissions (mode %03o) don't allow this, but you can change them: touch and hold the item, then %@ → %@ → %03o." = "இந்த உருப்படியின் அனுமதிகள் (முறை %03o) இதை அனுமதிக்கவில்லை, ஆனால் அவற்றை மாற்றலாம்: உருப்படியைத் தொட்டுப் பிடித்து, பிறகு %@ → %@ → %03o.";
+"This item's permissions (mode %03o) don't let WQ Files open it. WQ Files can change them to %03o and open it. The app it belongs to may have set them on purpose." = "இந்த உருப்படியின் அனுமதிகள் (முறை %03o) இதைத் திறக்க WQ Files-ஐ அனுமதிக்கவில்லை. WQ Files அவற்றை %03o என மாற்றி இதைத் திறக்க முடியும். இது சேர்ந்த ஆப் அவற்றை வேண்டுமென்றே அமைத்திருக்கலாம்.";
+"Change and Open" = "மாற்றித் திற";
+"Delete from Photos" = "Photos-இலிருந்து நீக்கு";
+"Deleting only the file leaves its entry in Photos. “Delete from Photos” moves the item to Recently Deleted in the Photos app instead, and iOS removes the file about 30 days later. With iCloud Photos, it's deleted on all your devices." = "கோப்பை மட்டும் நீக்கினால் அதன் பதிவு Photos-இல் இருக்கும். “Photos-இலிருந்து நீக்கு” அதற்குப் பதிலாக உருப்படியை Photos செயலியின் Recently Deleted-க்கு நகர்த்தும்; சுமார் 30 நாட்களுக்குப் பிறகு iOS கோப்பை அகற்றும். iCloud Photos இருந்தால், உங்கள் எல்லாச் சாதனங்களிலும் நீக்கப்படும்.";
+"WQ Files couldn't find this in your photo library. It may be hidden, already in Recently Deleted in the Photos app, or part of another photo, such as a Live Photo." = "WQ Files-ஆல் இதை உங்கள் புகைப்பட நூலகத்தில் கண்டறிய முடியவில்லை. இது மறைக்கப்பட்டிருக்கலாம், ஏற்கனவே Photos செயலியின் Recently Deleted-இல் இருக்கலாம், அல்லது Live Photo போன்ற வேறொரு புகைப்படத்தின் பகுதியாக இருக்கலாம்.";
+"To delete from Photos, WQ Files needs full access to your photo library. You can allow it in the Settings app, under WQ Files → Photos." = "Photos-இலிருந்து நீக்க, WQ Files-க்கு உங்கள் புகைப்பட நூலகத்திற்கான முழு அணுகல் தேவை. Settings செயலியில் WQ Files → Photos என்பதில் அனுமதிக்கலாம்.";
+"hotd0g works on this device." = "hotd0g இந்தச் சாதனத்தில் செயல்படுகிறது.";

@@ -42,6 +42,17 @@ NS_ASSUME_NONNULL_BEGIN
 // worse_query handle. Paths must be in /private/var/... form.
 int64_t wq_hotdog_token(NSString *path);
 
+// Test hotd0g itself on the app folders, now: failures remembered from before
+// don't count, and neither does a folder that worse_query already opened.
+// Off the main thread.
+typedef NS_ENUM(NSInteger, WQHotdogCheckResult) {
+    WQHotdogCheckNone = 0,       // not checked yet
+    WQHotdogCheckWorks,
+    WQHotdogCheckNoConnection,   // the service didn't answer or refuses the app
+    WQHotdogCheckNoAccess,       // it answers but opened no folder: a carrier may help
+};
+WQHotdogCheckResult wq_hotdog_check(NSUInteger *count);
+
 // The roots hotd0g can reach: /private/var/mobile, .../Containers,
 // .../Media and .../Library. NO for anything else, so callers can skip the
 // attempt. Library is in this list but is refused on iOS 15 to 18 (only

@@ -36,6 +36,7 @@
 "Copy Identifier" = "Kopiuj identyfikator";
 "Copy Path" = "Kopiuj ścieżkę";
 "New Folder" = "Nowy folder";
+"New File" = "Nowy plik";
 "Import File" = "Importuj plik";
 "Select" = "Wybierz";
 "Select All" = "Zaznacz wszystko";
@@ -136,6 +137,7 @@
 "Open System Group" = "Otwórz grupę systemową";
 "A folder or file path" = "Ścieżka folderu lub pliku";
 "Cannot create folder" = "Nie można utworzyć folderu";
+"Cannot create file" = "Nie można utworzyć pliku";
 "Cannot rename" = "Nie można zmienić nazwy";
 "Cannot delete" = "Nie można usunąć";
 "Cannot delete backup" = "Nie można usunąć kopii zapasowej";
@@ -349,6 +351,9 @@
 "Select app caches or Crash Logs to see the deletion scope. No backup is kept." = "Wybierz pamięci podręczne aplikacji lub logi awarii, aby zobaczyć zakres usuwania. Kopia zapasowa nie jest tworzona.";
 "Select None" = "Odznacz wszystko";
 "Select Large Caches (50 MB+)" = "Wybierz duże pamięci podręczne (50 MB+)";
+"Minimum Size" = "Minimalny rozmiar";
+"No Minimum" = "Bez minimum";
+"Apps with less than %@ to clean are hidden and not cleaned (%@ → %@)." = "Aplikacje, w których do wyczyszczenia jest mniej niż %@, są ukryte i nie są czyszczone (%@ → %@).";
 "Scan incomplete: %@. See Log." = "Skanowanie niekompletne: %@. Zobacz Dziennik.";
 "limited rows are excluded; the remaining rows can still be cleaned" = "wiersze z ograniczeniami są pominięte; pozostałe wiersze nadal można wyczyścić";
 "Crash Logs" = "Logi awarii";
@@ -681,8 +686,7 @@
 "read" = "odczytać";
 "open" = "otworzyć";
 "This file belongs to %@ (mode %o) and only its owner may %@ it. WQ Files reaches the folder, but runs as mobile (uid %d), so no app can %@ this file." = "Ten plik należy do %@ (tryb %o) i tylko jego właściciel może go %@. WQ Files ma dostęp do folderu, ale działa jako mobile (uid %d), więc żadna aplikacja nie może tego pliku %@.";
-"The archive would be larger than 4 GB, which isn't supported yet." = "Archiwum byłoby większe niż 4 GB, co nie jest jeszcze obsługiwane.";
-"Too many items for one ZIP (more than 65535)." = "Za dużo elementów dla jednego pliku ZIP (więcej niż 65535).";
+"Too many items for one ZIP (more than 100000)." = "Za dużo elementów dla jednego pliku ZIP (więcej niż 100000).";
 "Can't read %@ (%s)" = "Nie można odczytać: %@ (%s)";
 "Can't start compression" = "Nie można rozpocząć kompresji";
 "Compression failed" = "Kompresja nie powiodła się";
@@ -940,6 +944,14 @@
 "Modified" = "Zmodyfikowano";
 "Owner" = "Właściciel";
 "Permissions" = "Uprawnienia";
+"Locked" = "Zablokowany";
+"Lock" = "Zablokuj";
+"Unlock" = "Odblokuj";
+"Yes" = "Tak";
+"No" = "Nie";
+"A locked file can't be changed, replaced, renamed or deleted until you unlock it. The app or iOS service that uses it may stop working correctly, and iOS may remove the lock." = "Zablokowanego pliku nie można zmienić, zastąpić, przemianować ani usunąć, dopóki go nie odblokujesz. Aplikacja lub usługa iOS, która go używa, może przestać działać prawidłowo, a iOS może usunąć blokadę.";
+"Apps and iOS can change, replace and delete this file again." = "Aplikacje i iOS mogą znowu zmieniać, zastępować i usuwać ten plik.";
+"“%@” is locked. Unlock it in Get Info first." = "„%@” jest zablokowany. Najpierw odblokuj go w „Pokaż informacje”.";
 "Inode" = "Inode";
 "Points to" = "Wskazuje na";
 "at least %@ (some items couldn't be read)" = "co najmniej %@ (niektórych elementów nie udało się odczytać)";
@@ -1322,11 +1334,11 @@
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Brak wykluczonych aplikacji. Aby pominąć aplikację w Aplikacjach i Czyszczeniu pamięci podręcznej, przytrzymaj ją tam i wybierz Wyklucz.";
 
 /* hotd0g */
-"Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "Aplikacje nie są wyświetlane: w tej wersji iOS hotd0g jest jedyną drogą dostępu i nie udało mu się ich wyświetlić (%@). Użyj Ustawienia → Rozwiązywanie problemów → Konfiguracja lokalna hotd0g i zobacz Log.";
+"Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → Check hotd0g, and see Log." = "Aplikacje nie są wyświetlane: w tej wersji iOS hotd0g jest jedyną drogą dostępu i nie udało mu się ich wyświetlić (%@). Użyj Ustawienia → Rozwiązywanie problemów → Sprawdź hotd0g i zobacz Log.";
 "Missing, so worse_query can't run: WQ Files uses hotd0g instead, which doesn't use the App Group." = "Brak, więc worse_query nie może działać: WQ Files używa zamiast niego hotd0g, który nie korzysta z App Group.";
 "Not needed: on this iOS version WQ Files uses hotd0g, which doesn't use the App Group." = "Niepotrzebne: w tej wersji iOS WQ Files używa hotd0g, który nie korzysta z App Group.";
 "The Siri Shortcuts service, which hotd0g goes through, isn't answering: it isn't running or got stuck (for example after many folders were opened). Restart the device, then open WQ Files again. On a jailbroken device, killing siriactionsd (for example with CocoaTop) does the same: it starts again on the next connection." = "Usługa Skróty Siri, przez którą działa hotd0g, nie odpowiada: nie jest uruchomiona lub się zawiesiła (na przykład po otwarciu wielu folderów). Uruchom ponownie urządzenie, a następnie ponownie otwórz WQ Files. Na urządzeniu z jailbreakiem to samo daje zakończenie siriactionsd (na przykład w CocoaTop): uruchomi się ponownie przy następnym połączeniu.";
-"hotd0g is the only access route on this iOS version and couldn't list them: %@. Open Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "hotd0g jest jedyną drogą dostępu w tej wersji iOS i nie udało mu się ich wyświetlić: %@. Otwórz Ustawienia → Rozwiązywanie problemów → Konfiguracja lokalna hotd0g i zobacz Log.";
+"hotd0g is the only access route on this iOS version and couldn't list them: %@. Open Settings → Troubleshooting → Check hotd0g, and see Log." = "hotd0g jest jedyną drogą dostępu w tej wersji iOS i nie udało mu się ich wyświetlić: %@. Otwórz Ustawienia → Rozwiązywanie problemów → Sprawdź hotd0g i zobacz Log.";
 "None of %lu sampled app folders could be opened. Apple patched worse_query in iOS 27.3 beta 2, so this build (%@) uses hotd0g, which couldn't open them either. Restart the device and try again; if it stays like this, send the Log." = "Nie udało się otworzyć żadnego z %lu sprawdzonych folderów aplikacji. Apple załatało worse_query w iOS 27.3 beta 2, więc ta kompilacja (%@) używa hotd0g, który również nie mógł ich otworzyć. Uruchom ponownie urządzenie i spróbuj ponownie; jeśli problem nie ustąpi, wyślij Log.";
 "iOS %@ through hotd0g (experimental)." = "iOS %@ przez hotd0g (eksperymentalnie).";
 "iOS %@ (%@): Apple patched worse_query in iOS 27.3 beta 2, so WQ Files uses hotd0g here." = "iOS %@ (%@): Apple załatało worse_query w iOS 27.3 beta 2, więc WQ Files używa tutaj hotd0g.";
@@ -1341,10 +1353,10 @@
 "Prefer hotd0g" = "Preferuj hotd0g";
 "worse_query only" = "Tylko worse_query";
 "Automatic" = "Automatycznie";
-"hotd0g Local Setup" = "Konfiguracja lokalna hotd0g";
+"Check hotd0g" = "Sprawdź hotd0g";
 "Ready" = "Gotowe";
 "Not checked yet" = "Jeszcze nie sprawdzono";
-"Choose On My iPhone folder" = "Wybierz folder w „Na moim iPhonie”";
+"Not working" = "Nie działa";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g nie odpowiedział na czas. Usługa Skróty Siri może działać wolno lub się zawiesić: uruchom ponownie urządzenie (lub, z jailbreakiem, zakończ siriactionsd) i spróbuj ponownie; zobacz Log.";
 "Access Route" = "Droga dostępu";
 
@@ -1353,17 +1365,15 @@
 "hotd0g Can't Connect" = "hotd0g nie może się połączyć";
 "%@\n\nSee Log for details." = "%@\n\nSzczegóły w Log.";
 "Using worse_query" = "Używanie worse_query";
-"hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here. For the faster direct listing, set up a folder in hotd0g Local Setup." = "hotd0g nie mógł wyświetlić listy folderów bez nośnika, więc WQ Files nadal używa worse_query, który już tu działa. Aby uzyskać szybsze bezpośrednie wyświetlanie listy, skonfiguruj folder w hotd0g Local Setup.";
+"hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here." = "hotd0g nie mógł wyświetlić listy folderów bez nośnika, więc WQ Files nadal używa worse_query, który już tu działa.";
 "Testing hotd0g" = "Testowanie hotd0g";
 "Connecting to Siri Shortcuts and listing the app folders…" = "Łączenie z Siri Shortcuts i wyświetlanie listy folderów aplikacji…";
-"Set Up hotd0g Without iCloud" = "Skonfiguruj hotd0g bez iCloud";
 "Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Wybierz dowolny folder w „Na moim iPhonie”. WQ Files zapisuje zakładkę FileProvider dla hotd0g; sam folder nie jest odczytywany, kopiowany ani zmieniany. Musisz to zrobić ponownie tylko wtedy, gdy zapisana zakładka przestanie działać.";
 "Choose Folder" = "Wybierz folder";
-"Local Setup Failed" = "Konfiguracja lokalna nie powiodła się";
 "The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "Wybrany element nie dostarczył zakładki FileProvider. Wybierz folder w „Na moim iPhonie” lub u innego dostawcy plików. Szczegóły w Log.";
 "hotd0g Still Can't Connect" = "hotd0g nadal nie może się połączyć";
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "Nośnik został zapisany, ale hotd0g nie mógł wyświetlić listy folderu: %@\n\nSzczegóły w Log.";
-"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 15/16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "Konfiguracja lokalna hotd0g: w iOS 18 i iOS 27 hotd0g wymaga zakładki FileProvider; iOS 15/16/17 nie wymagają żadnej. Gdy iCloud Drive jest wyłączony, wybierz raz folder w „Na moim iPhonie”; wybrany folder nie jest odczytywany. Tam, gdzie worse_query już działa, jest to opcjonalne — tylko dla szybszego bezpośredniego wyświetlania listy przez hotd0g. W iOS 18 i w poprawionym iOS 27.3 WQ Files wyświetla listę folderów aplikacji przez hotd0g zamiast skanować wszystkie pliki.";
+"Check hotd0g: tests whether hotd0g can open the app folders. WQ Files sets hotd0g up by itself; only if that fails does it ask for a folder." = "Sprawdź hotd0g: sprawdza, czy hotd0g może otworzyć foldery aplikacji. WQ Files sam konfiguruje hotd0g i prosi o folder tylko wtedy, gdy to się nie uda.";
 "%@. The previous data was put back.%@" = "%@. Poprzednie dane zostały przywrócone.%@";
 "%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, a przywrócenie poprzednich danych również się nie powiodło (%@). Znajdują się one w kopii zapasowej %@; zobacz Log.%@";
 "%@ Some selected backups may still exist." = "%@ Niektóre wybrane kopie zapasowe mogą nadal istnieć.";
@@ -1379,8 +1389,8 @@
 "Flow" = "Przepływ";
 "Minimal" = "Minimalny";
 "WQ Files requires iOS 15 or later." = "WQ Files wymaga iOS 15 lub nowszego.";
-"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "brak nośnika FileProvider; wybierz folder w „Na moim iPhonie” w hotd0g Local Setup";
-"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "brak nośnika FileProvider, a zwykła metoda zakładek jest odrzucana w tej wersji iOS; wybierz folder w „Na moim iPhonie” w hotd0g Local Setup";
+"no FileProvider carrier" = "brak nośnika FileProvider";
+"no FileProvider carrier, and the plain bookmark route is refused on this iOS version" = "brak nośnika FileProvider, a zwykła metoda zakładek jest odrzucana w tej wersji iOS";
 "failed" = "nie powiodło się";
 
 /* media errors */
@@ -1425,7 +1435,6 @@
 "%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu dowiązań lub plików specjalnych nie trafiło do ZIP; ZIP nie może ich przechować.";
 "%@ (%lu items left out)" = "%@ (pominięto elementy: %lu)";
 "The property list was too large to pass to the script whole; it saw part of it." = "Lista właściwości była zbyt duża, by przekazać ją skryptowi w całości; skrypt widział tylko jej część.";
-"No folder needed" = "Folder nie jest potrzebny";
 
 /* Folder pickers refused by a forced-copy import fix (#122) */
 "Can't Choose a Folder" = "Nie można wybrać folderu";
@@ -1458,3 +1467,38 @@
 "Upload failed: the connection was lost. Keep WQ Files open and on screen until the upload finishes." = "Przesyłanie nie powiodło się: połączenie zostało przerwane. Zostaw WQ Files otwarte na ekranie, aż przesyłanie się zakończy.";
 "Sharing stopped because WQ Files went to the background. An upload that was still running did not finish." = "Udostępnianie zatrzymane, bo WQ Files przeszło w tło. Przesyłanie, które jeszcze trwało, nie zostało ukończone.";
 "Compact List" = "Lista kompaktowa";
+"Folder already exists" = "Folder już istnieje";
+"%@ already exists here. Merging replaces files with the same name (each is backed up first) and keeps all other files. Close the app that uses them first." = "%@ już tu istnieje. Scalanie zastępuje pliki o tej samej nazwie (najpierw tworzona jest kopia zapasowa każdego z nich) i zachowuje wszystkie pozostałe. Najpierw zamknij aplikację, która ich używa.";
+"Merge and Replace" = "Scal i zastąp";
+"Files replaced: %lu. The previous versions are in Backups." = "Zastąpione pliki: %lu. Poprzednie wersje są w Kopiach zapasowych.";
+"Not imported: %@ is not the same kind of item here as in the import (file, folder or link)." = "Nie zaimportowano: %@ nie jest tu tym samym rodzajem elementu co w imporcie (plik, folder lub łącze).";
+"The import stopped, and everything was put back as it was." = "Import został przerwany, a wszystko przywrócono do poprzedniego stanu.";
+"The import stopped, and some items could not be put back. The previous versions are in Backups." = "Import został przerwany, a niektórych elementów nie udało się przywrócić. Poprzednie wersje są w Kopiach zapasowych.";
+"Not moved: %@ is not the same kind of item in both folders (file, folder or link)." = "Nie przeniesiono: %@ nie jest tym samym rodzajem elementu w obu folderach (plik, folder lub łącze).";
+"The move stopped, and everything was put back as it was." = "Przenoszenie zostało przerwane, a wszystko przywrócono do poprzedniego stanu.";
+"The move stopped, and some items could not be put back. The previous versions are in Backups." = "Przenoszenie zostało przerwane, a niektórych elementów nie udało się przywrócić. Poprzednie wersje są w Kopiach zapasowych.";
+"Some items stayed in the original folder: %@" = "Niektóre elementy pozostały w pierwotnym folderze: %@";
+"Nothing was changed." = "Nic nie zmieniono.";
+"Disk Usage" = "Użycie miejsca";
+"No copy is made in Backups, so this can't be undone. Backups made earlier stay." = "W Kopiach zapasowych nie powstaje żadna kopia, więc nie można tego cofnąć. Wcześniejsze kopie zapasowe pozostają.";
+"Not loaded yet. Pull down to load." = "Jeszcze nie wczytano. Pociągnij w dół, aby wczytać.";
+"Load Apps Automatically" = "Wczytuj aplikacje automatycznie";
+"Load Apps Automatically: when off, Apps and App Data don't read every app when you open them. They show the last list, or stay empty, until you pull down." = "Wczytuj aplikacje automatycznie: gdy wyłączone, „Aplikacje” i „Dane aplikacji” nie odczytują wszystkich aplikacji po otwarciu. Pokazują ostatnią listę lub pozostają puste, dopóki nie pociągniesz w dół.";
+"Parent Folder" = "Folder nadrzędny";
+"Search keys and values" = "Szukaj kluczy i wartości";
+"%lu files were deleted, then:\n%@" = "Usunięto plików: %lu, następnie:\n%@";
+"Stopped after %lu files were deleted." = "Zatrzymano po usunięciu plików: %lu.";
+"Rename Backup…" = "Zmień nazwę kopii zapasowej…";
+"Rename which backup?" = "Której kopii zapasowej zmienić nazwę?";
+"Only the name shown in WQ Files changes. Leave it empty to show the original name again." = "Zmienia się tylko nazwa wyświetlana w WQ Files. Pozostaw puste, aby znów wyświetlać pierwotną nazwę.";
+"Save to Files…" = "Zachowaj w Plikach…";
+"Left out: %lu. These items couldn't be read, or are links or special files." = "Pominięto: %lu. Tych elementów nie udało się odczytać albo są to dowiązania lub pliki specjalne.";
+"This is part of your photo, music or ringtone library. Deleting it here can damage the library. If possible, delete it in the Photos or Music app instead." = "To część biblioteki zdjęć, muzyki lub dzwonków. Usunięcie tutaj może uszkodzić bibliotekę. Jeśli to możliwe, usuń to w aplikacji Zdjęcia lub Muzyka.";
+"This item's permissions (mode %03o) don't allow this, but you can change them: touch and hold the item, then %@ → %@ → %03o." = "Uprawnienia tego elementu (tryb %03o) na to nie pozwalają, ale możesz je zmienić: przytrzymaj element, a potem %@ → %@ → %03o.";
+"This item's permissions (mode %03o) don't let WQ Files open it. WQ Files can change them to %03o and open it. The app it belongs to may have set them on purpose." = "Uprawnienia tego elementu (tryb %03o) nie pozwalają WQ Files go otworzyć. WQ Files może je zmienić na %03o i otworzyć element. Aplikacja, do której należy, mogła ustawić je celowo.";
+"Change and Open" = "Zmień i otwórz";
+"Delete from Photos" = "Usuń ze Zdjęć";
+"Deleting only the file leaves its entry in Photos. “Delete from Photos” moves the item to Recently Deleted in the Photos app instead, and iOS removes the file about 30 days later. With iCloud Photos, it's deleted on all your devices." = "Usunięcie samego pliku pozostawia jego wpis w Zdjęciach. „Usuń ze Zdjęć” przenosi zamiast tego rzecz do albumu Ostatnio usunięte w aplikacji Zdjęcia, a iOS usuwa plik po około 30 dniach. Przy włączonych Zdjęciach iCloud zostanie usunięta ze wszystkich Twoich urządzeń.";
+"WQ Files couldn't find this in your photo library. It may be hidden, already in Recently Deleted in the Photos app, or part of another photo, such as a Live Photo." = "WQ Files nie znalazł tego w Twojej bibliotece zdjęć. Może to być ukryte, znajdować się już w albumie Ostatnio usunięte w aplikacji Zdjęcia albo być częścią innego zdjęcia, np. Live Photo.";
+"To delete from Photos, WQ Files needs full access to your photo library. You can allow it in the Settings app, under WQ Files → Photos." = "Aby usuwać ze Zdjęć, WQ Files potrzebuje pełnego dostępu do Twojej biblioteki zdjęć. Możesz go przyznać w aplikacji Ustawienia, w WQ Files → Zdjęcia.";
+"hotd0g works on this device." = "hotd0g działa na tym urządzeniu.";

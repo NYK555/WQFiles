@@ -36,6 +36,7 @@
 "Copy Identifier" = "复制标识符";
 "Copy Path" = "复制路径";
 "New Folder" = "新建文件夹";
+"New File" = "新建文件";
 "Import File" = "导入文件";
 "Select" = "选择";
 "Select All" = "全选";
@@ -136,6 +137,7 @@
 "Open System Group" = "打开系统组";
 "A folder or file path" = "文件夹或文件路径";
 "Cannot create folder" = "无法创建文件夹";
+"Cannot create file" = "无法创建文件";
 "Cannot rename" = "无法重命名";
 "Cannot delete" = "无法删除";
 "Cannot delete backup" = "无法删除备份";
@@ -349,6 +351,9 @@
 "Select app caches or Crash Logs to see the deletion scope. No backup is kept." = "选择 App 缓存或崩溃日志以查看删除范围。不会保留备份。";
 "Select None" = "全不选";
 "Select Large Caches (50 MB+)" = "选择大型缓存（50 MB 以上）";
+"Minimum Size" = "最小大小";
+"No Minimum" = "不限";
+"Apps with less than %@ to clean are hidden and not cleaned (%@ → %@)." = "可清理内容少于 %@ 的 App 会被隐藏，且不会被清理（%@ → %@）。";
 "Scan incomplete: %@. See Log." = "扫描不完整：%@。请查看日志。";
 "limited rows are excluded; the remaining rows can still be cleaned" = "受限行已排除；其余行仍可清理";
 "Crash Logs" = "崩溃日志";
@@ -681,8 +686,7 @@
 "read" = "读取";
 "open" = "打开";
 "This file belongs to %@ (mode %o) and only its owner may %@ it. WQ Files reaches the folder, but runs as mobile (uid %d), so no app can %@ this file." = "此文件属于 %@（模式 %o），只有所有者才能对其执行“%@”操作。WQ Files 以 mobile 用户（uid %d）运行，因此任何应用都不能%@此文件。";
-"The archive would be larger than 4 GB, which isn't supported yet." = "压缩包将大于 4 GB，暂不支持。";
-"Too many items for one ZIP (more than 65535)." = "单个 ZIP 的项目过多（超过 65535 个）。";
+"Too many items for one ZIP (more than 100000)." = "单个 ZIP 的项目过多（超过 100000 个）。";
 "Can't read %@ (%s)" = "无法读取 %@（%s）";
 "Can't start compression" = "无法开始压缩";
 "Compression failed" = "压缩失败";
@@ -940,6 +944,14 @@
 "Modified" = "修改时间";
 "Owner" = "所有者";
 "Permissions" = "权限";
+"Locked" = "已锁定";
+"Lock" = "锁定";
+"Unlock" = "解锁";
+"Yes" = "是";
+"No" = "否";
+"A locked file can't be changed, replaced, renamed or deleted until you unlock it. The app or iOS service that uses it may stop working correctly, and iOS may remove the lock." = "锁定的文件在解锁之前无法更改、替换、重命名或删除。使用该文件的应用或 iOS 服务可能无法正常工作，iOS 也可能会移除锁定。";
+"Apps and iOS can change, replace and delete this file again." = "应用和 iOS 可以再次更改、替换和删除此文件。";
+"“%@” is locked. Unlock it in Get Info first." = "“%@”已锁定。请先在“显示简介”中解锁。";
 "Inode" = "Inode";
 "Points to" = "指向";
 "at least %@ (some items couldn't be read)" = "至少 %@（部分项目无法读取）";
@@ -1322,11 +1334,11 @@
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "没有已排除的 App。要在 App 和缓存清理中排除某个 App，请在那里长按它并选择“排除”。";
 
 /* hotd0g */
-"Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "未列出应用：在此 iOS 版本上，hotd0g 是唯一的访问途径，但它无法列出应用（%@）。请使用“设置 → 故障排除 → hotd0g 本地设置”，并查看日志。";
+"Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → Check hotd0g, and see Log." = "未列出应用：在此 iOS 版本上，hotd0g 是唯一的访问途径，但它无法列出应用（%@）。请使用“设置 → 故障排除 → 检查 hotd0g”，并查看日志。";
 "Missing, so worse_query can't run: WQ Files uses hotd0g instead, which doesn't use the App Group." = "缺失，因此 worse_query 无法运行：WQ Files 改用 hotd0g，而它不使用应用组。";
 "Not needed: on this iOS version WQ Files uses hotd0g, which doesn't use the App Group." = "不需要：在此 iOS 版本上，WQ Files 使用 hotd0g，而它不使用应用组。";
 "The Siri Shortcuts service, which hotd0g goes through, isn't answering: it isn't running or got stuck (for example after many folders were opened). Restart the device, then open WQ Files again. On a jailbroken device, killing siriactionsd (for example with CocoaTop) does the same: it starts again on the next connection." = "hotd0g 所经由的 Siri 快捷指令服务没有响应：它未运行或已卡住（例如在打开了许多文件夹之后）。请重新启动设备，然后再次打开 WQ Files。在越狱设备上，结束 siriactionsd（例如使用 CocoaTop）效果相同：它会在下次连接时重新启动。";
-"hotd0g is the only access route on this iOS version and couldn't list them: %@. Open Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "在此 iOS 版本上，hotd0g 是唯一的访问途径，但它无法列出它们：%@。请打开“设置 → 故障排除 → hotd0g 本地设置”，并查看日志。";
+"hotd0g is the only access route on this iOS version and couldn't list them: %@. Open Settings → Troubleshooting → Check hotd0g, and see Log." = "在此 iOS 版本上，hotd0g 是唯一的访问途径，但它无法列出它们：%@。请打开“设置 → 故障排除 → 检查 hotd0g”，并查看日志。";
 "None of %lu sampled app folders could be opened. Apple patched worse_query in iOS 27.3 beta 2, so this build (%@) uses hotd0g, which couldn't open them either. Restart the device and try again; if it stays like this, send the Log." = "抽样的 %lu 个 App 文件夹均无法打开。Apple 在 iOS 27.3 beta 2 中修补了 worse_query，因此此版本（%@）使用 hotd0g，但它也无法打开这些文件夹。请重新启动设备后重试；如果仍然如此，请发送日志。";
 "iOS %@ through hotd0g (experimental)." = "iOS %@，通过 hotd0g（实验性）。";
 "iOS %@ (%@): Apple patched worse_query in iOS 27.3 beta 2, so WQ Files uses hotd0g here." = "iOS %@（%@）：Apple 在 iOS 27.3 beta 2 中修补了 worse_query，因此 WQ Files 在此使用 hotd0g。";
@@ -1341,10 +1353,10 @@
 "Prefer hotd0g" = "优先使用 hotd0g";
 "worse_query only" = "仅 worse_query";
 "Automatic" = "自动";
-"hotd0g Local Setup" = "hotd0g 本地设置";
+"Check hotd0g" = "检查 hotd0g";
 "Ready" = "就绪";
 "Not checked yet" = "尚未检查";
-"Choose On My iPhone folder" = "选择“我的 iPhone”中的文件夹";
+"Not working" = "无法使用";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g 未及时响应。Siri 快捷指令服务可能很慢或已卡住：请重新启动设备（或在越狱设备上结束 siriactionsd）后重试；见日志。";
 "Access Route" = "访问途径";
 
@@ -1353,17 +1365,15 @@
 "hotd0g Can't Connect" = "hotd0g 无法连接";
 "%@\n\nSee Log for details." = "%@\n\n详情请查看 Log。";
 "Using worse_query" = "正在使用 worse_query";
-"hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here. For the faster direct listing, set up a folder in hotd0g Local Setup." = "hotd0g 在没有载体的情况下无法列出文件夹，因此 WQ Files 继续使用在此处已经可用的 worse_query。若要使用更快的直接列表，请在 hotd0g 本地设置中设置一个文件夹。";
+"hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here." = "hotd0g 在没有载体的情况下无法列出文件夹，因此 WQ Files 继续使用在此处已经可用的 worse_query。";
 "Testing hotd0g" = "正在测试 hotd0g";
 "Connecting to Siri Shortcuts and listing the app folders…" = "正在连接 Siri Shortcuts 并列出应用文件夹…";
-"Set Up hotd0g Without iCloud" = "在不使用 iCloud 的情况下设置 hotd0g";
 "Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "在 “我的 iPhone” 下选择任意文件夹。WQ Files 会为其保存 hotd0g 的 FileProvider 书签；该文件夹本身不会被读取、复制或更改。只有当保存的书签失效时，你才需要再次执行此操作。";
 "Choose Folder" = "选择文件夹";
-"Local Setup Failed" = "本地设置失败";
 "The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "所选项目未提供 FileProvider 书签。请在 “我的 iPhone” 或其他文件提供程序下选择一个文件夹。详情请查看 Log。";
 "hotd0g Still Can't Connect" = "hotd0g 仍无法连接";
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "载体已保存，但 hotd0g 无法列出文件夹：%@\n\n详情请查看 Log。";
-"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 15/16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "hotd0g 本地设置：在 iOS 18 和 iOS 27 上，hotd0g 需要 FileProvider 书签；iOS 15/16/17 不需要。关闭 iCloud 云盘时，请在 “我的 iPhone” 下选择一个文件夹，只需一次；所选文件夹不会被读取。在 worse_query 已可用的地方，这是可选的——仅用于 hotd0g 更快的直接列表。在 iOS 18 和已修补的 iOS 27.3 上，WQ Files 通过 hotd0g 列出应用文件夹，而不是扫描所有文件。";
+"Check hotd0g: tests whether hotd0g can open the app folders. WQ Files sets hotd0g up by itself; only if that fails does it ask for a folder." = "检查 hotd0g：测试 hotd0g 能否打开 App 文件夹。WQ Files 会自动设置 hotd0g，只有失败时才会要求选择文件夹。";
 "%@. The previous data was put back.%@" = "%@。之前的数据已放回。%@";
 "%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@，并且放回之前的数据也失败了（%@）。它位于备份 %@ 中；请查看日志。%@";
 "%@ Some selected backups may still exist." = "%@ 部分所选备份可能仍然存在。";
@@ -1379,8 +1389,8 @@
 "Flow" = "流式";
 "Minimal" = "极简";
 "WQ Files requires iOS 15 or later." = "WQ Files 需要 iOS 15 或更高版本。";
-"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "没有 FileProvider 载体；请在 hotd0g 本地设置中的 “我的 iPhone” 下选择一个文件夹";
-"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "没有 FileProvider 载体，并且在此 iOS 版本上普通书签途径被拒绝；请在 hotd0g 本地设置中的 “我的 iPhone” 下选择一个文件夹";
+"no FileProvider carrier" = "没有 FileProvider 载体";
+"no FileProvider carrier, and the plain bookmark route is refused on this iOS version" = "没有 FileProvider 载体，并且在此 iOS 版本上普通书签途径被拒绝";
 "failed" = "失败";
 
 /* media errors */
@@ -1425,7 +1435,6 @@
 "%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu 个链接或特殊文件不在 ZIP 中；ZIP 无法保存它们。";
 "%@ (%lu items left out)" = "%@（%lu 项未包含）";
 "The property list was too large to pass to the script whole; it saw part of it." = "属性列表太大，无法完整传给脚本；脚本只看到了其中一部分。";
-"No folder needed" = "不需要文件夹";
 
 /* Folder pickers refused by a forced-copy import fix (#122) */
 "Can't Choose a Folder" = "无法选择文件夹";
@@ -1458,3 +1467,38 @@
 "Upload failed: the connection was lost. Keep WQ Files open and on screen until the upload finishes." = "上传失败：连接已断开。请让 WQ Files 保持打开并显示在屏幕上，直到上传完成。";
 "Sharing stopped because WQ Files went to the background. An upload that was still running did not finish." = "WQ Files 进入后台，共享已停止。仍在进行的上传未能完成。";
 "Compact List" = "紧凑列表";
+"Folder already exists" = "文件夹已存在";
+"%@ already exists here. Merging replaces files with the same name (each is backed up first) and keeps all other files. Close the app that uses them first." = "%@ 在此处已存在。合并会替换同名文件（每个文件都会先备份），并保留所有其他文件。请先关闭正在使用这些文件的 App。";
+"Merge and Replace" = "合并并替换";
+"Files replaced: %lu. The previous versions are in Backups." = "已替换的文件：%lu。之前的版本保留在“备份”中。";
+"Not imported: %@ is not the same kind of item here as in the import (file, folder or link)." = "未导入：%@ 在此处与导入内容中的项目类型不同（文件、文件夹或链接）。";
+"The import stopped, and everything was put back as it was." = "导入已停止，所有内容都已恢复原状。";
+"The import stopped, and some items could not be put back. The previous versions are in Backups." = "导入已停止，部分项目无法恢复原状。之前的版本保留在“备份”中。";
+"Not moved: %@ is not the same kind of item in both folders (file, folder or link)." = "未移动：%@ 在两个文件夹中的项目类型不同（文件、文件夹或链接）。";
+"The move stopped, and everything was put back as it was." = "移动已停止，所有内容都已恢复原状。";
+"The move stopped, and some items could not be put back. The previous versions are in Backups." = "移动已停止，部分项目无法恢复原状。之前的版本保留在“备份”中。";
+"Some items stayed in the original folder: %@" = "部分项目仍留在原文件夹中：%@";
+"Nothing was changed." = "未更改任何内容。";
+"Disk Usage" = "磁盘占用";
+"No copy is made in Backups, so this can't be undone. Backups made earlier stay." = "不会在“备份”中保留副本，因此无法撤销。之前的备份会保留。";
+"Not loaded yet. Pull down to load." = "尚未载入。下拉即可载入。";
+"Load Apps Automatically" = "自动载入 App";
+"Load Apps Automatically: when off, Apps and App Data don't read every app when you open them. They show the last list, or stay empty, until you pull down." = "自动载入 App：关闭后，打开“App”和“应用数据”时不会读取每个 App。在你下拉之前，会显示上次的列表或保持空白。";
+"Parent Folder" = "上级文件夹";
+"Search keys and values" = "搜索键和值";
+"%lu files were deleted, then:\n%@" = "已删除 %lu 个文件，随后：\n%@";
+"Stopped after %lu files were deleted." = "已在删除 %lu 个文件后停止。";
+"Rename Backup…" = "重命名备份…";
+"Rename which backup?" = "重命名哪个备份？";
+"Only the name shown in WQ Files changes. Leave it empty to show the original name again." = "只更改在 WQ Files 中显示的名称。留空则恢复显示原名称。";
+"Save to Files…" = "存储到“文件”…";
+"Left out: %lu. These items couldn't be read, or are links or special files." = "已略过：%lu 个。这些项目无法读取，或是链接或特殊文件。";
+"This is part of your photo, music or ringtone library. Deleting it here can damage the library. If possible, delete it in the Photos or Music app instead." = "这是照片、音乐或铃声资料库的一部分。在此删除可能会损坏资料库。如有可能，请改在“照片”或“音乐”App 中删除。";
+"This item's permissions (mode %03o) don't allow this, but you can change them: touch and hold the item, then %@ → %@ → %03o." = "此项目的权限（模式 %03o）不允许此操作，但您可以更改：长按该项目，然后 %@ → %@ → %03o。";
+"This item's permissions (mode %03o) don't let WQ Files open it. WQ Files can change them to %03o and open it. The app it belongs to may have set them on purpose." = "此项目的权限（模式 %03o）不允许 WQ Files 打开它。WQ Files 可以将权限更改为 %03o 并打开它。此项目所属的 App 可能是有意这样设置的。";
+"Change and Open" = "更改并打开";
+"Delete from Photos" = "从“照片”中删除";
+"Deleting only the file leaves its entry in Photos. “Delete from Photos” moves the item to Recently Deleted in the Photos app instead, and iOS removes the file about 30 days later. With iCloud Photos, it's deleted on all your devices." = "只删除文件会在“照片”中留下它的条目。“从“照片”中删除”则会把该项目移到“照片”App 的“最近删除”中，iOS 会在约 30 天后移除文件。如果使用 iCloud 照片，它会从您的所有设备上删除。";
+"WQ Files couldn't find this in your photo library. It may be hidden, already in Recently Deleted in the Photos app, or part of another photo, such as a Live Photo." = "WQ Files 在您的照片图库中找不到此项目。它可能已隐藏、已在“照片”App 的“最近删除”中，或者属于另一张照片，例如实况照片。";
+"To delete from Photos, WQ Files needs full access to your photo library. You can allow it in the Settings app, under WQ Files → Photos." = "要从“照片”中删除，WQ Files 需要完全访问您的照片图库。您可以在“设置”App 的 WQ Files → 照片 中允许。";
+"hotd0g works on this device." = "hotd0g 可在此设备上使用。";

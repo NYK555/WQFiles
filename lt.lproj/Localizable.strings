@@ -36,6 +36,7 @@
 "Copy Identifier" = "Kopijuoti identifikatorių";
 "Copy Path" = "Kopijuoti kelią";
 "New Folder" = "Naujas aplankas";
+"New File" = "Naujas failas";
 "Import File" = "Importuoti failą";
 "Select" = "Pasirinkti";
 "Select All" = "Pasirinkti viską";
@@ -136,6 +137,7 @@
 "Open System Group" = "Atverti sistemos grupę";
 "A folder or file path" = "Aplanko arba failo kelias";
 "Cannot create folder" = "Nepavyko sukurti aplanko";
+"Cannot create file" = "Nepavyko sukurti failo";
 "Cannot rename" = "Nepavyko pervadinti";
 "Cannot delete" = "Nepavyko ištrinti";
 "Cannot delete backup" = "Nepavyko ištrinti atsarginės kopijos";
@@ -349,6 +351,9 @@
 "Select app caches or Crash Logs to see the deletion scope. No backup is kept." = "Pasirinkite programų podėlius ar avarijų žurnalus, kad matytumėte ištrynimo apimtį. Atsarginė kopija nesukuriama.";
 "Select None" = "Pasirinkti nieko";
 "Select Large Caches (50 MB+)" = "Pasirinkti didelius podėlius (50 MB+)";
+"Minimum Size" = "Mažiausias dydis";
+"No Minimum" = "Be minimumo";
+"Apps with less than %@ to clean are hidden and not cleaned (%@ → %@)." = "Programos, kuriose galima išvalyti mažiau nei %@, yra paslėptos ir nevalomos (%@ → %@).";
 "Scan incomplete: %@. See Log." = "Nuskaitymas neišsamus: %@. Žr. žurnalą.";
 "limited rows are excluded; the remaining rows can still be cleaned" = "ribotos eilutės neįtraukiamos; likusias eilutes vis dar galima išvalyti";
 "Crash Logs" = "Avarijų žurnalai";
@@ -681,8 +686,7 @@
 "read" = "skaityti";
 "open" = "atidaryti";
 "This file belongs to %@ (mode %o) and only its owner may %@ it. WQ Files reaches the folder, but runs as mobile (uid %d), so no app can %@ this file." = "Šis failas priklauso %@ (režimas %o) ir tik jo savininkas gali jį %@. WQ Files pasiekia aplanką, bet veikia kaip mobile (uid %d), todėl jokia programa negali %@ šio failo.";
-"The archive would be larger than 4 GB, which isn't supported yet." = "Archyvas būtų didesnis nei 4 GB, o tai dar nepalaikoma.";
-"Too many items for one ZIP (more than 65535)." = "Per daug elementų vienam ZIP (daugiau nei 65535).";
+"Too many items for one ZIP (more than 100000)." = "Per daug elementų vienam ZIP (daugiau nei 100000).";
 "Can't read %@ (%s)" = "Nepavyko perskaityti %@ (%s)";
 "Can't start compression" = "Nepavyko pradėti glaudinimo";
 "Compression failed" = "Glaudinimas nepavyko";
@@ -936,6 +940,14 @@
 "Modified" = "Modifikuota";
 "Owner" = "Savininkas";
 "Permissions" = "Leidimai";
+"Locked" = "Užrakinta";
+"Lock" = "Užrakinti";
+"Unlock" = "Atrakinti";
+"Yes" = "Taip";
+"No" = "Ne";
+"A locked file can't be changed, replaced, renamed or deleted until you unlock it. The app or iOS service that uses it may stop working correctly, and iOS may remove the lock." = "Užrakinto failo negalima keisti, pakeisti kitu, pervadinti ar ištrinti, kol jo neatrakinsite. Jį naudojanti programa ar „iOS“ paslauga gali nustoti tinkamai veikti, o „iOS“ gali pašalinti užraktą.";
+"Apps and iOS can change, replace and delete this file again." = "Programos ir „iOS“ vėl gali keisti, pakeisti kitu ir ištrinti šį failą.";
+"“%@” is locked. Unlock it in Get Info first." = "„%@“ užrakintas. Pirmiausia atrakinkite jį per „Gauti informaciją“.";
 "Inode" = "Inode";
 "Points to" = "Nukreipia į";
 "at least %@ (some items couldn't be read)" = "bent %@ (kai kurių elementų nepavyko perskaityti)";
@@ -1318,11 +1330,11 @@
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Neįtrauktų programų nėra. Norėdami palikti programą už Programų ir Talpyklos valymo ribų, ten palaikykite ją nuspaudę ir pasirinkite Neįtraukti.";
 
 /* hotd0g */
-"Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "Programos nerodomos: šioje iOS versijoje hotd0g yra vienintelis prieigos būdas ir jam nepavyko jų išvardyti (%@). Naudokite Nustatymai → Trikčių šalinimas → hotd0g vietinė sąranka ir žr. žurnalą.";
+"Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → Check hotd0g, and see Log." = "Programos nerodomos: šioje iOS versijoje hotd0g yra vienintelis prieigos būdas ir jam nepavyko jų išvardyti (%@). Naudokite Nustatymai → Trikčių šalinimas → Tikrinti hotd0g ir žr. žurnalą.";
 "Missing, so worse_query can't run: WQ Files uses hotd0g instead, which doesn't use the App Group." = "Trūksta, todėl worse_query negali veikti: WQ Files vietoj jo naudoja hotd0g, kuris nenaudoja programų grupės.";
 "Not needed: on this iOS version WQ Files uses hotd0g, which doesn't use the App Group." = "Nereikia: šioje iOS versijoje WQ Files naudoja hotd0g, kuris nenaudoja programų grupės.";
 "The Siri Shortcuts service, which hotd0g goes through, isn't answering: it isn't running or got stuck (for example after many folders were opened). Restart the device, then open WQ Files again. On a jailbroken device, killing siriactionsd (for example with CocoaTop) does the same: it starts again on the next connection." = "Siri Shortcuts paslauga, per kurią veikia hotd0g, neatsako: ji neveikia arba užstrigo (pavyzdžiui, atidarius daug aplankų). Paleiskite įrenginį iš naujo, tada vėl atidarykite WQ Files. Įrenginyje su jailbreak tą patį padaro siriactionsd nutraukimas (pavyzdžiui, su CocoaTop): procesas vėl paleidžiamas užmezgus kitą ryšį.";
-"hotd0g is the only access route on this iOS version and couldn't list them: %@. Open Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "hotd0g šioje iOS versijoje yra vienintelis prieigos būdas, ir jam nepavyko jų išvardyti: %@. Atidarykite Nustatymai → Trikčių šalinimas → hotd0g vietinė sąranka ir žr. žurnalą.";
+"hotd0g is the only access route on this iOS version and couldn't list them: %@. Open Settings → Troubleshooting → Check hotd0g, and see Log." = "hotd0g šioje iOS versijoje yra vienintelis prieigos būdas, ir jam nepavyko jų išvardyti: %@. Atidarykite Nustatymai → Trikčių šalinimas → Tikrinti hotd0g ir žr. žurnalą.";
 "None of %lu sampled app folders could be opened. Apple patched worse_query in iOS 27.3 beta 2, so this build (%@) uses hotd0g, which couldn't open them either. Restart the device and try again; if it stays like this, send the Log." = "Nepavyko atidaryti nė vieno iš %lu atrinktų programų aplankų. Apple ištaisė worse_query iOS 27.3 beta 2 versijoje, todėl šis leidimas (%@) naudoja hotd0g, kuriam taip pat nepavyko jų atidaryti. Paleiskite įrenginį iš naujo ir bandykite dar kartą; jei padėtis nesikeičia, atsiųskite žurnalą.";
 "iOS %@ through hotd0g (experimental)." = "iOS %@ per hotd0g (eksperimentinis).";
 "iOS %@ (%@): Apple patched worse_query in iOS 27.3 beta 2, so WQ Files uses hotd0g here." = "iOS %@ (%@): Apple ištaisė worse_query iOS 27.3 beta 2 versijoje, todėl WQ Files čia naudoja hotd0g.";
@@ -1337,10 +1349,10 @@
 "Prefer hotd0g" = "Teikti pirmenybę hotd0g";
 "worse_query only" = "Tik worse_query";
 "Automatic" = "Automatinis";
-"hotd0g Local Setup" = "hotd0g vietinė sąranka";
+"Check hotd0g" = "Tikrinti hotd0g";
 "Ready" = "Paruošta";
 "Not checked yet" = "Dar nepatikrinta";
-"Choose On My iPhone folder" = "Pasirinkti aplanką vietoje „Mano iPhone“";
+"Not working" = "Neveikia";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g neatsakė laiku. Siri Shortcuts paslauga gali veikti lėtai arba būti užstrigusi: paleiskite įrenginį iš naujo (arba, jei įrenginys su jailbreak, nutraukite siriactionsd) ir bandykite dar kartą; žr. žurnalą.";
 "Access Route" = "Prieigos būdas";
 
@@ -1349,17 +1361,15 @@
 "hotd0g Can't Connect" = "hotd0g negali prisijungti";
 "%@\n\nSee Log for details." = "%@\n\nIšsamią informaciją žr. Log.";
 "Using worse_query" = "Naudojamas worse_query";
-"hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here. For the faster direct listing, set up a folder in hotd0g Local Setup." = "hotd0g negalėjo išvardyti aplankų be nešiklio, todėl WQ Files toliau naudoja worse_query, kuris čia jau veikia. Jei norite greitesnio tiesioginio sąrašo, nustatykite aplanką hotd0g vietinėje sąrankoje.";
+"hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here." = "hotd0g negalėjo išvardyti aplankų be nešiklio, todėl WQ Files toliau naudoja worse_query, kuris čia jau veikia.";
 "Testing hotd0g" = "Tikrinamas hotd0g";
 "Connecting to Siri Shortcuts and listing the app folders…" = "Jungiamasi prie Siri Shortcuts ir išvardijami programų aplankai…";
-"Set Up hotd0g Without iCloud" = "Nustatyti hotd0g be iCloud";
 "Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Pasirinkite bet kurį aplanką, esantį „Mano iPhone“. WQ Files išsaugo hotd0g FileProvider žymę; pats aplankas neskaitomas, nekopijuojamas ir nekeičiamas. Tai kartoti reikia tik tuo atveju, jei išsaugota žymė nustos veikti.";
 "Choose Folder" = "Pasirinkti aplanką";
-"Local Setup Failed" = "Vietinė sąranka nepavyko";
 "The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "Pasirinktas elementas nepateikė FileProvider žymės. Pasirinkite aplanką, esantį „Mano iPhone“, arba kitą failų teikėją. Išsamią informaciją žr. Log.";
 "hotd0g Still Can't Connect" = "hotd0g vis dar negali prisijungti";
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "Nešiklis išsaugotas, bet hotd0g negalėjo išvardyti aplanko: %@\n\nIšsamią informaciją žr. Log.";
-"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 15/16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "hotd0g vietinė sąranka: iOS 18 ir iOS 27 hotd0g reikia FileProvider žymės; iOS 15/16/17 jos nereikia. Kai iCloud Drive išjungtas, vieną kartą pasirinkite aplanką, esantį „Mano iPhone“; pasirinktas aplankas neskaitomas. Ten, kur worse_query jau veikia, tai neprivaloma — tik greitesniam tiesioginiam hotd0g sąrašui. iOS 18 ir pataisytoje iOS 27.3 WQ Files išvardija programų aplankus per hotd0g, o ne skenuoja visus failus.";
+"Check hotd0g: tests whether hotd0g can open the app folders. WQ Files sets hotd0g up by itself; only if that fails does it ask for a folder." = "Tikrinti hotd0g: išbando, ar hotd0g gali atidaryti programų aplankus. WQ Files pats nustato hotd0g ir aplanko prašo tik tada, jei nepavyksta.";
 "%@. The previous data was put back.%@" = "%@. Ankstesni duomenys atkurti.%@";
 "%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, o atkurti ankstesnių duomenų taip pat nepavyko (%@). Jie yra atsarginėje kopijoje %@; žr. Žurnalą.%@";
 "%@ Some selected backups may still exist." = "%@ Kai kurios pasirinktos atsarginės kopijos vis dar gali egzistuoti.";
@@ -1375,8 +1385,8 @@
 "Flow" = "Srautas";
 "Minimal" = "Minimalus";
 "WQ Files requires iOS 15 or later." = "WQ Files reikia iOS 15 arba naujesnės.";
-"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "nėra FileProvider nešiklio; pasirinkite aplanką, esantį „Mano iPhone“, hotd0g vietinėje sąrankoje";
-"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "nėra FileProvider nešiklio, o paprastas žymės maršrutas šioje iOS versijoje atmetamas; pasirinkite aplanką, esantį „Mano iPhone“, hotd0g vietinėje sąrankoje";
+"no FileProvider carrier" = "nėra FileProvider nešiklio";
+"no FileProvider carrier, and the plain bookmark route is refused on this iOS version" = "nėra FileProvider nešiklio, o paprastas žymės maršrutas šioje iOS versijoje atmetamas";
 "failed" = "nepavyko";
 
 /* media errors */
@@ -1421,7 +1431,6 @@
 "%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu nuorodų ar specialiųjų failų nėra ZIP faile; ZIP jų negali laikyti.";
 "%@ (%lu items left out)" = "%@ (praleista elementų: %lu)";
 "The property list was too large to pass to the script whole; it saw part of it." = "Savybių sąrašas buvo per didelis, kad būtų perduotas scenarijui visas; jis matė tik dalį.";
-"No folder needed" = "Aplanko nereikia";
 
 /* Folder pickers refused by a forced-copy import fix (#122) */
 "Can't Choose a Folder" = "Negalima pasirinkti aplanko";
@@ -1454,3 +1463,38 @@
 "Upload failed: the connection was lost. Keep WQ Files open and on screen until the upload finishes." = "Įkėlimas nepavyko: ryšys nutrūko. Laikykite WQ Files atidarytą ir ekrane, kol įkėlimas baigsis.";
 "Sharing stopped because WQ Files went to the background. An upload that was still running did not finish." = "Dalijimasis sustabdytas, nes WQ Files perėjo į foną. Dar vykęs įkėlimas nebuvo baigtas.";
 "Compact List" = "Kompaktiškas sąrašas";
+"Folder already exists" = "Aplankas jau yra";
+"%@ already exists here. Merging replaces files with the same name (each is backed up first) and keeps all other files. Close the app that uses them first." = "%@ čia jau yra. Suliejant pakeičiami failai tuo pačiu pavadinimu (prieš tai sukuriama kiekvieno atsarginė kopija), o visi kiti failai paliekami. Pirmiausia uždarykite juos naudojančią programą.";
+"Merge and Replace" = "Sulieti ir pakeisti";
+"Files replaced: %lu. The previous versions are in Backups." = "Pakeista failų: %lu. Ankstesnės versijos yra Atsarginėse kopijose.";
+"Not imported: %@ is not the same kind of item here as in the import (file, folder or link)." = "Neimportuota: %@ čia nėra tos pačios rūšies elementas kaip importe (failas, aplankas ar nuoroda).";
+"The import stopped, and everything was put back as it was." = "Importavimas sustojo, ir viskas grąžinta į ankstesnę būseną.";
+"The import stopped, and some items could not be put back. The previous versions are in Backups." = "Importavimas sustojo, ir kai kurių elementų nepavyko grąžinti. Ankstesnės versijos yra Atsarginėse kopijose.";
+"Not moved: %@ is not the same kind of item in both folders (file, folder or link)." = "Neperkelta: %@ abiejuose aplankuose nėra tos pačios rūšies elementas (failas, aplankas ar nuoroda).";
+"The move stopped, and everything was put back as it was." = "Perkėlimas sustojo, ir viskas grąžinta į ankstesnę būseną.";
+"The move stopped, and some items could not be put back. The previous versions are in Backups." = "Perkėlimas sustojo, ir kai kurių elementų nepavyko grąžinti. Ankstesnės versijos yra Atsarginėse kopijose.";
+"Some items stayed in the original folder: %@" = "Kai kurie elementai liko pradiniame aplanke: %@";
+"Nothing was changed." = "Nieko nebuvo pakeista.";
+"Disk Usage" = "Vietos naudojimas";
+"No copy is made in Backups, so this can't be undone. Backups made earlier stay." = "Atsarginėse kopijose kopija nesukuriama, todėl to anuliuoti negalima. Ankstesnės atsarginės kopijos lieka.";
+"Not loaded yet. Pull down to load." = "Dar neįkelta. Patraukite žemyn, kad įkeltumėte.";
+"Load Apps Automatically" = "Įkelti programas automatiškai";
+"Load Apps Automatically: when off, Apps and App Data don't read every app when you open them. They show the last list, or stay empty, until you pull down." = "Įkelti programas automatiškai: kai išjungta, „Programos“ ir „Programų duomenys“ atidaromos neskaito visų programų. Kol nepatrauksite žemyn, rodomas paskutinis sąrašas arba nieko.";
+"Parent Folder" = "Viršesnis aplankas";
+"Search keys and values" = "Ieškoti raktų ir reikšmių";
+"%lu files were deleted, then:\n%@" = "%lu failų buvo ištrinta, tada:\n%@";
+"Stopped after %lu files were deleted." = "Sustabdyta po to, kai buvo ištrinta %lu failų.";
+"Rename Backup…" = "Pervadinti atsarginę kopiją…";
+"Rename which backup?" = "Kurią atsarginę kopiją pervadinti?";
+"Only the name shown in WQ Files changes. Leave it empty to show the original name again." = "Pasikeičia tik WQ Files rodomas pavadinimas. Palikite tuščią, kad vėl būtų rodomas pradinis pavadinimas.";
+"Save to Files…" = "Įrašyti į „Failai“…";
+"Left out: %lu. These items couldn't be read, or are links or special files." = "Praleista: %lu. Šių elementų nepavyko nuskaityti arba tai nuorodos ar specialūs failai.";
+"This is part of your photo, music or ringtone library. Deleting it here can damage the library. If possible, delete it in the Photos or Music app instead." = "Tai yra jūsų nuotraukų, muzikos arba skambėjimo tonų bibliotekos dalis. Ištrynus čia, biblioteka gali būti sugadinta. Jei įmanoma, ištrinkite programoje „Photos“ arba „Music“.";
+"This item's permissions (mode %03o) don't allow this, but you can change them: touch and hold the item, then %@ → %@ → %03o." = "Šio elemento leidimai (režimas %03o) to neleidžia, bet galite juos pakeisti: palieskite ir palaikykite elementą, tada %@ → %@ → %03o.";
+"This item's permissions (mode %03o) don't let WQ Files open it. WQ Files can change them to %03o and open it. The app it belongs to may have set them on purpose." = "Šio elemento leidimai (režimas %03o) neleidžia „WQ Files“ jo atidaryti. „WQ Files“ gali juos pakeisti į %03o ir elementą atidaryti. Programa, kuriai jis priklauso, galėjo juos nustatyti tyčia.";
+"Change and Open" = "Pakeisti ir atidaryti";
+"Delete from Photos" = "Ištrinti iš „Photos“";
+"Deleting only the file leaves its entry in Photos. “Delete from Photos” moves the item to Recently Deleted in the Photos app instead, and iOS removes the file about 30 days later. With iCloud Photos, it's deleted on all your devices." = "Ištrynus tik failą, jo įrašas lieka „Photos“. Pasirinkus Ištrinti iš „Photos“, elementas perkeliamas į „Photos“ programos neseniai ištrintus elementus, o „iOS“ failą pašalina maždaug po 30 dienų. Naudojant „iCloud Photos“, jis ištrinamas iš visų jūsų įrenginių.";
+"WQ Files couldn't find this in your photo library. It may be hidden, already in Recently Deleted in the Photos app, or part of another photo, such as a Live Photo." = "WQ Files nerado šio elemento jūsų nuotraukų bibliotekoje. Jis gali būti paslėptas, jau perkeltas į „Photos“ programos neseniai ištrintus elementus arba būti kitos nuotraukos, pvz., „Live Photo“, dalis.";
+"To delete from Photos, WQ Files needs full access to your photo library. You can allow it in the Settings app, under WQ Files → Photos." = "Kad galėtų trinti iš „Photos“, WQ Files reikia visos prieigos prie jūsų nuotraukų bibliotekos. Ją galite leisti programoje „Settings“, dalyje WQ Files → Photos.";
+"hotd0g works on this device." = "hotd0g šiame įrenginyje veikia.";

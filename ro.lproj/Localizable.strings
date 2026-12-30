@@ -36,6 +36,7 @@
 "Copy Identifier" = "Copiază identificatorul";
 "Copy Path" = "Copiază calea";
 "New Folder" = "Dosar nou";
+"New File" = "Fișier nou";
 "Import File" = "Importă fișier";
 "Select" = "Selectează";
 "Select All" = "Selectează tot";
@@ -136,6 +137,7 @@
 "Open System Group" = "Deschide grupul de sistem";
 "A folder or file path" = "O cale de dosar sau fișier";
 "Cannot create folder" = "Nu se poate crea dosarul";
+"Cannot create file" = "Nu se poate crea fișierul";
 "Cannot rename" = "Nu se poate redenumi";
 "Cannot delete" = "Nu se poate șterge";
 "Cannot delete backup" = "Nu se poate șterge copia de rezervă";
@@ -349,6 +351,9 @@
 "Select app caches or Crash Logs to see the deletion scope. No backup is kept." = "Selectează cache-urile aplicațiilor sau jurnalele de blocare pentru a vedea ce va fi șters. Nu se păstrează nicio copie de rezervă.";
 "Select None" = "Nu selecta nimic";
 "Select Large Caches (50 MB+)" = "Selectează cache-urile mari (50 MB+)";
+"Minimum Size" = "Dimensiune minimă";
+"No Minimum" = "Fără minimum";
+"Apps with less than %@ to clean are hidden and not cleaned (%@ → %@)." = "Aplicațiile cu mai puțin de %@ de curățat sunt ascunse și nu sunt curățate (%@ → %@).";
 "Scan incomplete: %@. See Log." = "Scanare incompletă: %@. Consultă Jurnalul.";
 "limited rows are excluded; the remaining rows can still be cleaned" = "rândurile cu acces limitat sunt excluse; celelalte rânduri pot fi curățate în continuare";
 "Crash Logs" = "Jurnale de blocare";
@@ -681,8 +686,7 @@
 "read" = "citire";
 "open" = "deschidere";
 "This file belongs to %@ (mode %o) and only its owner may %@ it. WQ Files reaches the folder, but runs as mobile (uid %d), so no app can %@ this file." = "Acest fișier aparține lui %@ (mod %o) și doar proprietarul îl poate %@. WQ Files poate accesa dosarul, dar rulează ca mobile (uid %d), așa că nicio aplicație nu poate %@ acest fișier.";
-"The archive would be larger than 4 GB, which isn't supported yet." = "Arhiva ar depăși 4 GB, ceea ce nu este încă acceptat.";
-"Too many items for one ZIP (more than 65535)." = "Prea multe elemente pentru un singur ZIP (mai mult de 65535).";
+"Too many items for one ZIP (more than 100000)." = "Prea multe elemente pentru un singur ZIP (mai mult de 100000).";
 "Can't read %@ (%s)" = "Nu se poate citi %@ (%s)";
 "Can't start compression" = "Nu se poate începe comprimarea";
 "Compression failed" = "Comprimarea a eșuat";
@@ -940,6 +944,14 @@
 "Modified" = "Modificat";
 "Owner" = "Proprietar";
 "Permissions" = "Permisiuni";
+"Locked" = "Blocat";
+"Lock" = "Blochează";
+"Unlock" = "Deblochează";
+"Yes" = "Da";
+"No" = "Nu";
+"A locked file can't be changed, replaced, renamed or deleted until you unlock it. The app or iOS service that uses it may stop working correctly, and iOS may remove the lock." = "Un fișier blocat nu poate fi modificat, înlocuit, redenumit sau șters până nu îl deblochezi. Aplicația sau serviciul iOS care îl folosește poate să nu mai funcționeze corect, iar iOS poate elimina blocarea.";
+"Apps and iOS can change, replace and delete this file again." = "Aplicațiile și iOS pot din nou să modifice, să înlocuiască și să șteargă acest fișier.";
+"“%@” is locked. Unlock it in Get Info first." = "„%@” este blocat. Deblochează-l mai întâi în „Obține informații”.";
 "Inode" = "Inode";
 "Points to" = "Indică spre";
 "at least %@ (some items couldn't be read)" = "cel puțin %@ (unele elemente nu au putut fi citite)";
@@ -1322,11 +1334,11 @@
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Nicio aplicație exclusă. Ca să lași o aplicație în afara Aplicațiilor și a Curățării cache, ține apăsat pe ea acolo și alege Exclude.";
 
 /* hotd0g */
-"Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "Aplicațiile nu sunt listate: pe această versiune de iOS, hotd0g este singura cale de acces și nu le-a putut lista (%@). Folosește Configurări → Depanare → Configurare locală hotd0g și consultă Jurnalul.";
+"Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → Check hotd0g, and see Log." = "Aplicațiile nu sunt listate: pe această versiune de iOS, hotd0g este singura cale de acces și nu le-a putut lista (%@). Folosește Configurări → Depanare → Verifică hotd0g și consultă Jurnalul.";
 "Missing, so worse_query can't run: WQ Files uses hotd0g instead, which doesn't use the App Group." = "Lipsește, deci worse_query nu poate rula: WQ Files folosește în schimb hotd0g, care nu utilizează App Group.";
 "Not needed: on this iOS version WQ Files uses hotd0g, which doesn't use the App Group." = "Nu este necesar: pe această versiune de iOS, WQ Files folosește hotd0g, care nu utilizează App Group.";
 "The Siri Shortcuts service, which hotd0g goes through, isn't answering: it isn't running or got stuck (for example after many folders were opened). Restart the device, then open WQ Files again. On a jailbroken device, killing siriactionsd (for example with CocoaTop) does the same: it starts again on the next connection." = "Serviciul Siri Shortcuts, prin care trece hotd0g, nu răspunde: nu rulează sau s-a blocat (de exemplu, după ce au fost deschise multe dosare). Repornește dispozitivul, apoi deschide din nou WQ Files. Pe un dispozitiv cu jailbreak, închiderea forțată a siriactionsd (de exemplu, cu CocoaTop) are același efect: pornește din nou la următoarea conexiune.";
-"hotd0g is the only access route on this iOS version and couldn't list them: %@. Open Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "hotd0g este singura cale de acces pe această versiune de iOS și nu le-a putut lista: %@. Deschide Configurări → Depanare → Configurare locală hotd0g și consultă Jurnalul.";
+"hotd0g is the only access route on this iOS version and couldn't list them: %@. Open Settings → Troubleshooting → Check hotd0g, and see Log." = "hotd0g este singura cale de acces pe această versiune de iOS și nu le-a putut lista: %@. Deschide Configurări → Depanare → Verifică hotd0g și consultă Jurnalul.";
 "None of %lu sampled app folders could be opened. Apple patched worse_query in iOS 27.3 beta 2, so this build (%@) uses hotd0g, which couldn't open them either. Restart the device and try again; if it stays like this, send the Log." = "Niciunul dintre cele %lu dosare de aplicații testate nu a putut fi deschis. Apple a remediat worse_query în iOS 27.3 beta 2, așa că această versiune (%@) folosește hotd0g, care nu le-a putut deschide nici el. Repornește dispozitivul și încearcă din nou; dacă rămâne așa, trimite Jurnalul.";
 "iOS %@ through hotd0g (experimental)." = "iOS %@ prin hotd0g (experimental).";
 "iOS %@ (%@): Apple patched worse_query in iOS 27.3 beta 2, so WQ Files uses hotd0g here." = "iOS %@ (%@): Apple a remediat worse_query în iOS 27.3 beta 2, așa că aici WQ Files folosește hotd0g.";
@@ -1341,10 +1353,10 @@
 "Prefer hotd0g" = "Preferă hotd0g";
 "worse_query only" = "Doar worse_query";
 "Automatic" = "Automat";
-"hotd0g Local Setup" = "Configurare locală hotd0g";
+"Check hotd0g" = "Verifică hotd0g";
 "Ready" = "Pregătit";
 "Not checked yet" = "Încă neverificat";
-"Choose On My iPhone folder" = "Alege un dosar din Pe iPhone-ul meu";
+"Not working" = "Nu funcționează";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g nu a răspuns la timp. Serviciul Siri Shortcuts poate fi lent sau blocat: repornește dispozitivul (sau, cu jailbreak, închide forțat siriactionsd) și încearcă din nou; consultă Jurnalul.";
 "Access Route" = "Cale de acces";
 
@@ -1353,17 +1365,15 @@
 "hotd0g Can't Connect" = "hotd0g nu se poate conecta";
 "%@\n\nSee Log for details." = "%@\n\nConsultați Log pentru detalii.";
 "Using worse_query" = "Se folosește worse_query";
-"hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here. For the faster direct listing, set up a folder in hotd0g Local Setup." = "hotd0g nu a putut lista folderele fără un purtător, așa că WQ Files continuă să folosească worse_query, care deja funcționează aici. Pentru listarea directă mai rapidă, configurați un folder în configurarea locală hotd0g.";
+"hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here." = "hotd0g nu a putut lista folderele fără un purtător, așa că WQ Files continuă să folosească worse_query, care deja funcționează aici.";
 "Testing hotd0g" = "Se testează hotd0g";
 "Connecting to Siri Shortcuts and listing the app folders…" = "Se conectează la Siri Shortcuts și se listează folderele aplicațiilor…";
-"Set Up hotd0g Without iCloud" = "Configurați hotd0g fără iCloud";
 "Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Alegeți orice folder din „Pe iPhone-ul meu”. WQ Files salvează marcajul său FileProvider pentru hotd0g; folderul în sine nu este citit, copiat sau modificat. Trebuie să repetați acest lucru doar dacă marcajul salvat nu mai funcționează.";
 "Choose Folder" = "Alegeți folder";
-"Local Setup Failed" = "Configurarea locală a eșuat";
 "The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "Elementul selectat nu a furnizat un marcaj FileProvider. Alegeți un folder din „Pe iPhone-ul meu” sau alt furnizor de fișiere. Consultați Log pentru detalii.";
 "hotd0g Still Can't Connect" = "hotd0g încă nu se poate conecta";
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "Purtătorul este salvat, dar hotd0g nu a putut lista un folder: %@\n\nConsultați Log pentru detalii.";
-"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 15/16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "Configurare locală hotd0g: pe iOS 18 și iOS 27, hotd0g are nevoie de un marcaj FileProvider; iOS 15/16/17 nu au nevoie de niciunul. Cu iCloud Drive dezactivat, alegeți o dată un folder din „Pe iPhone-ul meu”; folderul selectat nu este citit. Acolo unde worse_query funcționează deja, acest pas este opțional — doar pentru listarea directă mai rapidă a hotd0g. Pe iOS 18 și iOS 27.3 corectat, WQ Files listează folderele aplicațiilor prin hotd0g în loc să scaneze toate fișierele.";
+"Check hotd0g: tests whether hotd0g can open the app folders. WQ Files sets hotd0g up by itself; only if that fails does it ask for a folder." = "Verifică hotd0g: testează dacă hotd0g poate deschide dosarele aplicațiilor. WQ Files configurează singur hotd0g și cere un dosar doar dacă nu reușește.";
 "%@. The previous data was put back.%@" = "%@. Datele anterioare au fost readuse.%@";
 "%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, iar readucerea datelor anterioare a eșuat și ea (%@). Acestea se află în copia de siguranță %@; consultați Jurnalul.%@";
 "%@ Some selected backups may still exist." = "%@ Este posibil ca unele copii de siguranță selectate să existe în continuare.";
@@ -1379,8 +1389,8 @@
 "Flow" = "Flux";
 "Minimal" = "Minimalist";
 "WQ Files requires iOS 15 or later." = "WQ Files necesită iOS 15 sau o versiune ulterioară.";
-"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "niciun purtător FileProvider; alegeți un folder din „Pe iPhone-ul meu” în configurarea locală hotd0g";
-"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "niciun purtător FileProvider, iar ruta simplă a marcajului este refuzată pe această versiune de iOS; alegeți un folder din „Pe iPhone-ul meu” în configurarea locală hotd0g";
+"no FileProvider carrier" = "niciun purtător FileProvider";
+"no FileProvider carrier, and the plain bookmark route is refused on this iOS version" = "niciun purtător FileProvider, iar ruta simplă a marcajului este refuzată pe această versiune de iOS";
 "failed" = "eșuat";
 
 /* media errors */
@@ -1425,7 +1435,6 @@
 "%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu linkuri sau fișiere speciale nu sunt în ZIP; un ZIP nu le poate conține.";
 "%@ (%lu items left out)" = "%@ (%lu elemente omise)";
 "The property list was too large to pass to the script whole; it saw part of it." = "Lista de proprietăți era prea mare pentru a fi transmisă întreagă scriptului; acesta a văzut doar o parte.";
-"No folder needed" = "Nu este necesar un dosar";
 
 /* Folder pickers refused by a forced-copy import fix (#122) */
 "Can't Choose a Folder" = "Nu se poate alege un dosar";
@@ -1458,3 +1467,38 @@
 "Upload failed: the connection was lost. Keep WQ Files open and on screen until the upload finishes." = "Încărcarea a eșuat: conexiunea s-a întrerupt. Ține WQ Files deschis și pe ecran până se termină încărcarea.";
 "Sharing stopped because WQ Files went to the background. An upload that was still running did not finish." = "Partajarea s-a oprit deoarece WQ Files a trecut în fundal. O încărcare aflată încă în desfășurare nu s-a terminat.";
 "Compact List" = "Listă compactă";
+"Folder already exists" = "Dosarul există deja";
+"%@ already exists here. Merging replaces files with the same name (each is backed up first) and keeps all other files. Close the app that uses them first." = "%@ există deja aici. Îmbinarea înlocuiește fișierele cu același nume (mai întâi se creează o copie de rezervă pentru fiecare) și păstrează toate celelalte fișiere. Închide mai întâi aplicația care le folosește.";
+"Merge and Replace" = "Îmbină și înlocuiește";
+"Files replaced: %lu. The previous versions are in Backups." = "Fișiere înlocuite: %lu. Versiunile anterioare se află în Copii de rezervă.";
+"Not imported: %@ is not the same kind of item here as in the import (file, folder or link)." = "Nu s-a importat: %@ nu este aici același tip de element ca în import (fișier, dosar sau link).";
+"The import stopped, and everything was put back as it was." = "Importul s-a oprit și totul a fost readus la starea anterioară.";
+"The import stopped, and some items could not be put back. The previous versions are in Backups." = "Importul s-a oprit și unele elemente nu au putut fi readuse la starea anterioară. Versiunile anterioare se află în Copii de rezervă.";
+"Not moved: %@ is not the same kind of item in both folders (file, folder or link)." = "Nu s-a mutat: %@ nu este același tip de element în ambele dosare (fișier, dosar sau link).";
+"The move stopped, and everything was put back as it was." = "Mutarea s-a oprit și totul a fost readus la starea anterioară.";
+"The move stopped, and some items could not be put back. The previous versions are in Backups." = "Mutarea s-a oprit și unele elemente nu au putut fi readuse la starea anterioară. Versiunile anterioare se află în Copii de rezervă.";
+"Some items stayed in the original folder: %@" = "Unele elemente au rămas în dosarul inițial: %@";
+"Nothing was changed." = "Nu s-a modificat nimic.";
+"Disk Usage" = "Utilizarea spațiului";
+"No copy is made in Backups, so this can't be undone. Backups made earlier stay." = "Nu se face nicio copie în Copii de rezervă, deci acțiunea nu poate fi anulată. Copiile de rezervă anterioare rămân.";
+"Not loaded yet. Pull down to load." = "Încă neîncărcat. Trage în jos pentru a încărca.";
+"Load Apps Automatically" = "Încarcă aplicațiile automat";
+"Load Apps Automatically: when off, Apps and App Data don't read every app when you open them. They show the last list, or stay empty, until you pull down." = "Încarcă aplicațiile automat: când este dezactivat, „Aplicații” și „Datele aplicației” nu citesc toate aplicațiile la deschidere. Arată ultima listă sau rămân goale până când tragi în jos.";
+"Parent Folder" = "Dosar părinte";
+"Search keys and values" = "Caută chei și valori";
+"%lu files were deleted, then:\n%@" = "%lu fișiere au fost șterse, apoi:\n%@";
+"Stopped after %lu files were deleted." = "Oprit după ștergerea a %lu fișiere.";
+"Rename Backup…" = "Redenumește copia de rezervă…";
+"Rename which backup?" = "Ce copie de rezervă doriți să redenumiți?";
+"Only the name shown in WQ Files changes. Leave it empty to show the original name again." = "Se schimbă doar numele afișat în WQ Files. Lăsați-l gol pentru a afișa din nou numele original.";
+"Save to Files…" = "Salvează în Fișiere…";
+"Left out: %lu. These items couldn't be read, or are links or special files." = "Omise: %lu. Aceste elemente nu au putut fi citite sau sunt linkuri ori fișiere speciale.";
+"This is part of your photo, music or ringtone library. Deleting it here can damage the library. If possible, delete it in the Photos or Music app instead." = "Acest element face parte din biblioteca ta de poze, muzică sau tonuri de apel. Ștergerea lui aici poate deteriora biblioteca. Dacă se poate, șterge-l în aplicația Poze sau Muzică.";
+"This item's permissions (mode %03o) don't allow this, but you can change them: touch and hold the item, then %@ → %@ → %03o." = "Permisiunile acestui element (mod %03o) nu permit acest lucru, dar le poți schimba: ține apăsat pe element, apoi %@ → %@ → %03o.";
+"This item's permissions (mode %03o) don't let WQ Files open it. WQ Files can change them to %03o and open it. The app it belongs to may have set them on purpose." = "Permisiunile acestui element (mod %03o) nu îi permit aplicației WQ Files să îl deschidă. WQ Files le poate schimba în %03o și îl poate deschide. Este posibil ca aplicația căreia îi aparține să le fi setat intenționat.";
+"Change and Open" = "Modifică și deschide";
+"Delete from Photos" = "Șterge din Poze";
+"Deleting only the file leaves its entry in Photos. “Delete from Photos” moves the item to Recently Deleted in the Photos app instead, and iOS removes the file about 30 days later. With iCloud Photos, it's deleted on all your devices." = "Dacă ștergi doar fișierul, intrarea lui rămâne în Poze. „Șterge din Poze” mută în schimb elementul în Șterse recent în aplicația Poze, iar iOS elimină fișierul după aproximativ 30 de zile. Cu Poze iCloud, este șters de pe toate dispozitivele tale.";
+"WQ Files couldn't find this in your photo library. It may be hidden, already in Recently Deleted in the Photos app, or part of another photo, such as a Live Photo." = "WQ Files nu a găsit acest element în biblioteca ta foto. Poate fi ascuns, deja în Șterse recent în aplicația Poze sau parte a altei poze, cum ar fi un Live Photo.";
+"To delete from Photos, WQ Files needs full access to your photo library. You can allow it in the Settings app, under WQ Files → Photos." = "Pentru a șterge din Poze, WQ Files are nevoie de acces complet la biblioteca ta foto. Îl poți permite în aplicația Configurări, la WQ Files → Poze.";
+"hotd0g works on this device." = "hotd0g funcționează pe acest dispozitiv.";

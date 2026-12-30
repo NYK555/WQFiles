@@ -167,6 +167,51 @@ int main(void)
         check(!wq_is_protected_folder(@"/private/var/mobile/Containers/Data/Application/4CE791DB-6B04-4A39-8F59-AF32BA61D494/Documents"),
               @"folders inside a container can be deleted");
         check(!wq_delete_tree(@"/private/var/mobile/Containers/Shared/AppGroup", nil, nil, NULL, NULL, &error), @"tree delete refuses protected");
+        // The photo, music and ringtone library (issue #147).
+        for (NSString *name in @[@"DCIM", @"PhotoData", @"iTunes_Control"]) {
+            NSString *folder = [@"/private/var/mobile/Media" stringByAppendingPathComponent:name];
+            NSString *inside = [folder stringByAppendingPathComponent:@"100APPLE"];
+            check(wq_is_protected_folder(folder) && wq_is_protected_folder([folder substringFromIndex:@"/private".length]),
+                  @"media library folder protected in both spellings");
+            check(!wq_delete_tree(folder, nil, nil, NULL, NULL, &error) &&
+                  !wq_delete_tree_permanently(folder, nil, nil, nil, NULL, &error), @"media library folder not deleted");
+            error = nil;
+            check(!wq_rename(folder, @"Renamed", &error) && [error containsString:@"can't be moved or renamed"], @"media library folder not renamed");
+            error = nil;
+            check(!wq_move(folder, data, &error) && [error containsString:@"can't be moved or renamed"], @"media library folder not moved");
+            check(!wq_is_protected_folder(inside) && wq_is_in_media_library(inside) &&
+                  wq_is_in_media_library([inside substringFromIndex:@"/private".length]), @"what is inside is part of the library");
+            check(!wq_is_in_media_library(folder) && !wq_is_in_media_library([folder stringByAppendingString:@"2/x"]) &&
+                  !wq_is_protected_folder([folder stringByAppendingString:@"2"]), @"a similar name is not the library");
+        }
+        check(!wq_is_protected_folder(@"/private/var/mobile/Media/Downloads") && !wq_is_in_media_library(@"/private/var/mobile/Media/Downloads/x"),
+              @"other media folders stay as they were");
+        for (NSString *name in @[@"Purchases", @"Recordings", @"Books"]) {
+            NSString *folder = [@"/private/var/mobile/Media" stringByAppendingPathComponent:name];
+            check(wq_is_protected_folder(folder) && !wq_is_protected_folder([folder stringByAppendingPathComponent:@"x"]) &&
+                  !wq_is_in_media_library([folder stringByAppendingPathComponent:@"x"]), @"bought media, recordings and books: protected as a whole");
+        }
+        // On real files: folders inside the library stay, with or without a
+        // backup; a file or a link in them can go.
+        wq_test_media_root = [data stringByAppendingPathComponent:@"Media"];
+        NSString *roll = [wq_test_media_root stringByAppendingPathComponent:@"DCIM/100APPLE"];
+        NSString *tones = [wq_test_media_root stringByAppendingPathComponent:@"iTunes_Control/Ringtones"];
+        for (NSString *folder in @[roll, tones]) {
+            [fm createDirectoryAtPath:folder withIntermediateDirectories:YES attributes:nil error:nil];
+            NSString *kept = [folder stringByAppendingPathComponent:@"kept"], *single = [folder stringByAppendingPathComponent:@"single"];
+            put(kept, @"kept"); put(single, @"single");
+            error = nil;
+            check(!wq_delete_tree(folder, nil, nil, &deleted, NULL, &error) && !deleted && [error containsString:@"can't be deleted"] &&
+                  !wq_delete_tree_permanently(folder, nil, nil, nil, &deleted, &error) && !deleted &&
+                  [fm fileExistsAtPath:kept] && [fm fileExistsAtPath:single], @"a folder inside the library is not deleted");
+            check(wq_delete_tree(single, nil, nil, &deleted, NULL, &error) && deleted == 1 &&
+                  ![fm fileExistsAtPath:single] && [fm fileExistsAtPath:kept], @"a single file inside the library can be deleted");
+        }
+        NSString *rollLink = [wq_test_media_root stringByAppendingPathComponent:@"DCIM/link"];
+        check(symlink(roll.fileSystemRepresentation, rollLink.fileSystemRepresentation) == 0 &&
+              wq_delete_tree(rollLink, nil, nil, NULL, NULL, &error) && [fm fileExistsAtPath:[roll stringByAppendingPathComponent:@"kept"]],
+              @"a link inside the library is removed, not followed");
+        wq_test_media_root = nil;
 
         check(wq_backup_stamp_date(@"20261111-175959-512-1") != nil && wq_backup_stamp_date(@"notastamp") == nil, @"stamp dates");
 
@@ -285,6 +330,16 @@ int main(void)
         }
         check(walItem && listed == 1 && walItem.unitFileCount == 3, @"listed once: the database, its unit holds all three");
         check(wq_restore_deleted(walItem, &error) && row_count(walDB) == 4, @"restored with every row its -wal held");
+        // Delete Permanently (#135): the whole set goes, and no unit is left.
+        NSString *permDB = [walDir stringByAppendingPathComponent:@"perm.sqlite"];
+        NSString *permWAL = [permDB stringByAppendingString:@"-wal"];
+        make_wal_db(permDB, 1, 3);
+        NSUInteger permUnits = [fm contentsOfDirectoryAtPath:wq_test_backup_root error:nil].count;
+        check(!wq_delete_set_permanently(permWAL, nil, NULL, &error) && file_size(permWAL) > 0,
+              @"a -wal holding rows isn't deleted permanently on its own either");
+        check(wq_delete_set_permanently(permDB, nil, &along, &error) && along.count >= 1 &&
+              ![fm fileExistsAtPath:permDB] && ![fm fileExistsAtPath:permWAL], @"a database and its -wal deleted permanently");
+        check([fm contentsOfDirectoryAtPath:wq_test_backup_root error:nil].count == permUnits, @"without a backup unit");
         // Review of build 142 (D1): the -wal's backup fails after the
         // database's worked. Nothing is deleted, and no unit is left that
         // Recently Deleted could offer without the -wal.
@@ -402,6 +457,191 @@ int main(void)
         NSString *keptUnit = nil, *keptFile = nil;
         check(wq_write_from_file_keeping(plain, older, wq_file_version(plain), &keptUnit, &keptFile, &error) && has(plain, @"new") &&
               has(keptFile, @"old") && [keptFile hasPrefix:keptUnit], @"the replaced file's backup is handed back for a rollback");
+
+        // Import Folder → Merge and Replace (issue #132).
+        NSString *(^at)(NSString *, NSString *) = ^(NSString *dir, NSString *name) { return [dir stringByAppendingPathComponent:name]; };
+        NSString *from = at(base, @"picked/Documents"), *into = at(base, @"app/Documents");
+        void (^fixture)(void) = ^{
+            [fm removeItemAtPath:at(base, @"picked") error:nil]; [fm removeItemAtPath:at(base, @"app") error:nil];
+            for (NSString *dir in @[at(from, @"saves"), at(from, @"mods/deep"), at(into, @"saves")])
+                [fm createDirectoryAtPath:dir withIntermediateDirectories:YES attributes:nil error:nil];
+            put(at(from, @"saves/slot1"), @"new save"); put(at(into, @"saves/slot1"), @"old save");
+            put(at(into, @"saves/slot2"), @"only here"); put(at(from, @"added.txt"), @"added");
+            put(at(from, @"mods/deep/mod"), @"mod"); put(at(into, @"config"), @"old config"); put(at(from, @"config"), @"new config");
+            symlink("added.txt", at(from, @"link").fileSystemRepresentation);
+            mkfifo(at(from, @"pipe").fileSystemRepresentation, 0600);
+            put(at(from, kWQMetadataPlistName), @"iOS's own");
+            // The database here has rows only in its -wal; the import brings
+            // a database without one.
+            make_wal_db(at(into, @"game.db"), 1, 2);
+            make_wal_db(at(from, @"game.db"), 5, 0);
+            for (NSString *suffix in @[@"-wal", @"-shm"]) [fm removeItemAtPath:[at(from, @"game.db") stringByAppendingString:suffix] error:nil];
+        };
+        NSUInteger (^unitCount)(void) = ^{ return [fm contentsOfDirectoryAtPath:wq_test_backup_root error:nil].count; };
+        BOOL (^untouched)(void) = ^BOOL {
+            return has(at(into, @"saves/slot1"), @"old save") && has(at(into, @"saves/slot2"), @"only here") && has(at(into, @"config"), @"old config") &&
+                ![fm fileExistsAtPath:at(into, @"added.txt")] && ![fm fileExistsAtPath:at(into, @"mods")] && !wq_link_target(at(into, @"link")) &&
+                row_count(at(into, @"game.db")) == 3;
+        };
+        fixture();
+        NSUInteger replacedCount = 0, backupsBefore = unitCount();
+        error = nil;
+        check(wq_merge_tree(from, into, &replacedCount, &error) && replacedCount == 3, @"a folder is merged and says how many files it replaced");
+        check(has(at(into, @"saves/slot1"), @"new save") && has(at(into, @"config"), @"new config") && has(at(into, @"added.txt"), @"added") &&
+              has(at(into, @"mods/deep/mod"), @"mod") && [wq_link_target(at(into, @"link")) isEqualToString:@"added.txt"], @"... with new and replaced items in place");
+        check(has(at(into, @"saves/slot2"), @"only here"), @"... files only here stay");
+        check(![fm fileExistsAtPath:at(into, @"pipe")] && ![fm fileExistsAtPath:at(into, kWQMetadataPlistName)], @"... pipes and iOS's metadata file are left out");
+        check(row_count(at(into, @"game.db")) == 5, @"... the old -wal is not applied to the imported database");
+        check(unitCount() == backupsBefore + 1, @"... everything replaced is in one backup");
+        NSString *mergeUnit = nil;
+        for (NSString *name in [fm contentsOfDirectoryAtPath:wq_test_backup_root error:nil])
+            if (has(wq_unit_file(at(wq_test_backup_root, name), at(into, @"config")), @"old config")) mergeUnit = at(wq_test_backup_root, name);
+        check(mergeUnit && has(wq_unit_file(mergeUnit, at(into, @"saves/slot1")), @"old save"), @"... with the previous versions");
+        check(wq_restore_file_set(at(into, @"game.db"), wq_unit_file(mergeUnit, at(into, @"game.db")), YES, [NSMutableArray new], &error) &&
+              row_count(at(into, @"game.db")) == 3, @"... and restoring the database from it brings its -wal rows back");
+
+        // A failure half way: every kind of change is taken back.
+        for (NSString *stopAfter in @[@"game.db-wal", @"config", @"game.db", @"added.txt", @"mods"]) {
+            fixture();
+            backupsBefore = unitCount();
+            wq_test_tree_hook = ^(NSString *stage, NSString *path) {
+                // The rest of the import disappears: whatever comes next fails.
+                if ([stage isEqual:@"merged"] && [path.lastPathComponent isEqual:stopAfter]) [fm removeItemAtPath:from error:nil];
+                if ([stage isEqual:@"merged"] && [stopAfter isEqual:@"mods"] && [path.lastPathComponent isEqual:@"mods"]) put(at(into, @"link"), @"theirs");
+            };
+            error = nil;
+            BOOL merged = wq_merge_tree(from, into, &replacedCount, &error);
+            wq_test_tree_hook = nil;
+            if ([stopAfter isEqual:@"mods"]) {
+                check(has(at(into, @"link"), @"theirs"), @"an item that appeared meanwhile is neither replaced nor removed");
+                [fm removeItemAtPath:at(into, @"link") error:nil];
+            }
+            check(!merged && !replacedCount && [error containsString:@"put back as it was"] && untouched(),
+                  [NSString stringWithFormat:@"a merge that fails after %@ puts everything back", stopAfter]);
+            check(unitCount() <= backupsBefore + 1, @"... without leaving copies of the import in Backups");
+        }
+
+        // Refused before the first change.
+        void (^refused)(NSString *) = ^(NSString *name) {
+            NSUInteger was = unitCount();
+            NSString *why = nil;
+            check(!wq_merge_tree(from, into, NULL, &why) && [why containsString:@"Nothing was changed."] && unitCount() == was &&
+                  has(at(into, @"config"), @"old config") && ![fm fileExistsAtPath:at(into, @"added.txt")], name);
+        };
+        fixture(); [fm removeItemAtPath:at(from, @"saves") error:nil]; put(at(from, @"saves"), @"a file");
+        refused(@"a file is not merged over a folder");
+        fixture(); [fm removeItemAtPath:at(into, @"saves") error:nil]; symlink("/tmp", at(into, @"saves").fileSystemRepresentation);
+        refused(@"a folder is not merged through a link");
+        fixture(); [fm removeItemAtPath:at(from, @"game.db") error:nil]; put(at(from, @"game.db-wal"), @"rows of another database");
+        refused(@"a -wal without its database is not put beside the one here");
+        fixture(); chmod(at(into, @"config").fileSystemRepresentation, 0400);
+        refused(@"a file that can't be written refuses the merge up front");
+        fixture();
+        int holder = open(at(into, @"game.db").fileSystemRepresentation, O_RDONLY);
+        check(flock(holder, LOCK_SH) == 0, @"another holder locks the database");
+        refused(@"a database in use refuses the merge up front");
+        close(holder);
+        check(!wq_merge_tree(into, into, NULL, &error) && !wq_merge_tree(at(base, @"app"), into, NULL, &error) &&
+              !wq_merge_tree(into, at(base, @"app"), NULL, &error), @"a folder is not merged with itself, its parent or its child");
+
+        // Move Here → Merge and Replace (issue #134): the same merge, but the
+        // source is gone afterwards.
+        NSString *app = at(base, @"app");
+        NSArray<NSString *> *(^listing)(NSString *) = ^NSArray<NSString *> *(NSString *dir) {
+            return [[fm subpathsOfDirectoryAtPath:dir error:nil] sortedArrayUsingSelector:@selector(compare:)];
+        };
+        void (^moveFixture)(void) = ^{
+            fixture();
+            // These two always stay in the source; see below.
+            [fm removeItemAtPath:at(from, @"pipe") error:nil]; [fm removeItemAtPath:at(from, kWQMetadataPlistName) error:nil];
+        };
+        BOOL left = YES;
+        moveFixture();
+        struct stat was, now;
+        check(wq_stat(at(from, @"mods"), &was), @"the new folder is there before the move");
+        backupsBefore = unitCount();
+        error = nil;
+        check(wq_move_merging(from, app, wq_item_identity(from), &replacedCount, &left, &error) && replacedCount == 3 && !left,
+              @"a folder is moved into the one of the same name");
+        check(has(at(into, @"saves/slot1"), @"new save") && has(at(into, @"config"), @"new config") && has(at(into, @"added.txt"), @"added") &&
+              has(at(into, @"mods/deep/mod"), @"mod") && has(at(into, @"saves/slot2"), @"only here") &&
+              [wq_link_target(at(into, @"link")) isEqualToString:@"added.txt"] && row_count(at(into, @"game.db")) == 5, @"... merged like an import");
+        check(wq_stat(at(into, @"mods"), &now) && now.st_ino == was.st_ino, @"... new items are moved, not copied");
+        check(![fm fileExistsAtPath:from], @"... and the old folder is gone");
+        check(unitCount() == backupsBefore + 1, @"... with one backup, and none of the moved files");
+
+        // A database whose newest rows are only in its -wal moves with them.
+        moveFixture();
+        [fm removeItemAtPath:at(from, @"game.db") error:nil];
+        make_wal_db(at(from, @"game.db"), 4, 3);
+        error = nil;
+        check(wq_move_merging(from, app, nil, NULL, &left, &error) && !left && row_count(at(into, @"game.db")) == 7 && ![fm fileExistsAtPath:from],
+              @"a database moves together with the rows in its -wal");
+
+        // A failure half way puts both folders back.
+        for (NSString *stopAfter in @[@"game.db-wal", @"config", @"game.db", @"added.txt", @"mods"]) {
+            moveFixture();
+            NSArray *sourceBefore = listing(from), *targetBefore = listing(into);
+            wq_test_tree_hook = ^(NSString *stage, NSString *path) {
+                // Written to by its app after the plan was made.
+                if ([stage isEqual:@"merged"] && [path.lastPathComponent isEqual:stopAfter]) put(at(from, @"saves/slot1"), @"newer save");
+            };
+            error = nil;
+            BOOL moved = wq_move_merging(from, app, nil, &replacedCount, &left, &error);
+            wq_test_tree_hook = nil;
+            check(!moved && !replacedCount && [error containsString:@"The move stopped, and everything was put back"] && untouched(),
+                  [NSString stringWithFormat:@"a move that fails after %@ puts the destination back", stopAfter]);
+            check([listing(from) isEqual:sourceBefore] && [listing(into) isEqual:targetBefore] && has(at(from, @"saves/slot1"), @"newer save") &&
+                  has(at(from, @"mods/deep/mod"), @"mod") && has(at(from, @"config"), @"new config") && row_count(at(from, @"game.db")) == 5,
+                  @"... and the source, with what was written meanwhile");
+        }
+
+        // Changed, or new, while the source is cleared: it stays.
+        moveFixture();
+        wq_test_tree_hook = ^(NSString *stage, NSString *path) {
+            if ([stage isEqual:@"mergeClear"] && [path.lastPathComponent isEqual:@"slot1"]) {
+                put(path, @"newer save"); put(at(from, @"late"), @"late");
+            }
+        };
+        error = nil;
+        BOOL finished = wq_move_merging(from, app, nil, NULL, &left, &error);
+        wq_test_tree_hook = nil;
+        check(finished && left && [listing(from) isEqual:(@[@"late", @"saves", @"saves/slot1"])] && has(at(from, @"saves/slot1"), @"newer save"),
+              @"what changed at the last moment stays in the source, and it is said so");
+        fixture();
+        check(wq_move_merging(from, app, nil, NULL, &left, &error) && left && [listing(from) isEqual:([@[kWQMetadataPlistName, @"pipe"] sortedArrayUsingSelector:@selector(compare:)])],
+              @"pipes and iOS's metadata file stay in the source");
+
+        // Refused before the first change.
+        void (^moveRefused)(NSDictionary *, NSString *) = ^(NSDictionary *identity, NSString *name) {
+            NSArray *sourceBefore = listing(from), *targetBefore = listing(into);
+            NSUInteger units = unitCount();
+            check(!wq_move_merging(from, app, identity, NULL, NULL, NULL) && [listing(from) isEqual:sourceBefore] &&
+                  [listing(into) isEqual:targetBefore] && unitCount() == units && has(at(into, @"config"), @"old config"), name);
+        };
+        moveFixture(); moveRefused(wq_item_identity(into), @"a folder replaced since it was selected is not moved");
+        moveFixture(); [fm removeItemAtPath:at(from, @"saves") error:nil]; put(at(from, @"saves"), @"a file");
+        moveRefused(nil, @"a file is not moved over a folder");
+        moveFixture();
+        holder = open(at(from, @"game.db").fileSystemRepresentation, O_RDONLY);
+        check(flock(holder, LOCK_SH) == 0, @"another holder locks the source database");
+        moveRefused(nil, @"a source database in use refuses the move up front");
+        close(holder);
+        check(!wq_move_merging(from, from.stringByDeletingLastPathComponent, nil, NULL, NULL, &error) && !wq_move_merging(app, into, nil, NULL, NULL, &error) &&
+              [fm fileExistsAtPath:at(from, @"config")], @"a folder is not merged into itself or a folder inside it");
+
+        // Several items: only the folders that were asked about are merged.
+        moveFixture();
+        NSString *other = at(base, @"picked/other.txt");
+        put(other, @"other");
+        NSMutableArray<NSString *> *stayed = [NSMutableArray new];
+        check(wq_move_batch(@[from, other], nil, app, &error) == 1 && [error containsString:@"already there"] && untouched() && has(at(app, @"other.txt"), @"other"),
+              @"without the answer, an existing folder is still refused");
+        check(wq_move_batch_merging(@[from], nil, app, [NSSet setWithObject:from], &replacedCount, stayed, &error) == 0 && replacedCount == 3 && !stayed.count &&
+              ![fm fileExistsAtPath:from], @"with it, the folder is merged");
+        moveFixture(); [fm removeItemAtPath:into error:nil];
+        check(wq_move_merging(from, app, nil, &replacedCount, &left, &error) && !left && !replacedCount && has(at(into, @"config"), @"new config") &&
+              ![fm fileExistsAtPath:from], @"a destination folder that went meanwhile makes it a plain move");
         [fm removeItemAtPath:base error:nil];
         puts("All Recently Deleted tests passed.");
     }

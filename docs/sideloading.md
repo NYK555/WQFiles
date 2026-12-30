@@ -229,10 +229,10 @@ was installed. Update to 0.9.71.
 
 ### hotd0g carrier (iOS 18 and 27)
 
-On iOS 18 and 27 hotd0g needs a FileProvider folder as a carrier. With iCloud
-Drive on, it finds one itself. Otherwise open **Settings → Troubleshooting →
-hotd0g Local Setup** and choose any folder under **On My iPhone** once. The
-folder is only bookmarked, not read. iOS 15 to 17 don't need one.
+On iOS 18 and 27 hotd0g needs a FileProvider folder as a carrier. WQ Files
+finds or makes one itself. To test it, open **Settings → Troubleshooting →
+Check hotd0g**. Only if hotd0g doesn't work does it ask for a folder: choose
+any under **On My iPhone** once. The folder is only bookmarked, not read. iOS 15 to 17 don't need one.
 
 ### Every folder refused with `token cache recovery failed`
 
