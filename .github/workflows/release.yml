@@ -1,21 +1,10 @@
-# ????? Worse Query Files?
-#
-# ????:
-#   - ??(workflow_dispatch):????????,????
-#     ?Worse Query Files <???>?? Release,?? v<???>?
-#   - ?? v* ??:?????,???????(v0.9.80 -> 0.9.80)?
-#
-# ?????????? build.sh ????:?? tests/run_all_tests.sh ??
-# ??,?? clang + swiftc ????(?? Xcode ??),???
-# appintentsmetadataprocessor ??????????actool ?????
-# ?????????????????:TrollStore ?(entitlements-trollstore.plist)?
 name: Build and Publish IPA
 
 on:
   workflow_dispatch:
     inputs:
       runner:
-        description: ????macos-15 ? arm64,???????? macos-15-intel
+        description: Build machine. macos-15 is arm64; use macos-15-intel if capacity is limited.
         type: choice
         default: macos-15
         options:
@@ -31,19 +20,19 @@ on:
           - "26.1.1"
           - "26.0.1"
       publish:
-        description: ???????? Releases
+        description: Xcode version. The source uses iOS 26 APIs, so use Xcode 26.x.
         type: boolean
         default: true
       bundle_id:
-        description: ????? Bundle ID ?????(??????)?????? app.pomelo3606.lightning9465;??????????? application-identifier ????????????
+        description: Publish the build to Releases after it completes.
         type: string
         required: false
       release_notes:
-        description: ???????(????? RELEASE_NOTES_<???>.md)
+        description: Also build an IPA with this Bundle ID for certificate signing. Use the application-identifier from your provisioning profile without the team prefix.
         type: string
         required: false
       skip_tests:
-        description: ??????(?????????,?????)
+        description: Custom release notes. Leave empty to use RELEASE_NOTES_<version>.md.
         type: boolean
         default: false
   push:
@@ -59,7 +48,7 @@ concurrency:
 
 jobs:
   build:
-    name: ??
+    name: Build
     runs-on: ${{ inputs.runner || 'macos-15' }}
     outputs:
       version: ${{ steps.meta.outputs.version }}
@@ -67,7 +56,7 @@ jobs:
       notes: ${{ steps.meta.outputs.notes }}
       publish: ${{ steps.meta.outputs.publish }}
     steps:
-      - name: ????
+      - name: Checkout source
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
@@ -76,7 +65,7 @@ jobs:
       # (WQUI.h ? UIBarButtonItemStyleProminent?main.m ?
       # interactiveContentPopGestureRecognizer)?@available ???????,
       # ???????????????,?????? Xcode 26.x?
-      - name: ?? Xcode
+      - name: Select Xcode
         shell: bash
         env:
           XCODE_VERSION: ${{ inputs.xcode || '26.3' }}
@@ -99,7 +88,7 @@ jobs:
             exit 1
           fi
 
-      - name: ?????
+      - name: Read version
         id: meta
         shell: bash
         env:
@@ -146,21 +135,21 @@ jobs:
           } >> "$GITHUB_OUTPUT"
           echo "?? ${version}(??? ${build}),??:${publish}"
 
-      - name: ????
+      - name: Run regression preflight
         if: ${{ !inputs.skip_tests }}
         run: bash tests/run_all_tests.sh
 
-      - name: ?? WQFiles.ipa
+      - name: Build WQFiles.ipa
         if: ${{ !inputs.skip_tests }}
         run: WQFILES_FINAL_IPA="$RUNNER_TEMP/WQFiles.ipa" bash build.sh
 
-      - name: ?? WQFiles.ipa(??????)
+      - name: Build WQFiles.ipa (skip preflight)
         if: ${{ inputs.skip_tests }}
         env:
           WQ_SKIP_PREFLIGHT: "1"
         run: WQFILES_FINAL_IPA="$RUNNER_TEMP/WQFiles.ipa" bash build.sh
 
-      - name: ?? WQFiles-trollstore.tipa
+      - name: Build WQFiles-trollstore.tipa
         env:
           WQ_SKIP_PREFLIGHT: "1"
           WQ_ENTITLEMENTS: ${{ github.workspace }}/entitlements-trollstore.plist
@@ -170,7 +159,7 @@ jobs:
       # application-identifier,??? IPA ??? Bundle ID?hotd0g ??
       # siriactionsd ???,????????? == ????????,????
       # ?? 4097????? Bundle ID ????? App ID,??????????
-      - name: ??? Bundle ID ????
+      - name: Repack with Bundle ID
         if: ${{ inputs.bundle_id }}
         shell: bash
         env:
@@ -199,7 +188,7 @@ jobs:
           (cd repack && zip -qry "../WQFiles-${BUNDLE_ID}.ipa" Payload)
           shasum -a 256 "WQFiles-${BUNDLE_ID}.ipa"
 
-      - name: ???????
+      - name: Validate package contents
         shell: bash
         env:
           VERSION: ${{ steps.meta.outputs.version }}
@@ -229,7 +218,7 @@ jobs:
             echo "$ipa ????:$lproj_count ???,?? $got_version ($got_build)"
           done
 
-      - name: ?? SHA256SUMS.txt
+      - name: Generate SHA256SUMS.txt
         shell: bash
         run: |
           set -euo pipefail
@@ -237,7 +226,7 @@ jobs:
           shasum -a 256 WQFiles.ipa WQFiles-trollstore.tipa > SHA256SUMS.txt
           cat SHA256SUMS.txt
 
-      - name: ??????
+      - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:
           name: WQFiles-${{ steps.meta.outputs.version }}-${{ steps.meta.outputs.build }}
@@ -249,7 +238,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: ??? Releases
+      - name: Publish release
         if: ${{ steps.meta.outputs.publish == 'true' }}
         shell: bash
         env:
