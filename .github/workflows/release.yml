@@ -11,7 +11,7 @@ on:
           - macos-15
           - macos-15-intel
       xcode:
-        description: Xcode ??????? iOS 26 ? API(UIBarButtonItemStyleProminent ?),?? 26.x;16.4 ??????,?????
+        description: Xcode version. The source uses iOS 26 APIs, so use Xcode 26.x.
         type: choice
         default: "26.3"
         options:
